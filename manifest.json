@@ -1,0 +1,209 @@
+[
+  {
+    "order": 1,
+    "section": "00_Profile",
+    "key": "vnu1001_mai_profile",
+    "type": "text/json",
+    "file": "00_Profile/01_vnu1001_mai_profile.txt",
+    "value": "{\"mssv\":\"25061315\",\"phone\":\"0704191898\",\"email\":\"25061315@vnu.edu.vn\",\"link\":\"https://maitudiepthao-collab.github.io/ptnmaiii/\"}"
+  },
+  {
+    "order": 2,
+    "section": "TH1_OneDrive_File_Management",
+    "key": "ev_img_th1_step_11",
+    "type": "image",
+    "file": "TH1_OneDrive_File_Management/02_ev_img_th1_step_11.png"
+  },
+  {
+    "order": 3,
+    "section": "TH1_OneDrive_File_Management",
+    "key": "ev_img_th1_step_10",
+    "type": "image",
+    "file": "TH1_OneDrive_File_Management/03_ev_img_th1_step_10.png"
+  },
+  {
+    "order": 4,
+    "section": "TH1_OneDrive_File_Management",
+    "key": "ev_img_th1_step_2",
+    "type": "image",
+    "file": "TH1_OneDrive_File_Management/04_ev_img_th1_step_2.png"
+  },
+  {
+    "order": 5,
+    "section": "TH1_OneDrive_File_Management",
+    "key": "ev_img_th1_step_9",
+    "type": "image",
+    "file": "TH1_OneDrive_File_Management/05_ev_img_th1_step_9.png"
+  },
+  {
+    "order": 6,
+    "section": "TH1_OneDrive_File_Management",
+    "key": "ev_img_th1_step_1",
+    "type": "image",
+    "file": "TH1_OneDrive_File_Management/06_ev_img_th1_step_1.png"
+  },
+  {
+    "order": 7,
+    "section": "TH1_OneDrive_File_Management",
+    "key": "ev_cap_th1_step_1",
+    "type": "text/json",
+    "file": "TH1_OneDrive_File_Management/07_ev_cap_th1_step_1.txt",
+    "value": ""
+  },
+  {
+    "order": 8,
+    "section": "TH1_OneDrive_File_Management",
+    "key": "ev_img_th1_step_4",
+    "type": "image",
+    "file": "TH1_OneDrive_File_Management/08_ev_img_th1_step_4.png"
+  },
+  {
+    "order": 9,
+    "section": "TH1_OneDrive_File_Management",
+    "key": "ev_img_th1_step_6",
+    "type": "image",
+    "file": "TH1_OneDrive_File_Management/09_ev_img_th1_step_6.png"
+  },
+  {
+    "order": 10,
+    "section": "TH1_OneDrive_File_Management",
+    "key": "ev_img_th1_step_7",
+    "type": "image",
+    "file": "TH1_OneDrive_File_Management/10_ev_img_th1_step_7.png"
+  },
+  {
+    "order": 11,
+    "section": "TH1_OneDrive_File_Management",
+    "key": "ev_img_th1_step_8",
+    "type": "image",
+    "file": "TH1_OneDrive_File_Management/11_ev_img_th1_step_8.png"
+  },
+  {
+    "order": 12,
+    "section": "TH1_OneDrive_File_Management",
+    "key": "ev_img_th1_step_5",
+    "type": "image",
+    "file": "TH1_OneDrive_File_Management/12_ev_img_th1_step_5.png"
+  },
+  {
+    "order": 13,
+    "section": "TH1_OneDrive_File_Management",
+    "key": "ev_img_th1_step_3",
+    "type": "image",
+    "file": "TH1_OneDrive_File_Management/13_ev_img_th1_step_3.png"
+  },
+  {
+    "order": 14,
+    "section": "TH2_Academic_Search",
+    "key": "ev_img_th2_scholar",
+    "type": "image",
+    "file": "TH2_Academic_Search/14_ev_img_th2_scholar.png"
+  },
+  {
+    "order": 15,
+    "section": "TH2_Academic_Search",
+    "key": "ev_img_th2_vnulic",
+    "type": "image",
+    "file": "TH2_Academic_Search/15_ev_img_th2_vnulic.png"
+  },
+  {
+    "order": 16,
+    "section": "TH3_Coursework_Tasks",
+    "key": "ev_img_th3_task1",
+    "type": "image",
+    "file": "TH3_Coursework_Tasks/16_ev_img_th3_task1.png"
+  },
+  {
+    "order": 17,
+    "section": "TH3_Coursework_Tasks",
+    "key": "ev_img_th3_task2",
+    "type": "image",
+    "file": "TH3_Coursework_Tasks/17_ev_img_th3_task2.png"
+  },
+  {
+    "order": 18,
+    "section": "TH3_Coursework_Tasks",
+    "key": "ev_img_th3_task3",
+    "type": "image",
+    "file": "TH3_Coursework_Tasks/18_ev_img_th3_task3.png"
+  },
+  {
+    "order": 19,
+    "section": "TH4_Group_Collaboration_History",
+    "key": "ev_img_th4_docs",
+    "type": "image",
+    "file": "TH4_Group_Collaboration_History/19_ev_img_th4_docs.png"
+  },
+  {
+    "order": 20,
+    "section": "TH4_Group_Collaboration_History",
+    "key": "ev_img_th4_sheets",
+    "type": "image",
+    "file": "TH4_Group_Collaboration_History/20_ev_img_th4_sheets.png"
+  },
+  {
+    "order": 21,
+    "section": "TH4_Group_Collaboration_History",
+    "key": "ev_img_th4_drive",
+    "type": "image",
+    "file": "TH4_Group_Collaboration_History/21_ev_img_th4_drive.png"
+  },
+  {
+    "order": 22,
+    "section": "TH4_Group_Collaboration_History",
+    "key": "ev_img_th4_zalo",
+    "type": "image",
+    "file": "TH4_Group_Collaboration_History/22_ev_img_th4_zalo.png"
+  },
+  {
+    "order": 23,
+    "section": "TH5_Generative_AI_Prompts",
+    "key": "ev_img_th5_claude",
+    "type": "image",
+    "file": "TH5_Generative_AI_Prompts/23_ev_img_th5_claude.png"
+  },
+  {
+    "order": 24,
+    "section": "TH5_Generative_AI_Prompts",
+    "key": "ev_cap_th5_claude",
+    "type": "text/json",
+    "file": "TH5_Generative_AI_Prompts/24_ev_cap_th5_claude.txt",
+    "value": ""
+  },
+  {
+    "order": 25,
+    "section": "TH5_Generative_AI_Prompts",
+    "key": "ev_cap_th5_gemini",
+    "type": "text/json",
+    "file": "TH5_Generative_AI_Prompts/25_ev_cap_th5_gemini.txt",
+    "value": ""
+  },
+  {
+    "order": 26,
+    "section": "TH5_Generative_AI_Prompts",
+    "key": "ev_img_th5_gemini",
+    "type": "image",
+    "file": "TH5_Generative_AI_Prompts/26_ev_img_th5_gemini.png"
+  },
+  {
+    "order": 27,
+    "section": "TH5_Generative_AI_Prompts",
+    "key": "ev_img_th5_canva",
+    "type": "image",
+    "file": "TH5_Generative_AI_Prompts/27_ev_img_th5_canva.png"
+  },
+  {
+    "order": 28,
+    "section": "TH6_Responsible_AI_Law",
+    "key": "ev_img_th6_policy",
+    "type": "image",
+    "file": "TH6_Responsible_AI_Law/28_ev_img_th6_policy.png"
+  },
+  {
+    "order": 29,
+    "section": "TH6_Responsible_AI_Law",
+    "key": "ev_img_th6_infographic",
+    "type": "image",
+    "file": "TH6_Responsible_AI_Law/29_ev_img_th6_infographic.png"
+  }
+]
