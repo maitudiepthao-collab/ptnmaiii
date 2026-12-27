@@ -29,22 +29,6 @@
       }
     };
   </script>
-  @media print {
-      @page { size: A4 portrait; margin: 10mm; }
-      body { background: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-      #sidebar, #sbOverlay, #topBar, #petBar, #petBubble, footer,
-      .fixed, .pet-btn, #printPdfBtn, button, input[type="file"], #profileModal { display: none !important; }
-      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
-      .page-view {
-        display: block !important;
-        opacity: 1 !important;
-        animation: none !important;
-        break-after: page;
-        page-break-after: always;
-      }
-      .page-view:last-of-type { break-after: auto; page-break-after: auto; }
-      .acc-card .acc-panel { grid-template-rows: 1fr !important; opacity: 1 !important; }
-      .ref-card { box-shadow: none !important; break-inside: avoid; }
   <style>
     :root {
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
