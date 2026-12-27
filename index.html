@@ -35,10 +35,6 @@
       --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
     *, *::before, *::after { box-sizing: border-box; }
-    <button id="printPdfBtn" type="button" onclick="window.print()"
-    class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#60A5FA] to-[#818CF8] text-white text-xs font-bold shadow-lg hover:opacity-95 transition">
-    📥 Tải PDF (9 trang)
-  </button>
     body {
       margin: 0;
       font-family: 'Be Vietnam Pro', sans-serif;
@@ -239,7 +235,7 @@
     }
 
     #toastBox {
-      position: fixed; bottom: 22px; right: 22px; z-index: 130;
+      position: fixed; bottom: 22px; right: 165px; z-index: 130;
       transform: translate3d(0, 18px, 0); opacity: 0; pointer-events: none;
       transition: transform 0.3s var(--spring), opacity 0.25s ease;
     }
@@ -253,6 +249,24 @@
         overflow-y: auto;
       }
       #sidebar.open { transform: translate3d(0, 0, 0); }
+    }
+
+    @media print {
+      @page { size: A4 portrait; margin: 10mm; }
+      body { background: #ffffff !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      #sidebar, #sbOverlay, #topBar, #petBar, #petBubble, footer,
+      .fixed, .pet-btn, #printPdfBtn, button, input[type="file"], #profileModal { display: none !important; }
+      main { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
+      .page-view {
+        display: block !important;
+        opacity: 1 !important;
+        animation: none !important;
+        break-after: page;
+        page-break-after: always;
+      }
+      .page-view:last-of-type { break-after: auto; page-break-after: auto; }
+      .acc-card .acc-panel { grid-template-rows: 1fr !important; opacity: 1 !important; }
+      .ref-card { box-shadow: none !important; break-inside: avoid; }
     }
   </style>
 </head>
@@ -371,7 +385,6 @@
       </div>
 
       <main class="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-9 lg:px-11 py-6">
-
         <section class="page-view active" data-page="0">
           <div class="flex items-start justify-between gap-4 pb-3 border-b border-babyMid mb-5">
             <div>
@@ -887,7 +900,6 @@
             </button>
           </div>
         </section>
-
       </main>
 
       <footer class="max-w-5xl w-full mx-auto px-5 sm:px-9 lg:px-11 pb-7">
@@ -906,8 +918,12 @@
     </div>
   </div>
 
+  <button id="printPdfBtn" type="button" onclick="window.print()"
+    class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-full bg-gradient-to-r from-[#60A5FA] to-[#818CF8] text-white text-xs font-bold shadow-lg hover:opacity-95 transition">
+    📥 Tải PDF (9 trang)
+  </button>
+
   <script>
-    // ====== ẢNH CỐ ĐỊNH TỪ 2 FILE .PNG ĐÃ ĐỔI TÊN + TỰ ĐỘNG NẠP ./data.json ======
     const BUILTIN_IMAGES = {
       'vnu1001_mai_avatar': './avatar.png',
       'ev_img_th5_infographic': './infographic.png'
@@ -919,7 +935,6 @@
     let CLOUD_PROFILE = null;
     let CURRENT_STEP_IDX = 0;
 
-    // Tự xóa cache cũ để ép hiển thị 2 ảnh mới
     try {
       const cacheVer = 'v4_renamed_png';
       if (localStorage.getItem('vnu1001_img_ver') !== cacheVer) {
