@@ -903,10 +903,10 @@
   </div>
 
   <script>
-    // ====== ẢNH CỐ ĐỊNH TỪ 2 ẢNH BẠN GỬI + TỰ ĐỘNG NẠP ./data.json ======
+    // ====== ẢNH CỐ ĐỊNH TỪ 2 FILE .PNG MỚI UP + TỰ ĐỘNG NẠP ./data.json ======
     const BUILTIN_IMAGES = {
-      [AVATAR_PLACEHOLDER = 'vnu1001_mai_avatar']: './Ảnh chụp màn hình 2026-12-28 022420.jpg',
-      'ev_img_th5_infographic': './ai_cam_co_infographic_pastel.jpg'
+      'vnu1001_mai_avatar': encodeURI('./Ảnh chụp màn hình 2026-12-28 022420.png'),
+      'ev_img_th5_infographic': encodeURI('./ai_cam_co_infographic_pastel.png')
     };
     const CLOUD_IMAGES = { ...BUILTIN_IMAGES };
     const CLOUD_CAPS = {
@@ -914,6 +914,16 @@
     };
     let CLOUD_PROFILE = null;
     let CURRENT_STEP_IDX = 0;
+
+    // Tự xóa cache cũ để ép hiển thị 2 ảnh .png mới
+    try {
+      const cacheVer = 'v3_png_fix';
+      if (localStorage.getItem('vnu1001_img_ver') !== cacheVer) {
+        localStorage.removeItem('vnu1001_mai_avatar');
+        localStorage.removeItem('ev_img_th5_infographic');
+        localStorage.setItem('vnu1001_img_ver', cacheVer);
+      }
+    } catch (e) {}
 
     const PROFILE_KEY = 'vnu1001_mai_profile';
     const DEFAULT_PROFILE = {
@@ -1119,11 +1129,13 @@
         for (const it of items) {
           if (!it || !it.key) continue;
           const key = String(it.key);
-          const src = it.src ? String(it.src).replace('./images/', './') : '';
+          const src = it.src ? encodeURI(String(it.src).replace('./images/', './')) : '';
           if (key === 'vnu1001_mai_profile' && it.value && typeof it.value === 'object') {
             CLOUD_PROFILE = it.value;
           } else if (it.type === 'image' && src) {
-            CLOUD_IMAGES[key] = src;
+            if (key !== 'vnu1001_mai_avatar' && key !== 'ev_img_th5_infographic') {
+              CLOUD_IMAGES[key] = src;
+            }
           } else if (key.startsWith('ev_cap_') && it.value) {
             CLOUD_CAPS[key] = it.value;
           }
