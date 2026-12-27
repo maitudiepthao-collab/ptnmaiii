@@ -6,190 +6,425 @@
   <title>Digital Portfolio — Phùng Thị Ngọc Mai (K70A4 · VNU-UL)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* =====================================================================
+       DESIGN TOKENS — Pastel Blue & Blush Pink + Dark Mode
+       ===================================================================== */
     :root {
-      --bg-top: #e8f5ff; --bg-mid: #f6fbff; --bg-bottom: #fdf1f8;
-      --surface: rgba(255,255,255,.94); --surface-solid: #fff; --surface-soft: #eff8ff;
-      --border: #c7e4fb; --text: #0f2942; --muted: #4b657d;
-      --accent: #0284c7; --accent-soft: #dff2fe; --purple: #4f46e5; --purple-soft: #eef2ff;
-      --pink: #db2777; --pink-soft: #fce7f3; --ok-bg: #dcfce7; --ok-text: #166534;
-      --warn-bg: #fef3c7; --warn-text: #92400e; --shadow: 0 12px 32px rgba(14,116,144,.08);
+      --bg-top: #e8f5ff;
+      --bg-mid: #f6fbff;
+      --bg-bottom: #fdf1f8;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-solid: #ffffff;
+      --surface-soft: #eff8ff;
+      --border: #c7e4fb;
+      --text: #0f2942;
+      --muted: #4b657d;
+      --accent: #0284c7;
+      --accent-soft: #dff2fe;
+      --purple: #4f46e5;
+      --purple-soft: #eef2ff;
+      --pink: #db2777;
+      --pink-soft: #fce7f3;
+      --ok-bg: #dcfce7;
+      --ok-text: #166534;
+      --warn-bg: #fef3c7;
+      --warn-text: #92400e;
+      --reply-bg: #f0fdf4;
+      --reply-border: #bbf7d0;
+      --reply-text: #14532d;
+      --shadow: 0 12px 32px rgba(14, 116, 144, 0.08);
     }
     html.dark {
-      --bg-top: #091726; --bg-mid: #0e2238; --bg-bottom: #191830;
-      --surface: rgba(15,34,56,.92); --surface-solid: #112942; --surface-soft: #163352;
-      --border: #254b70; --text: #e6f3ff; --muted: #9bb8d3;
-      --accent: #38bdf8; --accent-soft: rgba(56,189,248,.16); --purple: #a5b4fc; --purple-soft: rgba(129,140,248,.16);
-      --pink: #f472b6; --pink-soft: rgba(244,114,182,.16); --ok-bg: rgba(34,197,94,.18); --ok-text: #86efac;
-      --warn-bg: rgba(251,191,36,.18); --warn-text: #fde68a; --shadow: 0 14px 34px rgba(0,0,0,.38);
+      --bg-top: #091726;
+      --bg-mid: #0e2238;
+      --bg-bottom: #191830;
+      --surface: rgba(15, 34, 56, 0.92);
+      --surface-solid: #112942;
+      --surface-soft: #163352;
+      --border: #254b70;
+      --text: #e6f3ff;
+      --muted: #9bb8d3;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.16);
+      --purple: #a5b4fc;
+      --purple-soft: rgba(129, 140, 248, 0.16);
+      --pink: #f472b6;
+      --pink-soft: rgba(244, 114, 182, 0.16);
+      --ok-bg: rgba(34, 197, 94, 0.18);
+      --ok-text: #86efac;
+      --warn-bg: rgba(251, 191, 36, 0.18);
+      --warn-text: #fde68a;
+      --reply-bg: rgba(34, 197, 94, 0.12);
+      --reply-border: rgba(74, 222, 128, 0.3);
+      --reply-text: #dcfce7;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: "Be Vietnam Pro", system-ui, sans-serif; color: var(--text); background: linear-gradient(160deg, var(--bg-top), var(--bg-mid) 52%, var(--bg-bottom)); min-height: 100vh; }
+    body {
+      margin: 0;
+      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      color: var(--text);
+      background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
     .font-display { font-family: "Fraunces", Georgia, serif; }
     .font-cute { font-family: "Quicksand", "Be Vietnam Pro", sans-serif; }
+
     .progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 60; pointer-events: none; }
-    .progress-fill { height: 100%; transform-origin: left; transform: scale3d(0,1,1); background: linear-gradient(90deg, var(--accent), var(--purple), var(--pink)); transition: transform 300ms cubic-bezier(.22,1,.36,1); will-change: transform; }
-    .shell { max-width: 1320px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 290px minmax(0,1fr); gap: 22px; align-items: start; }
-    .sidebar { position: sticky; top: 20px; background: var(--surface); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 26px; padding: 18px; box-shadow: var(--shadow); max-height: calc(100vh - 40px); overflow-y: auto; }
-    .avatar { width: 58px; height: 58px; border-radius: 18px; object-fit: cover; border: 3px solid var(--surface-solid); }
-    .nav-btn { width: 100%; text-align: left; border: 0; background: transparent; color: var(--text); padding: 9px 11px; border-radius: 14px; cursor: pointer; display: flex; gap: 8px; font-size: 13px; transition: transform 200ms cubic-bezier(.22,1,.36,1), background-color 180ms ease; }
-    .nav-btn:hover { background: var(--accent-soft); transform: translate3d(4px,0,0); }
-    .nav-btn.active { background: var(--accent); color: #fff; font-weight: 600; }
-    .main-card { background: var(--surface); backdrop-filter: blur(14px); border: 1px solid var(--border); border-radius: 30px; padding: 28px 34px 36px; box-shadow: var(--shadow); }
-    .topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
-    .btn { border: 1px solid var(--border); background: var(--surface-solid); color: var(--text); padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer; }
+    .progress-fill {
+      height: 100%; width: 100%; transform-origin: left center; transform: scale3d(0, 1, 1);
+      background: linear-gradient(90deg, var(--accent), var(--purple), var(--pink));
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .shell {
+      max-width: 1340px; margin: 0 auto; padding: 20px;
+      display: grid; grid-template-columns: 294px minmax(0, 1fr); gap: 22px; align-items: start;
+    }
+    .sidebar {
+      position: sticky; top: 20px; background: var(--surface); backdrop-filter: blur(14px);
+      border: 1px solid var(--border); border-radius: 26px; padding: 18px;
+      box-shadow: var(--shadow); max-height: calc(100vh - 40px); overflow-y: auto;
+    }
+    .avatar-wrap { display: flex; gap: 12px; align-items: center; padding-bottom: 14px; border-bottom: 1px dashed var(--border); }
+    .avatar-wrap img { width: 60px; height: 60px; border-radius: 18px; object-fit: cover; border: 3px solid var(--surface-solid); }
+    .nav-group-label { margin: 14px 6px 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .nav-btn {
+      width: 100%; text-align: left; border: 0; background: transparent; color: var(--text);
+      padding: 9px 11px; border-radius: 14px; cursor: pointer; display: flex; align-items: center; gap: 9px;
+      font-size: 13px; transition: background-color 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .nav-btn:hover { background: var(--accent-soft); transform: translate3d(4px, 0, 0); }
+    .nav-btn.active { background: var(--accent); color: #fff; font-weight: 600; box-shadow: 0 8px 18px rgba(2, 132, 199, 0.24); }
+    .nav-code { font-family: "Quicksand", sans-serif; font-size: 11px; font-weight: 700; min-width: 52px; opacity: 0.9; }
+
+    .main-card {
+      background: var(--surface); backdrop-filter: blur(14px); border: 1px solid var(--border);
+      border-radius: 30px; padding: 28px 34px 36px; box-shadow: var(--shadow); min-height: 82vh;
+    }
+    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-solid); color: var(--text);
+      padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease;
+    }
+    .btn:hover { transform: translate3d(0, -2px, 0); border-color: var(--accent); }
     .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
-    .stage { opacity: 1; transform: translate3d(0,0,0); transition: opacity 260ms cubic-bezier(.22,1,.36,1), transform 260ms cubic-bezier(.22,1,.36,1); will-change: transform, opacity; }
-    .stage.leaving { opacity: 0; transform: translate3d(0,14px,0); }
-    .hero { display: flex; justify-content: space-between; gap: 16px; padding-bottom: 16px; border-bottom: 1px dashed var(--border); margin-bottom: 20px; }
-    .sticker { width: 76px; height: 76px; border-radius: 999px; display: grid; place-items: center; text-align: center; background: radial-gradient(circle at 30% 25%, #93c5fd, #4f46e5); color: #fff; font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 11px; flex-shrink: 0; animation: float 4.5s ease-in-out infinite; }
-    @keyframes float { 0%,100%{ transform: translate3d(0,0,0) rotate(-2deg);} 50%{ transform: translate3d(0,-5px,0) rotate(2deg);} }
-    .box { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 20px; padding: 18px 20px; margin-bottom: 14px; }
-    .box h3 { margin: 0 0 8px; font-family: "Fraunces", serif; font-style: italic; color: var(--accent); }
-    .note { background: var(--pink-soft); border-left: 4px solid var(--pink); border-radius: 14px; padding: 13px 16px; margin: 14px 0; font-size: 13.5px; }
+
+    .stage {
+      opacity: 1; transform: translate3d(0, 0, 0);
+      transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .stage.leaving { opacity: 0; transform: translate3d(0, 14px, 0); }
+
+    .hero-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+      padding-bottom: 18px; border-bottom: 1px dashed var(--border); margin-bottom: 22px;
+    }
+    .kicker { font-size: 12px; font-weight: 700; color: var(--pink); letter-spacing: 0.04em; text-transform: uppercase; }
+    .lesson-title { margin: 4px 0 0; font-size: clamp(25px, 3vw, 36px); line-height: 1.18; font-style: italic; }
+
+    .sticker-seal {
+      width: 82px; height: 82px; border-radius: 999px; flex-shrink: 0;
+      display: grid; place-items: center; text-align: center; padding: 8px;
+      background: radial-gradient(circle at 30% 25%, #93c5fd, #4f46e5); color: #fff;
+      font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 11px; line-height: 1.15;
+      border: 3px solid var(--surface-solid); box-shadow: 0 10px 22px rgba(79, 70, 229, 0.25);
+      animation: sealFloat 4.6s ease-in-out infinite;
+    }
+    @keyframes sealFloat { 0%, 100% { transform: translate3d(0,0,0) rotate(-2.5deg); } 50% { transform: translate3d(0,-5px,0) rotate(2.5deg); } }
+
+    .sec-h2 { margin: 24px 0 10px; font-family: "Fraunces", serif; font-style: italic; font-size: 21px; color: var(--purple); }
+    .sec-h3 { margin: 0 0 8px; font-family: "Fraunces", serif; font-style: italic; font-size: 17px; color: var(--accent); }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .box { background: var(--surface-solid); border: 1px solid var(--border); border-radius: 22px; padding: 18px 20px; margin-bottom: 14px; }
+    .box p { margin: 0 0 8px; line-height: 1.68; font-size: 14px; }
+    .box p:last-child { margin-bottom: 0; }
+    .box ul { margin: 6px 0 0; padding-left: 18px; line-height: 1.65; font-size: 13.8px; }
+    .legal-note { background: var(--pink-soft); border-left: 4px solid var(--pink); border-radius: 16px; padding: 14px 16px; margin: 16px 0; font-size: 13.5px; line-height: 1.65; }
+    .compare-box { background: var(--purple-soft); border-left: 4px solid var(--purple); border-radius: 16px; padding: 14px 16px; margin: 14px 0; font-size: 13.5px; line-height: 1.65; }
+
+    .tree-box {
+      border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px;
+      background: var(--surface-soft); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.8px; white-space: pre-line; line-height: 1.6;
+    }
+
+    .evidence-slot {
+      border: 2px dashed var(--border); border-radius: 20px; padding: 18px;
+      background: var(--surface-soft); margin: 14px 0;
+    }
+    .evidence-slot img { max-width: 100%; border-radius: 14px; display: block; margin-top: 10px; }
+
     .acc-item { border: 1px solid var(--border); border-radius: 18px; background: var(--surface-soft); margin-bottom: 10px; overflow: hidden; }
-    .acc-head { width: 100%; border: 0; background: transparent; color: var(--text); padding: 13px 16px; display: flex; justify-content: space-between; cursor: pointer; font-weight: 600; text-align: left; }
-    .acc-col { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms cubic-bezier(.22,1,.36,1); }
+    .acc-head { width: 100%; border: 0; background: transparent; color: var(--text); padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; font-weight: 600; text-align: left; }
+    .acc-col { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 260ms cubic-bezier(0.22, 1, 0.36, 1); }
     .acc-item.open .acc-col { grid-template-rows: 1fr; }
     .acc-in { overflow: hidden; }
-    .acc-body { padding: 0 16px 14px; font-size: 13.5px; line-height: 1.65; }
-    .tree { border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px; background: var(--surface-soft); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; white-space: pre-line; }
+    .acc-body { padding: 0 16px 15px; font-size: 13.5px; line-height: 1.65; }
+
+    .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-    th { background: var(--surface-soft); }
-    .pill { border-radius: 999px; padding: 3px 9px; font-size: 11px; font-weight: 700; display: inline-block; }
-    .ok { background: var(--ok-bg); color: var(--ok-text); }
-    .warn { background: var(--warn-bg); color: var(--warn-text); }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    .pill { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; }
+    .pill-ok { background: var(--ok-bg); color: var(--ok-text); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn-text); }
+    .pill-pink { background: var(--pink-soft); color: var(--pink); }
+
+    .step-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
+    .step-pill { width: 34px; height: 34px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); font-family: "Quicksand", sans-serif; font-weight: 700; cursor: pointer; }
+    .step-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
     .drag-list { display: grid; gap: 8px; }
-    .drag-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-soft); cursor: grab; }
-    .pager { display: flex; justify-content: space-between; margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--border); }
-    .toast { position: fixed; right: 20px; bottom: 20px; background: var(--text); color: var(--surface-solid); padding: 10px 16px; border-radius: 999px; font-size: 13px; opacity: 0; transform: translate3d(0,10px,0); transition: all 200ms ease; pointer-events: none; }
-    .toast.show { opacity: 1; transform: translate3d(0,0,0); }
-    @media (max-width: 900px) { .shell { grid-template-columns: 1fr; } .sidebar { position: static; max-height: none; } }
-    @media print { .sidebar,.topbar,.pager,.progress-bar,.toast{display:none!important;} .acc-col{grid-template-rows:1fr!important;} }
+    .drag-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-soft); cursor: grab; font-size: 13px; }
+
+    .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--border); }
+    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 80; background: var(--text); color: var(--surface-solid); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; transform: translate3d(0, 10px, 0); transition: all 200ms ease; pointer-events: none; }
+    .toast.show { opacity: 1; transform: translate3d(0, 0, 0); }
+    .mobile-toggle { display: none; }
+
+    @media (max-width: 920px) {
+      .shell { grid-template-columns: 1fr; }
+      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 285px; max-height: 100vh; border-radius: 0 24px 24px 0; z-index: 70; transform: translate3d(-105%, 0, 0); transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+      .sidebar.open { transform: translate3d(0, 0, 0); }
+      .mobile-toggle { display: inline-flex; }
+      .grid-2, .grid-4 { grid-template-columns: 1fr; }
+      .main-card { padding: 20px; }
+    }
+    @media print {
+      .sidebar, .topbar, .pager, .progress-bar, .toast { display: none !important; }
+      .acc-col { grid-template-rows: 1fr !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="progress-bar"><div class="progress-fill" id="bar"></div></div>
+  <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
   <div class="shell">
-    <aside class="sidebar">
-      <div style="display:flex;gap:12px;align-items:center;padding-bottom:14px;border-bottom:1px dashed var(--border);margin-bottom:12px;">
-        <img class="avatar" src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80" alt="Ngọc Mai" />
+    <aside class="sidebar" id="sidebar">
+      <div class="avatar-wrap">
+        <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80" alt="Phùng Thị Ngọc Mai" />
         <div>
-          <div class="font-cute" style="font-weight:700;">Phùng Thị Ngọc Mai</div>
+          <div class="font-cute" style="font-weight:700;font-size:15px;">Phùng Thị Ngọc Mai</div>
           <div style="font-size:12px;color:var(--muted);">K70A4 · VNU-UL</div>
         </div>
       </div>
-      <div id="nav"></div>
+      <div class="nav-group-label">Mục lục hồ sơ</div>
+      <div id="navList"></div>
     </aside>
+
     <main class="main-card">
       <div class="topbar">
-        <span style="font-size:12.5px;color:var(--muted);font-weight:600;">VNU1001 · Nhập môn Công nghệ số & Ứng dụng AI</span>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button class="btn mobile-toggle" id="btnMenu">☰ Mục lục</button>
+          <span style="font-size:12.5px;color:var(--muted);font-weight:600;">VNU1001 · Nhập môn Công nghệ số & Ứng dụng AI</span>
+        </div>
         <div style="display:flex;gap:8px;">
-          <button class="btn" id="themeBtn">Sáng / Tối</button>
-          <button class="btn primary" id="pdfBtn">Xuất PDF</button>
+          <button class="btn" id="btnTheme">Sáng / Tối</button>
+          <button class="btn primary" id="btnPrint">Xuất PDF</button>
         </div>
       </div>
+
       <section class="stage" id="stage"></section>
+
       <div class="pager">
-        <button class="btn" id="prevBtn">← Trước</button>
-        <button class="btn primary" id="nextBtn">Tiếp →</button>
+        <button class="btn" id="btnPrev">← Mục trước</button>
+        <button class="btn primary" id="btnNext">Mục tiếp theo →</button>
       </div>
     </main>
   </div>
   <div class="toast" id="toast"></div>
 
   <script>
-    const EVIDENCE_SLOTS = {
-      b1_tree: { label: "Khung minh chứng Bài 01 (cây thư mục)", url: "" },
-      b5_infographic: { label: "Khung minh chứng Bài 05 (Infographic)", url: "" },
-      b6_pledge: { label: "Khung minh chứng Bài 06 (Cam kết AI)", url: "" }
+    // =========================================================================
+    // CẤU HÌNH MINH CHỨNG — Đã bỏ minh chứng Bài 02 và bỏ minh chứng Sheet Bài 04
+    // =========================================================================
+    const EVIDENCE_CONFIG = {
+      b1_tree: { title: "Minh chứng Bài 01 — Cây thư mục & thao tác tệp tin", url: "" },
+      b5_infographic: { title: "Minh chứng Bài 05 — Infographic AI có trách nhiệm", url: "" },
+      b6_pledge: { title: "Minh chứng Bài 06 — Cam kết & khai báo AI", url: "" }
     };
 
     const SECTIONS = [
-      { id: "intro", code: "Mở đầu", title: "Lời mở đầu & Định hướng", seal: "🐰 K70A4\nVNU-UL",
-        body: "Hồ sơ tổng hợp 6 bài thực hành cốt lõi (VNU1001) của Phùng Thị Ngọc Mai (K70A4 – Trường Đại học Luật, ĐHQGHN), đặt trọng tâm vào kiểm chứng nguồn, liêm chính học thuật và trách nhiệm pháp lý." },
-      { id: "b1", code: "Bài 01", title: "Thao tác cơ bản với tệp tin và thư mục", seal: "🐻 Hồ sơ\nSố",
-        goal: "Tạo mới, đổi tên, sao chép, di chuyển, xóa vào thùng rác, xóa vĩnh viễn và khôi phục dữ liệu.",
-        tree: "Documents/\n└── ThucHanh_PhungThiNgocMai/\n    ├── GhiChuQuanTrong.txt   (đã khôi phục từ Thùng rác)\n    └── TaiLieu/\n        └── GhiChuQuanTrong.txt   (bản sao chép)",
-        slot: "b1_tree",
-        note: "Bảo toàn bản gốc và lịch sử thao tác giúp giữ giá trị chứng minh điện tử trong thực hành pháp lý." },
-      { id: "b2", code: "Bài 02", title: "Tìm kiếm và đánh giá thông tin học thuật", seal: "🐱 CRAAP\nCheck",
-        goal: "Đề tài: Ứng dụng AI trong học tập, nghiên cứu và thực hành pháp luật tại bậc đại học (không gắn khung minh chứng riêng).",
+      {
+        id: "intro", code: "Mở đầu", title: "Lời mở đầu & Giới thiệu", kicker: "VNU1001 · K70A4", seal: "🐰 K70A4\nVNU-UL",
+        type: "intro",
+        meta: "Sinh viên: Phùng Thị Ngọc Mai · Lớp: K70A4 – Ngành Luật học · Trường Đại học Luật – ĐHQGHN (VNU-UL) · Học phần: VNU1001",
+        opening: "Hồ sơ lưu trữ và hệ thống hóa toàn bộ sản phẩm thực hành, quy trình làm việc, minh chứng thao tác và phần tự phản ánh học thuật trong học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo (VNU1001).",
+        about: "Sinh viên khóa K70 ngành Luật học tại VNU-UL, quan tâm đến nghiên cứu pháp lý so sánh, phân tích văn bản QPPL, soạn thảo hồ sơ tố tụng; tham gia CLB Diễn án (DAC) và CLB Truyền thông CCFD.",
+        goals: [
+          "Hiểu bản chất và cơ chế vận hành của AI để kiểm soát rủi ro ảo giác pháp lý.",
+          "Rèn tư duy hệ thống trong quản trị hồ sơ, văn bản QPPL và án lệ.",
+          "Thiết lập ranh giới đạo đức và liêm chính học thuật khi dùng AI.",
+          "Định hướng tốt nghiệp loại Giỏi (GPA >= 3.2/4.0), giữ vai trò chủ thể quyết định."
+        ]
+      },
+      {
+        id: "bai-01", code: "Bài 01", title: "Thao tác cơ bản với tệp tin và thư mục", kicker: "Bài thực hành 01", seal: "🐻 Hồ sơ\nSố",
+        goal: "Quản trị tệp tin và thư mục trên Windows File Explorer / macOS Finder: tạo mới, đổi tên, sao chép, di chuyển, xóa vào thùng rác, xóa vĩnh viễn và khôi phục dữ liệu.",
+        tree: "Documents/\n└── ThucHanh_PhungThiNgocMai/\n    ├── GhiChuQuanTrong.txt   (đã khôi phục từ Thùng rác)\n    └── TaiLieu/\n        └── GhiChuQuanTrong.txt   (bản sao chép)\n    (Tệp DiChuyen.txt đã bị xóa vĩnh viễn)",
+        steps: [
+          "Hình 1. Tạo thư mục ThucHanh_PhungThiNgocMai trong Documents (không dấu).",
+          "Hình 2. Mở thư mục ThucHanh_PhungThiNgocMai.",
+          "Hình 3. Tạo tệp GhiChu.txt bằng Notepad / TextEdit.",
+          "Hình 4. Đổi tên thành GhiChuQuanTrong.txt.",
+          "Hình 5. Tạo thư mục con TaiLieu.",
+          "Hình 6. Sao chép GhiChuQuanTrong.txt vào TaiLieu.",
+          "Hình 7. Tạo tệp DiChuyen.txt.",
+          "Hình 8. Di chuyển DiChuyen.txt vào TaiLieu.",
+          "Hình 9. Xóa GhiChuQuanTrong.txt vào Thùng rác.",
+          "Hình 10. Xóa vĩnh viễn DiChuyen.txt (Shift + Delete).",
+          "Hình 11. Khôi phục GhiChuQuanTrong.txt từ Thùng rác."
+        ],
+        evidence: "b1_tree",
+        note: "Bảo toàn bản gốc và lịch sử thao tác giúp giữ giá trị chứng minh điện tử trong hồ sơ pháp lý."
+      },
+      {
+        id: "bai-02", code: "Bài 02", title: "Tìm kiếm và đánh giá thông tin học thuật", kicker: "Bài thực hành 02", seal: "🐱 CRAAP\nCheck",
+        goal: "Đề tài: Ứng dụng Trí tuệ nhân tạo (AI) trong học tập, nghiên cứu và thực hành pháp luật tại bậc đại học.",
         sources: [
-          ["1", "Zawacki-Richter et al. (2019)", "Bài báo", "★★★ Rất cao"],
+          ["1", "Zawacki-Richter và cộng sự (2019)", "Bài báo", "★★★ Rất cao"],
           ["2", "Surden (2019)", "Bài báo", "★★★ Rất cao"],
-          ["3", "Choi et al. (2023)", "Bài báo", "★★★ Rất cao"],
-          ["4", "UNESCO (2021)", "Báo cáo", "★★★ Rất cao"],
-          ["5", "Tạp chí Khoa học ĐHQGHN: Luật học (2024–2025)", "Trong nước", "★★★ Rất cao"]
+          ["3", "Chen, Chen & Lin (2020)", "Bài báo", "★★★ Rất cao"],
+          ["4", "Choi, Hickman, Monahan & Schwarcz (2023)", "Bài báo", "★★★ Rất cao"],
+          ["5", "Kasneci và cộng sự (2023)", "Bài báo", "★★★ Rất cao"],
+          ["6", "Tạp chí Khoa học ĐHQGHN: Luật học (2024–2025)", "Trong nước", "★★★ Rất cao"]
         ],
-        note: "Áp dụng CRAAP (C–R–A–A–P); không dùng đầu ra AI làm căn cứ viện dẫn điều luật." },
-      { id: "b3", code: "Bài 03", title: "Viết prompt hiệu quả cho các tác vụ học tập", seal: "🐥 CLEAR\nPrompt",
-        goal: "So sánh Cơ bản – Cải tiến – Nâng cao theo khung CLEAR trên 3 tác vụ Luật.",
         acc: [
-          ["Tác vụ 1 – Tóm tắt vụ kiện", "Khóa phạm vi, nguyên đơn/bị đơn, tác động và bài học pháp lý tại Việt Nam."],
-          ["Tác vụ 2 – Fair use", "Định nghĩa, 4 yếu tố luật Mỹ, ví dụ AI tạo sinh và đối chiếu Luật SHTT Việt Nam."],
-          ["Tác vụ 3 – Đề ôn tập", "Tạo câu hỏi kèm đáp án nhưng bắt buộc đối chiếu lại điều khoản bản gốc."]
+          ["C – Currency (Tính cập nhật)", "Ưu tiên văn bản hợp nhất và nghiên cứu giai đoạn 2019–2025."],
+          ["R – Relevance (Sự liên quan)", "Bám sát đào tạo luật, nghiên cứu và rủi ro ảo giác pháp lý."],
+          ["A – Authority (Tác giả & nguồn gốc)", "Springer, IEEE, Elsevier, SSRN, UNESCO, ĐHQGHN."],
+          ["A – Accuracy (Tính chính xác)", "Đối chiếu bản gốc PDF trước khi đưa vào báo cáo."],
+          ["P – Purpose (Mục đích)", "Học thuật, chính sách, phi thương mại."]
         ],
-        note: "Prompt tối ưu cải thiện cấu trúc, không thay thế bước kiểm chứng sự thật." },
-      { id: "b4", code: "Bài 04", title: "Hợp tác nhóm trực tuyến — Lịch sử Đảng (Nhóm 10)", seal: "🐧 Nhóm 10\nMessenger",
-        goal: "Dự án nhóm môn Lịch sử Đảng Cộng sản Việt Nam (Đường lối đối ngoại thời kỳ Đổi mới); điều phối qua Messenger (không dùng Zalo, không dùng Poll).",
-        tree: "BÀI LỊCH SỬ ĐẢNG NHÓM 10/\n├── Bảng phân chia nhiệm vụ (Google Docs)\n└── BÀI TẬP NHÓM LỊCH SỬ ĐẢNG - ĐƯỜNG LỐI ĐỐI NGOẠI THỜI KỲ ĐỔI MỚI (Google Slides)",
+        note: "Đã bỏ khung minh chứng theo yêu cầu; mọi trích dẫn điều luật phải kiểm tra hiệu lực trên văn bản gốc."
+      },
+      {
+        id: "bai-03", code: "Bài 03", title: "Viết prompt hiệu quả cho các tác vụ học tập", kicker: "Bài thực hành 03", seal: "🐥 CLEAR\nPrompt",
+        goal: "Áp dụng mô hình CLEAR (Context – Role – Explicit – Audience – Refine) qua 3 cấp độ prompt cho sinh viên Luật.",
+        acc: [
+          ["Tác vụ 1 – Tóm tắt vụ kiện Getty Images & Stability AI", "Cơ bản chung chung → Nâng cao tách nguyên đơn/bị đơn, vấn đề pháp lý, tác động và bài học tại Việt Nam."],
+          ["Tác vụ 2 – Giải thích fair use", "Cơ bản định nghĩa ngắn → Nâng cao 4 yếu tố luật Mỹ, ví dụ AI tạo sinh và đối chiếu Luật SHTT Việt Nam."],
+          ["Tác vụ 3 – Tạo bộ câu hỏi ôn tập BLHS 2015", "Phân tầng trắc nghiệm, tự luận, tình huống; bắt buộc đối chiếu lại điều khoản bản gốc."]
+        ],
+        compare: "Prompt chặt chẽ cải thiện cấu trúc và mạch lập luận, không tự động bảo đảm 100% tính đúng sự thật.",
+        note: "Luôn rà lại số điều, khoản và hiệu lực văn bản trước khi sử dụng."
+      },
+      {
+        id: "bai-04", code: "Bài 04", title: "Hợp tác nhóm trực tuyến — Lịch sử Đảng (Nhóm 10)", kicker: "Bài thực hành 04", seal: "🐧 Nhóm 10\nMessenger",
+        goal: "Dự án nhóm môn Lịch sử Đảng Cộng sản Việt Nam (Đường lối đối ngoại thời kỳ Đổi mới). Điều phối qua Messenger (không dùng Zalo, không dùng Poll).",
+        tree: "Drive của tôi > BÀI LỊCH SỬ ĐẢNG NHÓM 10/\n├── Bảng phân chia nhiệm vụ (Google Docs)\n└── BÀI TẬP NHÓM LỊCH SỬ ĐẢNG - ĐƯỜNG LỐI ĐỐI NGOẠI THỜI KỲ ĐỔI MỚI (Google Slides)",
         tasks: [
-          ["Giai đoạn 1", "Thống nhất đề cương & lập Bảng phân chia nhiệm vụ", "Nhóm 10", "04/12", "Hoàn thành"],
-          ["Giai đoạn 2", "Soạn nội dung & thiết kế Slide bài tập nhóm", "Ngọc Mai & TV", "10/12", "Đang thực hiện"],
+          ["Giai đoạn 1", "Thống nhất đề cương & lập Bảng phân chia nhiệm vụ", "Nhóm 10", "04/12", "Hoàn thành đúng hạn"],
+          ["Giai đoạn 1", "Đối chiếu tài liệu đường lối đối ngoại thời kỳ Đổi mới", "Ngọc Mai & TV2", "06/12", "Hoàn thành đúng hạn"],
+          ["Giai đoạn 2", "Soạn nội dung trọng tâm & luận cứ phản biện", "Ngọc Mai", "08/12", "Đang thực hiện"],
+          ["Giai đoạn 2", "Thiết kế Slide bài tập nhóm", "Ngọc Mai & TV3", "10/12", "Đang thực hiện"],
           ["Giai đoạn 3", "Chuẩn bị câu hỏi phản biện & thuyết trình", "Cả nhóm", "15/12", "Chưa bắt đầu"]
         ],
-        note: "Cấu trúc Drive gọn 2 tệp chính; mọi chốt hạn và trao đổi nhanh thực hiện trên Messenger." },
-      { id: "b5", code: "Bài 05", title: "Lập kế hoạch & sáng tạo nội dung số đa phương tiện", seal: "☁️ Gen AI\nSáng tạo",
-        goal: "Infographic 'Sử dụng AI có trách nhiệm trong học thuật' — Ước lượng đóng góp tổng thể: Tôi 68% – AI 32%.",
-        slot: "b5_infographic",
-        note: "AI hỗ trợ gợi ý khung và nền; người học kiểm chứng pháp lý, thay font và chịu trách nhiệm đăng tải." },
-      { id: "b6", code: "Bài 06", title: "Sử dụng AI có trách nhiệm trong học tập & nghiên cứu", seal: "🦉 Liêm\nchính",
-        goal: "Khung pháp lý (Thông tư 49/2026/TT-BGDĐT, Luật AI 134/2025/QH15, QĐ 3499/QĐ-ĐHQGHN) & 6 nguyên tắc cá nhân.",
-        pledges: [
-          "1. Minh bạch khi dùng AI", "2. AI hỗ trợ, không thay thế", "3. Luôn kiểm chứng nguồn gốc",
-          "4. Tôn trọng bản quyền", "5. Bảo vệ dữ liệu cá nhân", "6. Chịu trách nhiệm bản nộp"
+        compare: "Khối minh chứng Google Sheets đã được gỡ khỏi Portfolio; Drive chỉ giữ 2 tệp chính nên nhóm ghi rõ phiên bản cập nhật và chốt lịch trực tiếp trên Messenger.",
+        note: "Không sử dụng Poll trên Messenger; phân định rõ trách nhiệm nội dung, slide và phản biện."
+      },
+      {
+        id: "bai-05", code: "Bài 05", title: "Lập kế hoạch & sáng tạo nội dung số đa phương tiện", kicker: "Bài thực hành 05", seal: "☁️ Gen AI\nSáng tạo",
+        goal: "Infographic 'Sử dụng AI có trách nhiệm trong học thuật' kết hợp Claude/ChatGPT, Gemini (hình nền) và Canva AI. Ước lượng đóng góp tổng thể: Tôi 68% – AI 32%.",
+        evidence: "b5_infographic",
+        note: "Nếu infographic truyền tải sai quy định pháp luật, người đăng tải chịu trách nhiệm cuối cùng."
+      },
+      {
+        id: "bai-06", code: "Bài 06", title: "Sử dụng AI có trách nhiệm trong học tập & nghiên cứu", kicker: "Bài thực hành 06", seal: "🦉 Liêm\nchính",
+        goal: "Đối chiếu Thông tư 49/2026/TT-BGDĐT, Luật Trí tuệ nhân tạo 134/2025/QH15, Thông tư 02/2025/TT-BGDĐT, QĐ 3499/QĐ-ĐHQGHN và 6 nguyên tắc cá nhân.",
+        acc: [
+          ["1. Minh bạch", "Khai báo rõ khâu dùng AI khi bài tập yêu cầu."],
+          ["2. AI hỗ trợ, không thay thế", "Tự viết lập luận cốt lõi và quyết định pháp lý."],
+          ["3. Luôn kiểm chứng", "Không trích dẫn điều luật, án lệ hay số liệu chưa đối chiếu bản gốc."],
+          ["4. Tôn trọng bản quyền", "Không đạo văn hay sao chép trái phép."],
+          ["5. Giữ quyền tác giả thật", "Chỉ nộp phần hiểu sâu và bảo vệ được khi thi vấn đáp."],
+          ["6. Bảo vệ dữ liệu", "Không đưa thông tin cá nhân hay hồ sơ mật lên AI công cộng."]
         ],
-        slot: "b6_pledge",
-        note: "Tự viết trước, AI phản biện sau; khai báo rõ ràng bảo vệ liêm chính học thuật." }
+        evidence: "b6_pledge",
+        note: "Quy tắc: Tự viết trước, AI phản biện sau; khai báo minh bạch ở cuối bài."
+      },
+      {
+        id: "overview", code: "Tổng quan", title: "Tổng quan bài tập & Đánh giá năng lực", kicker: "Rubric VNU1001", seal: "📊 6 Bài\nHoàn tất",
+        type: "overview",
+        scores: [
+          ["Tư duy phản biện", 88],
+          ["Biên tập & kiểm chứng thông tin pháp lý", 90],
+          ["Liêm chính học thuật", 95],
+          ["Trình bày & tổ chức nội dung", 87]
+        ]
+      },
+      {
+        id: "outro", code: "Lời kết", title: "Trang tổng kết & Khai báo AI", kicker: "Hoàn thiện · 12/2026", seal: "🌈 Lời\nkết",
+        type: "outro",
+        disclosure: "Trong quá trình xây dựng Digital Portfolio này, tôi có sử dụng AI hỗ trợ gợi ý cấu trúc và dựng bố cục; toàn bộ nội dung học thuật, định hướng ngành Luật (bao gồm dự án nhóm Lịch sử Đảng qua Messenger ở Bài 04) và quyết định biên tập do tôi rà soát. Đóng góp cá nhân ước lượng trên 75%."
+      }
     ];
 
-    const state = { idx: 0, busy: false, pledged: new Set([0, 1]) };
+    const state = { idx: 0, busy: false, step: 0 };
     const $ = (id) => document.getElementById(id);
-    const toast = (m) => { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 1600); };
 
     function renderNav() {
-      $("nav").innerHTML = SECTIONS.map((s, i) => `<button class="nav-btn ${i === state.idx ? "active" : ""}" data-i="${i}"><strong>${s.code}</strong><span>${s.title}</span></button>`).join("");
-      $("nav").querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => goTo(Number(b.dataset.i))));
+      $("navList").innerHTML = SECTIONS.map((s, i) =>
+        `<button class="nav-btn ${i === state.idx ? "active" : ""}" data-i="${i}"><span class="nav-code">${s.code}</span><span>${s.title}</span></button>`
+      ).join("");
+      $("navList").querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => { goTo(Number(b.dataset.i)); $("sidebar").classList.remove("open"); }));
     }
 
-    function slotHtml(key) {
-      const s = EVIDENCE_SLOTS[key];
-      if (!s) return "";
-      return `<div class="box"><h3>${s.label}</h3>${s.url ? `<img src="${s.url}" alt="${s.label}" style="max-width:100%;border-radius:12px;" />` : `<div class="tree">Chưa gắn ảnh — cập nhật URL trong EVIDENCE_SLOTS.${key}</div>`}</div>`;
+    function evidenceHtml(key) {
+      const cfg = EVIDENCE_CONFIG[key];
+      if (!cfg) return "";
+      return `<div class="evidence-slot"><strong>${cfg.title}</strong><div style="font-size:12.5px;color:var(--muted);margin-top:4px;">${cfg.url ? "Đã gắn minh chứng" : "Chưa gắn ảnh — bổ sung URL trong EVIDENCE_CONFIG." + key}</div>${cfg.url ? `<img src="${cfg.url}" alt="${cfg.title}" />` : ""}</div>`;
     }
 
     function renderStage() {
       const s = SECTIONS[state.idx];
-      let html = `<div class="hero"><div><div style="font-size:12px;font-weight:700;color:var(--pink);text-transform:uppercase;">${s.code}</div><h1 class="font-display" style="margin:4px 0 0;font-style:italic;font-size:clamp(24px,3vw,36px);">${s.title}</h1></div><div class="sticker">${s.seal.replace(/\n/g,"<br>")}</div></div>`;
-      if (s.body) html += `<div class="box"><h3>Giới thiệu</h3><p style="margin:0;line-height:1.7;">${s.body}</p></div>`;
-      if (s.goal) html += `<div class="box"><h3>Mục tiêu & Phạm vi</h3><p style="margin:0;line-height:1.7;">${s.goal}</p></div>`;
-      if (s.tree) html += `<div class="box"><h3>Cấu trúc tệp / Drive</h3><div class="tree">${s.tree}</div></div>`;
-      if (s.sources) html += `<div class="box"><h3>Nguồn tiêu biểu</h3><table><thead><tr><th>STT</th><th>Tài liệu</th><th>Loại</th><th>Độ tin cậy</th></tr></thead><tbody>${s.sources.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
-      if (s.acc) html += s.acc.map(([t,b],i)=>`<div class="acc-item ${i===0?"open":""}"><button class="acc-head"><span>${t}</span><span>▾</span></button><div class="acc-col"><div class="acc-in"><div class="acc-body">${b}</div></div></div></div>`).join("");
-      if (s.tasks) html += `<div class="box"><h3>Bảng phân công (kéo để đổi thứ tự)</h3><div class="drag-list">${s.tasks.map((t,i)=>`<div class="drag-item" draggable="true" data-i="${i}"><span><strong>${t[0]}</strong> · ${t[1]} <em>(${t[2]}, ${t[3]})</em></span><span class="pill ${t[4]==="Hoàn thành"?"ok":"warn"}">${t[4]}</span></div>`).join("")}</div></div>`;
-      if (s.pledges) html += `<div class="box"><h3>Cam kết cá nhân (${state.pledged.size}/${s.pledges.length})</h3>${s.pledges.map((p,i)=>`<div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px dashed var(--border);"><span>${p}</span><button class="btn pbtn ${state.pledged.has(i)?"primary":""}" data-p="${i}">${state.pledged.has(i)?"Đã cam kết ✓":"Cam kết"}</button></div>`).join("")}</div>`;
-      if (s.slot) html += slotHtml(s.slot);
-      if (s.note) html += `<div class="note"><strong>Góc nhìn pháp lý & lưu ý:</strong> ${s.note}</div>`;
+      let html = `<div class="hero-head"><div><div class="kicker">${s.kicker}</div><h1 class="font-display lesson-title">${s.title}</h1></div><div class="sticker-seal">${s.seal.replace(/\n/g, "<br>")}</div></div>`;
+
+      if (s.type === "intro") {
+        html += `<div class="box"><p style="color:var(--muted);font-size:13px;">${s.meta}</p><p>${s.opening}</p><p>${s.about}</p></div>`;
+        html += `<div class="box"><h3 class="sec-h3">Mục tiêu học tập & định hướng</h3><ul>${s.goals.map((g) => `<li>${g}</li>`).join("")}</ul></div>`;
+      } else if (s.type === "overview") {
+        html += `<div class="grid-4">${[
+          ["6", "Bài thực hành"], ["14", "Công cụ số & AI"], ["10+", "Nguồn CRAAP"], ["9", "Prompt đối chiếu"]
+        ].map(([v, l]) => `<div class="box" style="margin:0;text-align:center;"><div class="font-cute" style="font-size:26px;font-weight:700;color:var(--accent);">${v}</div><div style="font-size:12px;color:var(--muted);">${l}</div></div>`).join("")}</div>`;
+        html += `<h2 class="sec-h2">Tự đánh giá năng lực học thuật</h2><div class="box">${s.scores.map(([n, v]) => `<div style="margin-bottom:12px;"><div style="display:flex;justify-content:space-between;font-size:13.5px;"><span>${n}</span><strong>${v}%</strong></div><div style="height:10px;border-radius:999px;background:var(--accent-soft);overflow:hidden;margin-top:5px;"><div style="height:100%;width:${v}%;background:linear-gradient(90deg,var(--accent),var(--pink));"></div></div></div>`).join("")}</div>`;
+      } else if (s.type === "outro") {
+        html += `<div class="box"><h3 class="sec-h3">Lời khai báo sử dụng AI</h3><p>${s.disclosure}</p><p style="color:var(--muted);font-size:13px;margin-top:10px;">Ngày hoàn thiện: Tháng 12/2026</p></div>`;
+      } else {
+        html += `<div class="box"><h3 class="sec-h3">Mục tiêu & Phạm vi</h3><p>${s.goal}</p></div>`;
+        if (s.tree) html += `<div class="box"><h3 class="sec-h3">Cấu trúc lưu trữ</h3><div class="tree-box">${s.tree}</div></div>`;
+        if (s.steps) {
+          html += `<div class="box"><h3 class="sec-h3">Các bước thực hành (1–11)</h3><div class="step-strip">${s.steps.map((_, i) => `<button class="step-pill ${i === state.step ? "active" : ""}" data-s="${i}">${i + 1}</button>`).join("")}</div><div class="compare-box" style="margin:0;">${s.steps[state.step]}</div></div>`;
+        }
+        if (s.sources) {
+          html += `<div class="box"><h3 class="sec-h3">Bảng tổng hợp nguồn tiêu biểu</h3><div class="table-wrap"><table><thead><tr><th>STT</th><th>Tài liệu</th><th>Loại</th><th>Độ tin cậy</th></tr></thead><tbody>${s.sources.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>`;
+        }
+        if (s.tasks) {
+          html += `<div class="box"><h3 class="sec-h3">Bảng phân công nhóm (kéo để đổi thứ tự)</h3><div class="drag-list">${s.tasks.map((t, i) => `<div class="drag-item" draggable="true" data-i="${i}"><span><strong>${t[0]}</strong> · ${t[1]} <em>(${t[2]}, hạn ${t[3]})</em></span><span class="pill ${t[4].includes("Hoàn") ? "pill-ok" : t[4].includes("Đang") ? "pill-warn" : "pill-pink"}">${t[4]}</span></div>`).join("")}</div></div>`;
+        }
+        if (s.acc) {
+          html += `<h2 class="sec-h2">Chi tiết đối chiếu</h2>` + s.acc.map(([t, b], i) => `<div class="acc-item ${i === 0 ? "open" : ""}"><button class="acc-head"><span>${t}</span><span>▾</span></button><div class="acc-col"><div class="acc-in"><div class="acc-body">${b}</div></div></div></div>`).join("");
+        }
+        if (s.compare) html += `<div class="compare-box"><strong>So sánh & ghi chú điều phối:</strong> ${s.compare}</div>`;
+        if (s.evidence) html += evidenceHtml(s.evidence);
+        if (s.note) html += `<div class="legal-note"><strong>Góc nhìn pháp lý:</strong> ${s.note}</div>`;
+      }
+
       $("stage").innerHTML = html;
 
-      document.querySelectorAll(".acc-head").forEach(h => h.addEventListener("click", () => h.parentElement.classList.toggle("open")));
-      document.querySelectorAll(".pbtn").forEach(b => b.addEventListener("click", () => { const i=Number(b.dataset.p); state.pledged.has(i)?state.pledged.delete(i):state.pledged.add(i); renderStage(); toast("Đã cập nhật cam kết"); }));
+      document.querySelectorAll(".acc-head").forEach((h) => h.addEventListener("click", () => h.parentElement.classList.toggle("open")));
+      document.querySelectorAll(".step-pill").forEach((b) => b.addEventListener("click", () => { state.step = Number(b.dataset.s); renderStage(); }));
 
       let dragFrom = null;
-      document.querySelectorAll(".drag-item").forEach(el => {
+      document.querySelectorAll(".drag-item").forEach((el) => {
         el.addEventListener("dragstart", () => { dragFrom = Number(el.dataset.i); });
         el.addEventListener("dragover", (e) => e.preventDefault());
         el.addEventListener("drop", () => {
@@ -198,30 +433,34 @@
           const item = s.tasks.splice(dragFrom, 1)[0];
           s.tasks.splice(to, 0, item);
           renderStage();
-          toast("Đã cập nhật thứ tự đầu việc");
         });
       });
 
       const ratio = SECTIONS.length > 1 ? state.idx / (SECTIONS.length - 1) : 0;
-      requestAnimationFrame(() => { $("bar").style.transform = `scale3d(${ratio},1,1)`; });
+      requestAnimationFrame(() => { $("progressFill").style.transform = `scale3d(${ratio}, 1, 1)`; });
     }
 
     function goTo(next) {
       next = Math.max(0, Math.min(SECTIONS.length - 1, next));
       if (next === state.idx || state.busy) return;
       state.busy = true;
+      state.step = 0;
       $("stage").classList.add("leaving");
       setTimeout(() => {
         state.idx = next; renderNav(); renderStage();
+        window.scrollTo({ top: 0, behavior: "smooth" });
         requestAnimationFrame(() => { $("stage").classList.remove("leaving"); state.busy = false; });
       }, 170);
     }
 
-    $("prevBtn").addEventListener("click", () => goTo(state.idx - 1));
-    $("nextBtn").addEventListener("click", () => goTo(state.idx + 1));
-    $("themeBtn").addEventListener("click", () => document.documentElement.classList.toggle("dark"));
-    $("pdfBtn").addEventListener("click", () => window.print());
-    renderNav(); renderStage();
+    $("btnPrev").addEventListener("click", () => goTo(state.idx - 1));
+    $("btnNext").addEventListener("click", () => goTo(state.idx + 1));
+    $("btnTheme").addEventListener("click", () => document.documentElement.classList.toggle("dark"));
+    $("btnPrint").addEventListener("click", () => window.print());
+    $("btnMenu").addEventListener("click", () => $("sidebar").classList.toggle("open"));
+
+    renderNav();
+    renderStage();
   </script>
 </body>
 </html>
