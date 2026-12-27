@@ -44,7 +44,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Decorative floating clouds & sparkles */
     @keyframes floatSlow {
       0%, 100% { transform: translate3d(0, 0, 0); }
       50% { transform: translate3d(0, -8px, 0); }
@@ -56,7 +55,6 @@
     .bob { animation: floatSlow 3.8s ease-in-out infinite; will-change: transform; }
     .bob-tilt { animation: floatTilt 4.2s ease-in-out infinite; will-change: transform; }
 
-    /* Cards & Dividers */
     .dashed-hr { border: 0; border-top: 1.5px dashed #B9D9FC; }
     .ref-card {
       background: rgba(255, 255, 255, 0.94);
@@ -76,13 +74,11 @@
       border-radius: 16px;
     }
 
-    /* Left Sidebar */
     .sidebar-shell {
       background: linear-gradient(180deg, #E3F1FF 0%, #ECF5FF 55%, #EEEBFF 100%);
       border-right: 1.5px solid #C7E2FF;
     }
 
-    /* Portrait Face Photo Frame */
     .face-frame {
       aspect-ratio: 3 / 4;
       border: 2.5px dashed #7BB6FA;
@@ -98,11 +94,9 @@
       box-shadow: 0 14px 28px -12px rgba(96, 165, 250, 0.42);
     }
 
-    /* Quick-edit modal backdrop */
     #profileModal.hidden { display: none; }
     #profileModal { display: flex; }
 
-    /* Timeline TOC */
     .toc-line { position: relative; padding-left: 22px; }
     .toc-line::before {
       content: "";
@@ -145,7 +139,6 @@
       transform: translateY(-50%) scale(1.2);
     }
 
-    /* Floating Orb Badge */
     .orb-badge {
       background: radial-gradient(circle at 30% 25%, #B9DCFF 0%, #60A5FA 65%, #818CF8 100%);
       box-shadow: 0 14px 28px -10px rgba(96, 165, 250, 0.55);
@@ -154,7 +147,6 @@
     }
     .orb-badge:hover { transform: scale(1.08) rotate(-8deg); }
 
-    /* Hardware-accelerated Page Transitions */
     .page-view { display: none; opacity: 0; }
     .page-view.active {
       display: block;
@@ -166,7 +158,6 @@
       to   { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
     }
 
-    /* Ultra-smooth Accordion */
     .acc-panel {
       display: grid;
       grid-template-rows: 0fr;
@@ -178,7 +169,6 @@
     .acc-arrow { transition: transform 0.32s var(--spring); }
     .acc-card.open .acc-arrow { transform: rotate(180deg); }
 
-    /* Empty Evidence Upload Frame */
     .ev-frame {
       border: 2px dashed #9AC7FC;
       border-radius: 16px;
@@ -194,7 +184,6 @@
       transform: translateY(-2px);
     }
 
-    /* Custom Pointer-Events Drag Cards (Silky smooth!) */
     .pdrag-card {
       touch-action: none;
       user-select: none;
@@ -227,7 +216,6 @@
       box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.22);
     }
 
-    /* Pet companion wiggle */
     .pet-btn { transition: transform 0.28s var(--bounce); }
     .pet-btn:hover { transform: translateY(-4px) scale(1.12); }
     .pet-wiggle { animation: petWiggle 0.55s var(--bounce); }
@@ -237,7 +225,6 @@
       65% { transform: rotate(12deg) scale(1.14); }
     }
 
-    /* Confetti */
     .confetti-dot {
       position: fixed; top: -16px; width: 10px; height: 10px; border-radius: 3px;
       z-index: 120; pointer-events: none;
@@ -247,7 +234,6 @@
       to { transform: translate3d(var(--dx, 40px), 108vh, 0) rotate(720deg); opacity: 0; }
     }
 
-    /* Toast */
     #toastBox {
       position: fixed; bottom: 22px; right: 22px; z-index: 130;
       transform: translate3d(0, 18px, 0); opacity: 0; pointer-events: none;
@@ -255,7 +241,6 @@
     }
     #toastBox.show { transform: translate3d(0, 0, 0); opacity: 1; }
 
-    /* Mobile Sidebar */
     @media (max-width: 1023px) {
       #sidebar {
         position: fixed; inset: 0 auto 0 0; width: 310px; z-index: 60;
@@ -268,15 +253,12 @@
   </style>
 </head>
 <body>
-  <!-- Top Progress Bar -->
   <div class="fixed top-0 left-0 right-0 h-1.5 bg-baby z-50">
     <div id="topBar" class="h-full bg-gradient-to-r from-[#60A5FA] via-[#818CF8] to-[#F4B6D7] transition-all duration-500 ease-out" style="width:11.11%"></div>
   </div>
 
-  <!-- Toast (never alert) -->
   <div id="toastBox" class="px-4 py-2.5 rounded-2xl bg-ink text-white text-xs font-semibold shadow-xl flex items-center gap-2"></div>
 
-  <!-- Quick-Edit Student Info Modal -->
   <div id="profileModal" class="hidden fixed inset-0 z-[140] bg-ink/35 backdrop-blur-[3px] items-center justify-center p-4" onclick="if(event.target===this)closeProfileModal()">
     <div class="bg-white border-2 border-babyMid rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-3.5">
       <div class="flex items-center justify-between border-b border-dashed border-babyMid pb-2.5">
@@ -308,26 +290,21 @@
     </div>
   </div>
 
-  <!-- Mobile Drawer Trigger -->
   <div id="sbOverlay" onclick="toggleSidebar(false)" class="fixed inset-0 bg-ink/30 backdrop-blur-[2px] z-50 hidden lg:hidden"></div>
   <button onclick="toggleSidebar(true)" class="lg:hidden fixed top-3.5 left-3.5 z-40 px-3.5 py-2 rounded-full bg-white/95 border border-babyMid text-ink text-xs font-bold shadow-md">☰ Mục lục</button>
 
   <div class="min-h-screen flex">
-    <!-- ==================== PERSISTENT LEFT SIDEBAR ==================== -->
     <aside id="sidebar" class="sidebar-shell lg:sticky lg:top-0 lg:h-screen lg:overflow-y-auto w-[315px] shrink-0 p-5 flex flex-col justify-between gap-5">
       <div class="space-y-4">
-        <!-- Sidebar Title -->
         <div class="text-center pb-2.5 border-b border-dashed border-[#B2D4FB] relative">
           <button onclick="toggleSidebar(false)" class="lg:hidden absolute right-0 top-0 text-ink font-bold text-xl px-1.5">×</button>
           <p class="text-[10.5px] uppercase tracking-[0.2em] text-skyAccent font-bold">Digital Portfolio</p>
           <h1 class="font-serif italic font-bold text-[21px] text-ink leading-tight mt-0.5">Bài tập dự án cá nhân</h1>
         </div>
 
-        <!-- PROFILE CARD WITH DEDICATED PORTRAIT FACE PHOTO FRAME -->
         <div class="bg-white/95 border border-babyMid rounded-3xl p-4 shadow-sm text-center relative">
           <button type="button" onclick="openProfileModal()" title="Sửa MSSV, SĐT, Email, Link" class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-ice hover:bg-baby border border-babyMid text-[10px] font-bold text-ink transition">✎ Sửa</button>
           <div class="w-36 mx-auto mb-3 relative">
-            <!-- Subtle kawaii ears above frame -->
             <div class="flex justify-between px-4 -mb-2.5 relative z-10 pointer-events-none">
               <span class="w-6 h-5 bg-baby border-2 border-[#7BB6FA] rounded-t-full -rotate-12"></span>
               <span class="w-6 h-5 bg-baby border-2 border-[#7BB6FA] rounded-t-full rotate-12"></span>
@@ -357,7 +334,6 @@
           </div>
         </div>
 
-        <!-- Timeline Table of Contents -->
         <nav aria-label="Mục lục" class="space-y-1.5">
           <div class="text-center text-xs font-bold tracking-widest text-skyAccent py-1">✦ Mục lục ✦</div>
           <button onclick="goToPage(0)" id="toc-0" class="toc-node active w-full text-left px-3 py-1.5 rounded-xl font-serif italic font-bold text-ink text-sm">Lời mở đầu</button>
@@ -368,7 +344,6 @@
         </nav>
       </div>
 
-      <!-- Journey Progress Card -->
       <div class="rounded-2xl bg-gradient-to-r from-[#CFE7FF] via-[#E5EEFF] to-[#F8DCF0] border border-white p-3.5 text-center shadow-sm">
         <div class="flex items-center justify-center gap-1.5">
           <span class="w-5 h-5 inline-block" data-pet="duck"></span>
@@ -381,9 +356,7 @@
       </div>
     </aside>
 
-    <!-- ==================== RIGHT MAIN CONTENT ==================== -->
     <div class="flex-1 flex flex-col min-w-0">
-      <!-- Cute Kawaii Animal Companion Bar -->
       <div class="max-w-5xl w-full mx-auto px-5 sm:px-9 lg:px-11 pt-14 lg:pt-6">
         <div class="ref-subcard px-4 py-2.5 flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-1.5 overflow-x-auto py-0.5" id="petBar"></div>
@@ -395,7 +368,6 @@
 
       <main class="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-9 lg:px-11 py-6">
 
-        <!-- ================= PAGE 1/9: LỜI MỞ ĐẦU ================= -->
         <section class="page-view active" data-page="0">
           <div class="flex items-start justify-between gap-4 pb-3 border-b border-babyMid mb-5">
             <div>
@@ -456,7 +428,6 @@
           </div>
         </section>
 
-        <!-- ================= PAGE 2/9: BÀI THỰC HÀNH 01 ================= -->
         <section class="page-view" data-page="1">
           <div class="flex items-start justify-between gap-4 pb-3 border-b border-babyMid mb-5">
             <div>
@@ -521,7 +492,7 @@
 
             <div class="ref-card p-5">
               <h3 class="font-serif italic font-bold text-xl text-ink mb-1.5">Chi tiết các bước thực hành (Hình 1 – Hình 11)</h3>
-              <p class="text-xs text-mutedInk mb-3">▸ Bấm chọn số bước để xem mô tả và <strong>chèn ảnh minh chứng</strong> riêng cho từng bước (tự động lưu trình duyệt).</p>
+              <p class="text-xs text-mutedInk mb-3">▸ Bấm chọn số bước để xem mô tả và ảnh minh chứng riêng cho từng bước.</p>
               <div id="stepPills" class="flex flex-wrap gap-1.5 mb-3"></div>
               <div id="stepDetailBox" class="ref-subcard p-4 text-sm text-slate-700 leading-relaxed mb-3"></div>
               <div id="stepEvidenceSlot"></div>
@@ -539,7 +510,6 @@
           </div>
         </section>
 
-        <!-- ================= PAGE 3/9: BÀI THỰC HÀNH 02 ================= -->
         <section class="page-view" data-page="2">
           <div class="flex items-start justify-between gap-4 pb-3 border-b border-babyMid mb-5">
             <div>
@@ -616,7 +586,6 @@
           </div>
         </section>
 
-        <!-- ================= PAGE 4/9: BÀI THỰC HÀNH 03 ================= -->
         <section class="page-view" data-page="3">
           <div class="flex items-start justify-between gap-4 pb-3 border-b border-babyMid mb-5">
             <div>
@@ -661,7 +630,6 @@
           </div>
         </section>
 
-        <!-- ================= PAGE 5/9: BÀI THỰC HÀNH 04 ================= -->
         <section class="page-view" data-page="4">
           <div class="flex items-start justify-between gap-4 pb-3 border-b border-babyMid mb-5">
             <div>
@@ -701,7 +669,7 @@
           </div>
 
           <div class="ref-card p-5 mb-5">
-            <h3 class="font-serif italic font-bold text-xl text-ink mb-3">II. Thiết lập và sử dụng 4 công cụ (kèm khung chèn ảnh minh chứng)</h3>
+            <h3 class="font-serif italic font-bold text-xl text-ink mb-3">II. Thiết lập và sử dụng 4 công cụ (kèm khung ảnh minh chứng)</h3>
             <div id="th4Accordion" class="space-y-2.5"></div>
           </div>
 
@@ -722,7 +690,6 @@
           </div>
         </section>
 
-        <!-- ================= PAGE 6/9: BÀI THỰC HÀNH 05 ================= -->
         <section class="page-view" data-page="5">
           <div class="flex items-start justify-between gap-4 pb-3 border-b border-babyMid mb-5">
             <div>
@@ -781,7 +748,6 @@
           </div>
         </section>
 
-        <!-- ================= PAGE 7/9: BÀI THỰC HÀNH 06 ================= -->
         <section class="page-view" data-page="6">
           <div class="flex items-start justify-between gap-4 pb-3 border-b border-babyMid mb-5">
             <div>
@@ -817,7 +783,6 @@
           </div>
         </section>
 
-        <!-- ================= PAGE 8/9: TỔNG QUAN NĂNG LỰC ================= -->
         <section class="page-view" data-page="7">
           <div class="flex items-start justify-between gap-4 pb-3 border-b border-babyMid mb-5">
             <div>
@@ -885,7 +850,6 @@
           </div>
         </section>
 
-        <!-- ================= PAGE 9/9: LỜI KẾT ================= -->
         <section class="page-view" data-page="8">
           <div class="flex items-start justify-between gap-4 pb-3 border-b border-babyMid mb-5">
             <div>
@@ -922,7 +886,6 @@
 
       </main>
 
-      <!-- Pagination & Footer -->
       <footer class="max-w-5xl w-full mx-auto px-5 sm:px-9 lg:px-11 pb-7">
         <hr class="dashed-hr mb-3.5" />
         <div class="flex items-center justify-between text-sm">
@@ -940,6 +903,12 @@
   </div>
 
   <script>
+    // ====== TỰ ĐỘNG NẠP ẢNH & THÔNG TIN TỪ ./data.json ======
+    const CLOUD_IMAGES = {};
+    const CLOUD_CAPS = {};
+    let CLOUD_PROFILE = null;
+    let CURRENT_STEP_IDX = 0;
+
     const PROFILE_KEY = 'vnu1001_mai_profile';
     const DEFAULT_PROFILE = {
       mssv: '[Điền MSSV của bạn]',
@@ -949,9 +918,9 @@
     };
     function getProfile() {
       try {
-        return { ...DEFAULT_PROFILE, ...JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}') };
+        return { ...DEFAULT_PROFILE, ...(CLOUD_PROFILE || {}), ...JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}') };
       } catch (e) {
-        return { ...DEFAULT_PROFILE };
+        return { ...DEFAULT_PROFILE, ...(CLOUD_PROFILE || {}) };
       }
     }
     function applyProfile() {
@@ -1063,10 +1032,17 @@
     faceDZ.addEventListener('drop', e => handleAvatarFile(e.dataTransfer.files[0]));
 
     function renderEvidenceSlot(container, key, title, tall = false) {
+      if (!container) return;
       const storageKey = `ev_img_${key}`;
       const capKey = `ev_cap_${key}`;
       let savedImg = '', savedCap = '';
-      try { savedImg = localStorage.getItem(storageKey) || ''; savedCap = localStorage.getItem(capKey) || ''; } catch (e) {}
+      try {
+        savedImg = localStorage.getItem(storageKey) || CLOUD_IMAGES[storageKey] || '';
+        savedCap = localStorage.getItem(capKey) || CLOUD_CAPS[capKey] || '';
+      } catch (e) {
+        savedImg = CLOUD_IMAGES[storageKey] || '';
+        savedCap = CLOUD_CAPS[capKey] || '';
+      }
 
       const hClass = tall ? 'min-h-[340px]' : 'min-h-[155px]';
       container.innerHTML = `
@@ -1081,7 +1057,7 @@
             <input type="file" accept="image/*" class="hidden ev-input" />
           </div>
           <div class="flex items-center gap-2">
-            <input type="text" class="ev-cap flex-1 text-[11px] px-2.5 py-1.5 rounded-lg border border-babyMid bg-white text-ink placeholder:text-slate-400" placeholder="Ghi chú minh chứng (tùy chọn)..." value="${savedCap.replace(/"/g, '&quot;')}" />
+            <input type="text" class="ev-cap flex-1 text-[11px] px-2.5 py-1.5 rounded-lg border border-babyMid bg-white text-ink placeholder:text-slate-400" placeholder="Ghi chú minh chứng (tùy chọn)..." value="${String(savedCap).replace(/"/g, '&quot;')}" />
             <button type="button" class="ev-del ${savedImg ? '' : 'hidden'} px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 text-[11px] font-bold">Xóa</button>
           </div>
         </div>`;
@@ -1121,6 +1097,35 @@
       document.querySelectorAll('.ev-slot').forEach(el => {
         renderEvidenceSlot(el, el.dataset.ev, el.dataset.title || 'Chèn ảnh minh chứng', el.dataset.tall === 'true');
       });
+    }
+
+    async function preloadFromDataJson() {
+      try {
+        const res = await fetch('./data.json');
+        if (!res.ok) return;
+        const items = await res.json();
+        if (!Array.isArray(items)) return;
+
+        for (const it of items) {
+          if (!it || !it.key) continue;
+          if (it.key === 'vnu1001_mai_profile' && it.value && typeof it.value === 'object') {
+            CLOUD_PROFILE = it.value;
+          } else if (it.type === 'image' && it.src) {
+            CLOUD_IMAGES[it.key] = String(it.src).replace('./images/', './');
+          } else if (it.key.startsWith('ev_cap_') && it.value) {
+            CLOUD_CAPS[it.key] = it.value;
+          }
+        }
+        applyProfile();
+        initAllEvidenceSlots();
+        renderEvidenceSlot(
+          document.getElementById('stepEvidenceSlot'),
+          `th1_step_${CURRENT_STEP_IDX + 1}`,
+          `Ảnh minh chứng Hình ${CURRENT_STEP_IDX + 1}`
+        );
+      } catch (err) {
+        console.warn('Không tải được data.json:', err);
+      }
     }
 
     function initPointerDrag() {
@@ -1268,13 +1273,14 @@
       <button type="button" onclick="selectStep(${i}, this)" class="step-pill w-7 h-7 rounded-lg border border-babyMid text-xs font-bold transition ${i===0?'bg-skyAccent text-white':'bg-white text-ink hover:bg-baby'}">${i+1}</button>
     `).join('');
     function selectStep(i, btn) {
+      CURRENT_STEP_IDX = i;
       document.querySelectorAll('.step-pill').forEach(b => { b.className = 'step-pill w-7 h-7 rounded-lg border border-babyMid text-xs font-bold transition bg-white text-ink hover:bg-baby'; });
       btn.className = 'step-pill w-7 h-7 rounded-lg border border-skyAccent text-xs font-bold transition bg-skyAccent text-white';
       document.getElementById('stepDetailBox').textContent = STEPS_01[i];
-      renderEvidenceSlot(document.getElementById('stepEvidenceSlot'), `th1_step_${i+1}`, `Chèn ảnh minh chứng Hình ${i+1}`);
+      renderEvidenceSlot(document.getElementById('stepEvidenceSlot'), `th1_step_${i+1}`, `Ảnh minh chứng Hình ${i+1}`);
     }
     document.getElementById('stepDetailBox').textContent = STEPS_01[0];
-    renderEvidenceSlot(document.getElementById('stepEvidenceSlot'), 'th1_step_1', 'Chèn ảnh minh chứng Hình 1');
+    renderEvidenceSlot(document.getElementById('stepEvidenceSlot'), 'th1_step_1', 'Ảnh minh chứng Hình 1');
 
     const KEYWORDS = ["AI in legal education","Artificial Intelligence in law","ChatGPT in legal research","AI-assisted legal writing","legal ethics and generative AI","automated legal reasoning"];
     document.getElementById('kwChips').innerHTML = KEYWORDS.map((k,i) => `
@@ -1379,6 +1385,7 @@
     }
 
     initAllEvidenceSlots();
+    preloadFromDataJson();
   </script>
 </body>
 </html>
