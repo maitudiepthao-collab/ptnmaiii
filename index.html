@@ -903,10 +903,10 @@
   </div>
 
   <script>
-    // ====== ẢNH CỐ ĐỊNH TỪ 2 FILE .PNG MỚI UP + TỰ ĐỘNG NẠP ./data.json ======
+    // ====== ẢNH CỐ ĐỊNH TỪ 2 FILE .PNG ĐÃ ĐỔI TÊN + TỰ ĐỘNG NẠP ./data.json ======
     const BUILTIN_IMAGES = {
-      'vnu1001_mai_avatar': encodeURI('./Ảnh chụp màn hình 2026-12-28 022420.png'),
-      'ev_img_th5_infographic': encodeURI('./ai_cam_co_infographic_pastel.png')
+      'vnu1001_mai_avatar': './avatar.png',
+      'ev_img_th5_infographic': './infographic.png'
     };
     const CLOUD_IMAGES = { ...BUILTIN_IMAGES };
     const CLOUD_CAPS = {
@@ -915,9 +915,9 @@
     let CLOUD_PROFILE = null;
     let CURRENT_STEP_IDX = 0;
 
-    // Tự xóa cache cũ để ép hiển thị 2 ảnh .png mới
+    // Tự xóa cache cũ để ép hiển thị 2 ảnh mới
     try {
-      const cacheVer = 'v3_png_fix';
+      const cacheVer = 'v4_renamed_png';
       if (localStorage.getItem('vnu1001_img_ver') !== cacheVer) {
         localStorage.removeItem('vnu1001_mai_avatar');
         localStorage.removeItem('ev_img_th5_infographic');
