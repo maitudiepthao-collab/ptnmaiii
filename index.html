@@ -34,7 +34,7 @@
       --spring: cubic-bezier(0.22, 1, 0.36, 1);
       --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    * { box-sizing: border-box; }
+    *, *::before, *::after { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: 'Be Vietnam Pro', sans-serif;
@@ -480,7 +480,6 @@
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 mb-5">
-            <!-- Folder tree + ULTRA-SMOOTH Pointer-Events Drag-Drop Sandbox -->
             <div class="ref-card p-5">
               <h3 class="font-serif italic font-bold text-xl text-ink mb-3">Sản phẩm cuối cùng (Sơ đồ trạng thái sau thao tác)</h3>
               <div class="rounded-2xl border border-babyMid bg-white overflow-hidden text-xs font-mono">
@@ -499,7 +498,6 @@
                 </div>
               </div>
 
-              <!-- Smooth Pointer Drag Sandbox -->
               <div class="mt-4 pt-4 border-t border-dashed border-babyMid">
                 <p class="text-xs font-bold text-ink mb-1">🧪 Kéo thả mượt mà (hỗ trợ cả chuột & cảm ứng):</p>
                 <p class="text-[11px] text-mutedInk mb-2.5">Nhấn giữ tệp và kéo vào thư mục đích để kiểm chứng thao tác.</p>
@@ -521,7 +519,6 @@
               </div>
             </div>
 
-            <!-- Interactive Steps 1..11 + Dedicated Empty Evidence Frame per Step -->
             <div class="ref-card p-5">
               <h3 class="font-serif italic font-bold text-xl text-ink mb-1.5">Chi tiết các bước thực hành (Hình 1 – Hình 11)</h3>
               <p class="text-xs text-mutedInk mb-3">▸ Bấm chọn số bước để xem mô tả và <strong>chèn ảnh minh chứng</strong> riêng cho từng bước (tự động lưu trình duyệt).</p>
@@ -584,7 +581,6 @@
               </div>
             </div>
 
-            <!-- Evidence frames for Bài 02 -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-2">
               <div class="ev-slot" data-ev="th2_scholar" data-title="Minh chứng Google Scholar / Tìm kiếm nâng cao"></div>
               <div class="ev-slot" data-ev="th2_vnulic" data-title="Minh chứng truy cập CSDL VNU-LIC / Tạp chí"></div>
@@ -685,7 +681,6 @@
             <p>Để vận hành nhóm hiệu quả, tôi thiết lập 4 công cụ thuộc 4 nhóm chức năng: Google Sheets (quản lý dự án), Google Docs (soạn thảo cộng tác), Google Drive (lưu trữ & phân quyền tư liệu) và Zalo (giao tiếp, bình chọn & điều phối lịch họp).</p>
           </div>
 
-          <!-- Ultra-Smooth Pointer-Events Kanban Board -->
           <div class="ref-card p-5 mb-5">
             <h3 class="font-serif italic font-bold text-xl text-ink mb-1">Bảng Kanban kéo thả tiến độ dự án (Pointer-Events mượt mà)</h3>
             <p class="text-xs text-mutedInk mb-3">Nhấn giữ và kéo từng thẻ công việc sang cột khác (Cần làm / Đang làm / Hoàn thành).</p>
@@ -749,7 +744,6 @@
               </div>
               <div id="th5Accordion" class="space-y-2.5"></div>
             </div>
-            <!-- Large vertical evidence frame for Infographic -->
             <div class="ref-card p-4 flex flex-col">
               <p class="font-serif italic font-bold text-base text-ink mb-2">Khung chèn Infographic dọc</p>
               <div class="ev-slot flex-1" data-ev="th5_infographic" data-tall="true" data-title="Chèn ảnh Infographic Canva 'AI Cầm Cọ'"></div>
@@ -946,9 +940,6 @@
   </div>
 
   <script>
-    /* =====================================================================
-       0. QUICK-EDIT PROFILE INFO (localStorage)
-       ===================================================================== */
     const PROFILE_KEY = 'vnu1001_mai_profile';
     const DEFAULT_PROFILE = {
       mssv: '[Điền MSSV của bạn]',
@@ -999,9 +990,6 @@
     }
     applyProfile();
 
-    /* =====================================================================
-       1. 10 KAWAII INLINE SVG ANIMAL MASCOTS
-       ===================================================================== */
     const PETS = {
       bear:    { name: "Gấu Bông", msg: "Gấu Bông nhắc: Kiểm tra điều luật gốc trước khi trích dẫn nhé!", svg: `<svg viewBox="0 0 64 64"><circle cx="17" cy="18" r="9" fill="#B7DCFF"/><circle cx="47" cy="18" r="9" fill="#B7DCFF"/><circle cx="32" cy="35" r="20" fill="#fff"/><circle cx="25" cy="32" r="2.6" fill="#243B63"/><circle cx="39" cy="32" r="2.6" fill="#243B63"/><ellipse cx="32" cy="40" rx="6.5" ry="4.5" fill="#E3F1FF"/><circle cx="32" cy="38.5" r="2" fill="#243B63"/><path d="M29 42q3 2.5 6 0" stroke="#243B63" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>` },
       bunny:   { name: "Thỏ Trắng", msg: "Thỏ Trắng: Kéo thả ảnh mặt của Mai vào khung bên trái đi nào!", svg: `<svg viewBox="0 0 64 64"><ellipse cx="23" cy="17" rx="5.5" ry="14" fill="#fff"/><ellipse cx="41" cy="17" rx="5.5" ry="14" fill="#fff"/><ellipse cx="23" cy="17" rx="2.6" ry="9" fill="#F9C8E0"/><ellipse cx="41" cy="17" rx="2.6" ry="9" fill="#F9C8E0"/><circle cx="32" cy="39" r="18" fill="#fff"/><circle cx="25" cy="37" r="2.4" fill="#243B63"/><circle cx="39" cy="37" r="2.4" fill="#243B63"/><circle cx="21" cy="42" r="2.4" fill="#F9C8E0"/><circle cx="43" cy="42" r="2.4" fill="#F9C8E0"/><path d="M29 43q3 2.5 6 0" stroke="#243B63" stroke-width="1.8" fill="none" stroke-linecap="round"/></svg>` },
@@ -1037,9 +1025,6 @@
       window._toastT = setTimeout(() => t.classList.remove('show'), 2500);
     }
 
-    /* =====================================================================
-       2. PORTRAIT FACE PHOTO FRAME (localStorage + Drag & Drop)
-       ===================================================================== */
     const AVATAR_KEY = 'vnu1001_mai_avatar';
     function applyAvatar(dataUrl) {
       const img = document.getElementById('avatarImg');
@@ -1077,9 +1062,6 @@
     ['dragleave', 'drop'].forEach(ev => faceDZ.addEventListener(ev, e => { e.preventDefault(); faceDZ.classList.remove('drag-hover'); }));
     faceDZ.addEventListener('drop', e => handleAvatarFile(e.dataTransfer.files[0]));
 
-    /* =====================================================================
-       3. EMPTY EVIDENCE UPLOAD FRAMES (localStorage persisted)
-       ===================================================================== */
     function renderEvidenceSlot(container, key, title, tall = false) {
       const storageKey = `ev_img_${key}`;
       const capKey = `ev_cap_${key}`;
@@ -1141,11 +1123,8 @@
       });
     }
 
-    /* =====================================================================
-       4. SILKY POINTER-EVENTS DRAG & DROP ENGINE (Mouse + Touch!)
-       ===================================================================== */
     function initPointerDrag() {
-      let activeCard = null, clone = null, startX = 0, startY = 0, offsetX = 0, offsetY = 0, dragGroup = '', hoveredZone = null;
+      let activeCard = null, clone = null, offsetX = 0, offsetY = 0, dragGroup = '', hoveredZone = null;
 
       document.addEventListener('pointerdown', e => {
         const card = e.target.closest('.pdrag-card');
@@ -1154,7 +1133,6 @@
         activeCard = card;
         dragGroup = card.dataset.pdrag;
         const rect = card.getBoundingClientRect();
-        startX = e.clientX; startY = e.clientY;
         offsetX = e.clientX - rect.left; offsetY = e.clientY - rect.top;
 
         clone = card.cloneNode(true);
@@ -1175,7 +1153,6 @@
         clone.style.left = '0px'; clone.style.top = '0px';
         clone.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(1.04) rotate(2.5deg)`;
 
-        // Magnetic drop-zone detection
         let found = null;
         document.querySelectorAll(`.pdrop-zone[data-pdrop="${dragGroup}"]`).forEach(z => {
           const r = z.getBoundingClientRect();
@@ -1210,9 +1187,6 @@
     }
     initPointerDrag();
 
-    /* =====================================================================
-       5. NAVIGATION & TIMELINE TOC
-       ===================================================================== */
     const EX_TOC = [
       { i: 1, n: "01", t: "Thao tác cơ bản với tệp tin và thư mục" },
       { i: 2, n: "02", t: "Tìm kiếm và đánh giá thông tin học tập" },
@@ -1263,9 +1237,6 @@
       document.getElementById('sbOverlay').classList.toggle('hidden', !o);
     }
 
-    /* =====================================================================
-       6. ACCORDION & PAGE DATA RENDERERS
-       ===================================================================== */
     function buildAccordion(targetId, items, openFirst = false) {
       document.getElementById(targetId).innerHTML = items.map((it, idx) => `
         <div class="acc-card ${openFirst && idx === 0 ? 'open' : ''} ref-subcard overflow-hidden">
@@ -1280,7 +1251,6 @@
       `).join('');
     }
 
-    // Bài 01 Steps 1..11
     const STEPS_01 = [
       "Hình 1 – Tạo thư mục gốc: Mở trình quản lý tệp, truy cập Documents, tạo thư mục mới ThucHanh_PhungThiNgocMai để làm không gian tách biệt cho bài thực hành.",
       "Hình 2 – Mở thư mục gốc: Truy cập vào ThucHanh_PhungThiNgocMai để kiểm tra đường dẫn và chuẩn bị tạo tệp.",
@@ -1306,7 +1276,6 @@
     document.getElementById('stepDetailBox').textContent = STEPS_01[0];
     renderEvidenceSlot(document.getElementById('stepEvidenceSlot'), 'th1_step_1', 'Chèn ảnh minh chứng Hình 1');
 
-    // Bài 02
     const KEYWORDS = ["AI in legal education","Artificial Intelligence in law","ChatGPT in legal research","AI-assisted legal writing","legal ethics and generative AI","automated legal reasoning"];
     document.getElementById('kwChips').innerHTML = KEYWORDS.map((k,i) => `
       <button type="button" onclick="pickKw('${k}',this)" class="kw-chip px-3 py-1 rounded-full text-xs font-semibold border transition ${i===0?'bg-skyAccent text-white border-skyAccent':'bg-baby text-ink border-babyMid'}">${k}</button>
@@ -1334,14 +1303,12 @@
     `).join('');
     buildAccordion('craapAccordion', SOURCES.map(r => ({ title: `${r[0]}. ${r[1]}`, body: r[5] })), false);
 
-    // Bài 03 (with embedded evidence upload frames)
     buildAccordion('th3Accordion', [
       { title: "II. Tác vụ 1: Tóm tắt tài liệu / tình huống pháp lý (Vụ việc Mata v. Avianca)", body: `<ul class="list-disc pl-5 space-y-1.5 mb-3"><li>Prompt cơ bản: "Hãy tóm tắt bài báo về việc luật sư dùng AI dẫn chiếu án lệ giả trong vụ kiện hàng không Mata v. Avianca." → Phản hồi: Ngắn, khái quát, thiếu phân tích hậu quả.</li><li>Prompt cải tiến: "Hãy tóm tắt vụ việc Mata v. Avianca trong khoảng 150 từ, tập trung vào hành vi sai phạm, phản ứng của Tòa án và hậu quả pháp lý, trình bày bằng gạch đầu dòng." → Phản hồi: Gọn, đúng trọng tâm hơn.</li><li>Prompt nâng cao: Gán vai trợ giảng môn Đạo đức nghề luật, yêu cầu 5 bước (tình huống, bản chất sai phạm, phản ứng Tòa án, chế tài, bài học cho sinh viên Luật), định dạng tiêu đề + bullet points. → Phản hồi: Có cấu trúc, lập luận rõ ràng, bám sát mục tiêu sư phạm.</li></ul><div class="ev-slot" data-ev="th3_task1" data-title="Chèn ảnh kết quả AI – Tác vụ 1 (Mata v. Avianca)"></div>` },
       { title: "III. Tác vụ 2: Giải thích khái niệm phức tạp (Machine Learning)", body: `<ul class="list-disc pl-5 space-y-1.5 mb-3"><li>Prompt cơ bản: "Giải thích Machine Learning là gì." → Phản hồi: Định nghĩa chuẩn nhưng khô, thiếu liên hệ thực tế.</li><li>Prompt cải tiến: Yêu cầu ngôn ngữ đơn giản cho sinh viên năm nhất Luật + ví dụ thực tế. → Phản hồi: Dễ hiểu, có liên hệ lọc thư rác/gợi ý nội dung.</li><li>Prompt nâng cao: Gán vai giảng viên AI & Pháp luật, chia 5 mục (định nghĩa, cơ chế, ví dụ rà soát hợp đồng/án lệ, so sánh lập trình truyền thống, tóm tắt dễ nhớ). → Phản hồi: Hệ thống, phân tầng rõ ràng.</li></ul><div class="ev-slot" data-ev="th3_task2" data-title="Chèn ảnh kết quả AI – Tác vụ 2 (Machine Learning)"></div>` },
       { title: "IV. Tác vụ 3: Tạo câu hỏi ôn tập (Quyền sở hữu – BLDS 2015)", body: `<ul class="list-disc pl-5 space-y-1.5 mb-3"><li>Prompt cơ bản: "Hãy tạo câu hỏi ôn tập về Luật Dân sự." → Phản hồi: Dàn trải, không kiểm soát được độ khó.</li><li>Prompt cải tiến: 10 câu ôn tập về quyền sở hữu (lý thuyết + vận dụng). → Phản hồi: Đúng phạm vi nhưng thiếu đáp án kiểm chứng.</li><li>Prompt nâng cao: 5 câu trắc nghiệm, 3 tự luận, 2 tình huống kèm đáp án, căn cứ pháp lý và giải thích đúng/sai. → Phản hồi: Cấu trúc sát đề ôn tập, nhưng cần rà soát lại từng điều khoản trước khi dùng học thi.</li></ul><div class="ev-slot" data-ev="th3_task3" data-title="Chèn ảnh kết quả AI – Tác vụ 3 (BLDS 2015)"></div>` }
     ], true);
 
-    // Bài 04 Kanban + Accordions with evidence slots
     const KB_TASKS = [
       { id:'kb-done', label:'Chốt đề tài & đề cương Lịch sử Đảng', due:'Tuần 1' },
       { id:'kb-done', label:'Thu thập văn kiện, giáo trình gốc', due:'Tuần 2' },
@@ -1372,14 +1339,12 @@
       { title: "4. Zalo – Giao tiếp & Điều phối", body: `<p class="mb-2.5">Tạo bình chọn chốt đề tài và lịch họp trực tuyến, ghim liên kết Sheets/Docs/Drive ở đầu nhóm.</p><div class="ev-slot" data-ev="th4_zalo" data-title="Chèn ảnh chụp nhóm Zalo trao đổi"></div>` }
     ], true);
 
-    // Bài 05
     buildAccordion('th5Accordion', [
       { title: "1. Claude (Biên tập văn bản)", body: `<p class="mb-2">Gán vai trò biên tập viên infographic, ràng buộc độ dài ngắn gọn, có năm/sự kiện/số liệu cụ thể, chia đúng 3 phần.</p><div class="ev-slot" data-ev="th5_claude" data-title="Minh chứng prompt Claude"></div>` },
       { title: "2. Google Gemini (Ảnh nền)", body: `<p class="mb-2">Prompt mô tả tỷ lệ dọc, vùng trung tâm tối để đặt chữ, không chữ/không watermark.</p><div class="ev-slot" data-ev="th5_gemini" data-title="Minh chứng ảnh nền Gemini"></div>` },
       { title: "3. Canva AI – Magic Design (Bố cục)", body: `<p class="mb-2">Tạo khung 3 khối và timeline; sau đó thay font tiếng Việt, tinh chỉnh khoảng cách và đối chiếu lại số liệu.</p><div class="ev-slot" data-ev="th5_canva" data-title="Minh chứng chỉnh sửa trên Canva"></div>` }
     ], true);
 
-    // Bài 06
     buildAccordion('th6Accordion', [
       { title: "I.1. Cấp quốc gia (Thông tư 49/2026, Luật AI 134/2025, Thông tư 02/2025, CV 2250/2025)", body: `<ul class="list-disc pl-5 space-y-1.5"><li>Thông tư 49/2026/TT-BGDĐT (hiệu lực 15/8/2026): AI chỉ hỗ trợ, không thay thế giảng viên; yêu cầu minh bạch, giải trình; nghiêm cấm gian lận, đạo văn, làm sai lệch dữ liệu.</li><li>Luật Trí tuệ nhân tạo số 134/2025/QH15 (hiệu lực 1/3/2026): Nền tảng pháp lý về AI có trách nhiệm, minh bạch và bảo vệ dữ liệu.</li><li>Thông tư 02/2025/TT-BGDĐT & Công văn 2250/BGDĐT-GDPT (2025): Coi năng lực khai thác AI là yêu cầu thiết yếu gắn với đạo đức, quyền riêng tư và an toàn dữ liệu.</li></ul>` },
       { title: "I.2. Cấp ĐHQGHN & Trường Đại học Luật (VNU-UL)", body: "Theo Quyết định 3499/QĐ-ĐHQGHN, học phần VNU1001 trang bị năng lực số ngay từ khóa 2025. Với sinh viên Luật, ranh giới vi phạm đặc biệt nhạy cảm ở việc để AI viết hộ lập luận pháp lý hoặc bịa điều luật/án lệ." },
@@ -1413,7 +1378,6 @@
       }
     }
 
-    // Initialize all embedded evidence slots inside accordions as well
     initAllEvidenceSlots();
   </script>
 </body>
