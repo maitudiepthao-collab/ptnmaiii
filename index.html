@@ -1,13 +1,17 @@
-html_content = r'''<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="vi" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Digital Portfolio — Phùng Thị Ngọc Mai (K70A4 · VNU-UL)</title>
+  <title>Digital Portfolio – Phùng Thị Ngọc Mai (K70A4 · VNU-UL)</title>
+  <!-- Google Fonts: Fraunces (Display Serif), Quicksand (Cute UI), Be Vietnam Pro (Vietnamese Body) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
   <style>
+    /* =========================================================================
+       DESIGN TOKENS – Light (Pastel Baby Blue & Blush Pink) & Dark Mode
+       ========================================================================= */
     :root {
       --bg-top: #e8f5ff;
       --bg-mid: #f6fbff;
@@ -26,11 +30,15 @@ html_content = r'''<!DOCTYPE html>
       --pink-soft: #fce7f3;
       --ok-bg: #dcfce7;
       --ok-text: #166534;
+      --ok-border: #22c55e;
       --warn-bg: #fef3c7;
       --warn-text: #92400e;
-      --navy: #0f2942;
-      --shadow: 0 12px 32px rgba(14, 116, 144, 0.09);
+      --reply-bg: #f0fdf4;
+      --reply-border: #bbf7d0;
+      --reply-text: #14532d;
+      --shadow: 0 12px 32px rgba(14, 116, 144, 0.08);
     }
+
     html.dark {
       --bg-top: #091726;
       --bg-mid: #0e2238;
@@ -49,639 +57,1293 @@ html_content = r'''<!DOCTYPE html>
       --pink-soft: rgba(244, 114, 182, 0.16);
       --ok-bg: rgba(34, 197, 94, 0.18);
       --ok-text: #86efac;
+      --ok-border: #4ade80;
       --warn-bg: rgba(251, 191, 36, 0.18);
       --warn-text: #fde68a;
-      --navy: #e6f3ff;
-      --shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+      --reply-bg: rgba(34, 197, 94, 0.12);
+      --reply-border: rgba(74, 222, 128, 0.3);
+      --reply-text: #dcfce7;
+      --shadow: 0 14px 34px rgba(0, 0, 0, 0.38);
     }
+
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: "Be Vietnam Pro", system-ui, sans-serif;
+      font-family: "Be Vietnam Pro", system-ui, -apple-system, sans-serif;
       color: var(--text);
       background: linear-gradient(160deg, var(--bg-top) 0%, var(--bg-mid) 52%, var(--bg-bottom) 100%);
       min-height: 100vh;
       -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
     }
+
     .font-display { font-family: "Fraunces", Georgia, serif; }
     .font-cute { font-family: "Quicksand", "Be Vietnam Pro", sans-serif; }
 
-    /* Top scroll / navigation progress bar */
-    .progress-bar { position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 60; pointer-events: none; background: rgba(2,132,199,0.08); }
+    /* Reading progress bar */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      z-index: 60;
+      pointer-events: none;
+    }
     .progress-fill {
-      height: 100%; width: 100%; transform-origin: left center; transform: scale3d(0, 1, 1);
+      height: 100%;
+      width: 100%;
+      transform-origin: left center;
+      transform: scale3d(0, 1, 1);
       background: linear-gradient(90deg, var(--accent), var(--purple), var(--pink));
-      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform;
     }
 
+    /* Two-column layout */
     .shell {
-      max-width: 1360px; margin: 0 auto; padding: 20px;
-      display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 22px; align-items: start;
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 296px minmax(0, 1fr);
+      gap: 22px;
+      align-items: start;
     }
+
+    /* Sidebar navigation */
     .sidebar {
-      position: sticky; top: 20px; background: var(--surface); backdrop-filter: blur(14px);
-      border: 1px solid var(--border); border-radius: 26px; padding: 18px;
-      box-shadow: var(--shadow); max-height: calc(100vh - 40px); overflow-y: auto;
+      position: sticky;
+      top: 20px;
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+      max-height: calc(100vh - 40px);
+      overflow-y: auto;
     }
-    .avatar-wrap { display: flex; gap: 12px; align-items: center; padding-bottom: 14px; border-bottom: 1px dashed var(--border); }
-    .avatar-badge {
-      width: 58px; height: 58px; border-radius: 18px; flex-shrink: 0;
-      background: linear-gradient(135deg, #0284c7, #4f46e5);
-      color: #fff; display: grid; place-items: center; font-weight: 700; font-size: 20px;
-      border: 3px solid var(--surface-solid); box-shadow: 0 6px 16px rgba(2,132,199,0.22);
+
+    .avatar-wrap {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px dashed var(--border);
     }
-    .nav-group-label { margin: 14px 6px 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .avatar-wrap img {
+      width: 60px; height: 60px;
+      border-radius: 18px;
+      object-fit: cover;
+      border: 3px solid var(--surface-solid);
+      box-shadow: 0 4px 14px rgba(2, 132, 199, 0.16);
+      flex-shrink: 0;
+    }
+
+    .nav-group-label {
+      margin: 14px 6px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
     .nav-btn {
-      width: 100%; text-align: left; border: 0; background: transparent; color: var(--text);
-      padding: 9px 11px; border-radius: 14px; cursor: pointer; display: flex; align-items: center; gap: 9px;
-      font-size: 13px; margin-bottom: 3px;
+      width: 100%;
+      text-align: left;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 9px 11px;
+      border-radius: 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 500;
       transition: background-color 180ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms ease;
     }
-    .nav-btn:hover { background: var(--accent-soft); transform: translate3d(4px, 0, 0); }
-    .nav-btn.active { background: var(--accent); color: #fff; font-weight: 600; box-shadow: 0 8px 18px rgba(2, 132, 199, 0.24); }
-    .nav-code { font-family: "Quicksand", sans-serif; font-size: 11px; font-weight: 700; min-width: 54px; opacity: 0.9; }
-
-    .main-card {
-      background: var(--surface); backdrop-filter: blur(14px); border: 1px solid var(--border);
-      border-radius: 30px; padding: 28px 34px 36px; box-shadow: var(--shadow); min-height: 82vh;
+    .nav-btn:hover {
+      background: var(--accent-soft);
+      transform: translate3d(4px, 0, 0);
     }
-    .topbar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 18px; }
+    .nav-btn.active {
+      background: linear-gradient(135deg, var(--accent), var(--purple));
+      color: #fff;
+      font-weight: 600;
+      box-shadow: 0 8px 18px rgba(2, 132, 199, 0.24);
+    }
+    .nav-code {
+      font-family: "Quicksand", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      min-width: 50px;
+      opacity: 0.9;
+    }
+
+    /* Main content card */
+    .main-card {
+      background: var(--surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 28px 34px 36px;
+      box-shadow: var(--shadow);
+      min-height: 82vh;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .toolbar-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
     .btn {
-      border: 1px solid var(--border); background: var(--surface-solid); color: var(--text);
-      padding: 8px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface-solid);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease, background-color 180ms ease;
     }
     .btn:hover { transform: translate3d(0, -2px, 0); border-color: var(--accent); }
+    .btn:active { transform: translate3d(0, 0, 0) scale(0.98); }
     .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
 
+    /* GPU-composited tab stage transition */
     .stage {
-      opacity: 1; transform: translate3d(0, 0, 0);
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
       transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
       will-change: transform, opacity;
     }
-    .stage.leaving { opacity: 0; transform: translate3d(0, 16px, 0); }
-
-    .hero-head {
-      display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
-      padding-bottom: 18px; border-bottom: 1px dashed var(--border); margin-bottom: 22px;
+    .stage.is-leaving {
+      opacity: 0;
+      transform: translate3d(0, 14px, 0);
     }
-    .kicker { font-size: 12px; font-weight: 700; color: var(--pink); letter-spacing: 0.05em; text-transform: uppercase; }
-    .lesson-title { margin: 4px 0 0; font-size: clamp(24px, 3vw, 35px); line-height: 1.2; font-style: italic; }
 
-    .sticker-seal {
-      width: 84px; height: 84px; border-radius: 999px; flex-shrink: 0;
-      display: grid; place-items: center; text-align: center; padding: 8px;
-      background: radial-gradient(circle at 30% 25%, #93c5fd, #4f46e5); color: #fff;
-      font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 11px; line-height: 1.2;
-      border: 3px solid var(--surface-solid); box-shadow: 0 10px 22px rgba(79, 70, 229, 0.25);
+    /* Hero header inside each section */
+    .hero-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      padding-bottom: 18px;
+      border-bottom: 1px dashed var(--border);
+      margin-bottom: 20px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pink);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .lesson-title {
+      margin: 4px 0 6px;
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.15;
+      font-style: italic;
+    }
+    .hero-sub {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .seal-badge {
+      width: 82px; height: 82px;
+      border-radius: 999px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      background: radial-gradient(circle at 30% 25%, #93c5fd, #4f46e5);
+      color: #fff;
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+      font-size: 10.5px;
+      line-height: 1.15;
+      border: 3px solid var(--surface-solid);
+      box-shadow: 0 10px 22px rgba(79, 70, 229, 0.25);
       animation: sealFloat 4.6s ease-in-out infinite;
     }
     @keyframes sealFloat {
-      0%, 100% { transform: translate3d(0,0,0) rotate(-2.5deg); }
-      50% { transform: translate3d(0,-6px,0) rotate(2.5deg); }
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(-3deg); }
+      50% { transform: translate3d(0, -5px, 0) rotate(3deg); }
     }
 
-    .sec-h2 { margin: 24px 0 12px; font-family: "Fraunces", serif; font-style: italic; font-size: 21px; color: var(--purple); }
+    .sec-h2 { margin: 24px 0 10px; font-family: "Fraunces", serif; font-style: italic; font-size: 21px; color: var(--purple); }
     .sec-h3 { margin: 0 0 8px; font-family: "Fraunces", serif; font-style: italic; font-size: 17px; color: var(--accent); }
+
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
     .box {
-      background: var(--surface-solid); border: 1px solid var(--border);
-      border-radius: 22px; padding: 18px 20px; margin-bottom: 14px;
-      transition: transform 220ms ease, box-shadow 220ms ease;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
     }
-    .box:hover { box-shadow: 0 8px 22px rgba(14, 116, 144, 0.08); }
-    .box p { margin: 0 0 8px; line-height: 1.7; font-size: 14px; }
-    .box p:last-child { margin-bottom: 0; }
-    .box ul, .box ol { margin: 6px 0 0; padding-left: 20px; line-height: 1.68; font-size: 13.8px; }
-    .legal-note { background: var(--pink-soft); border-left: 4px solid var(--pink); border-radius: 16px; padding: 14px 16px; margin: 16px 0; font-size: 13.6px; line-height: 1.68; }
-    .compare-box { background: var(--purple-soft); border-left: 4px solid var(--purple); border-radius: 16px; padding: 14px 16px; margin: 14px 0; font-size: 13.6px; line-height: 1.68; }
-    .prompt-quote { background: var(--surface-soft); border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 14px; padding: 12px 15px; margin: 8px 0; font-style: italic; font-size: 13.5px; line-height: 1.6; }
+    .box p, .box li { margin: 0 0 8px; line-height: 1.65; font-size: 13.8px; }
+    .box p:last-child, .box li:last-child { margin-bottom: 0; }
+    .box ul, .box ol { margin: 6px 0 0; padding-left: 20px; }
 
-    .tree-box {
-      border: 1px solid var(--border); border-radius: 16px; padding: 14px 16px;
-      background: var(--surface-soft); font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px; white-space: pre-line; line-height: 1.6;
+    .hint-strip {
+      background: var(--purple-soft);
+      border-left: 4px solid var(--purple);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-style: italic;
     }
-
-    /* Evidence placeholder frames */
-    .evidence-slot {
-      border: 2px dashed var(--accent); border-radius: 18px; padding: 16px 18px;
-      background: var(--surface-soft); margin: 12px 0;
+    .compare-box {
+      background: var(--purple-soft);
+      border-left: 4px solid var(--purple);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-top: 12px;
+      font-size: 13.5px;
+      line-height: 1.65;
     }
-    .evidence-slot-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .evidence-badge { font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); }
-    .evidence-hint { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
-    .evidence-slot img { max-width: 100%; border-radius: 12px; display: block; margin-top: 10px; border: 1px solid var(--border); }
+    .legal-note {
+      background: var(--pink-soft);
+      border-left: 4px solid var(--pink);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin: 16px 0;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
 
     /* Smooth CSS Grid Accordion */
-    .acc-item { border: 1px solid var(--border); border-radius: 18px; background: var(--surface-soft); margin-bottom: 10px; overflow: hidden; }
-    .acc-head { width: 100%; border: 0; background: transparent; color: var(--text); padding: 13px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; cursor: pointer; font-weight: 600; font-size: 13.8px; text-align: left; }
-    .acc-arrow { transition: transform 240ms ease; display: inline-block; }
-    .acc-item.open .acc-arrow { transform: rotate(180deg); }
-    .acc-col { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1); }
-    .acc-item.open .acc-col { grid-template-rows: 1fr; }
-    .acc-in { overflow: hidden; }
-    .acc-body { padding: 0 16px 15px; font-size: 13.5px; line-height: 1.65; }
+    .tier-card {
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      background: var(--surface-soft);
+      margin-bottom: 10px;
+      overflow: hidden;
+      transition: border-color 200ms ease, background-color 200ms ease;
+    }
+    .tier-card.open {
+      background: var(--surface-solid);
+      border-color: var(--purple);
+      box-shadow: 0 8px 22px rgba(79, 70, 229, 0.08);
+    }
+    .tier-head {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      padding: 13px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .tier-left { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .tier-tag {
+      background: var(--purple);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .tier-quote {
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .tier-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+      font-size: 12px;
+      font-style: italic;
+      color: var(--purple);
+      font-weight: 600;
+    }
+    .tier-arrow {
+      width: 28px; height: 28px;
+      border-radius: 999px;
+      background: var(--purple-soft);
+      display: grid;
+      place-items: center;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, color 200ms ease;
+    }
+    .tier-card.open .tier-arrow { transform: rotate(180deg); background: var(--purple); color: #fff; }
+    .tier-collapse {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 280ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tier-card.open .tier-collapse { grid-template-rows: 1fr; }
+    .tier-inner { overflow: hidden; }
+    .tier-body { padding: 0 16px 16px; }
 
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 9px 11px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
-    th { background: var(--surface-soft); font-weight: 700; }
+    .prompt-strip {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-style: italic;
+      margin-bottom: 10px;
+    }
+    .reply-card {
+      background: var(--reply-bg);
+      border: 1px solid var(--reply-border);
+      color: var(--reply-text);
+      border-radius: 16px;
+      padding: 14px 16px;
+      font-size: 13.5px;
+      line-height: 1.65;
+    }
+    .reply-title {
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
 
-    .pill { display: inline-block; border-radius: 999px; padding: 3px 10px; font-size: 11px; font-weight: 700; }
+    /* Evidence placeholder frame */
+    .evidence-frame {
+      margin-top: 12px;
+      border: 1.5px dashed var(--accent);
+      border-radius: 16px;
+      background: var(--surface-soft);
+      overflow: hidden;
+    }
+    .evidence-frame img {
+      width: 100%;
+      max-height: 300px;
+      object-fit: contain;
+      display: block;
+      background: var(--surface-solid);
+    }
+    .evidence-empty {
+      padding: 20px 16px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12.8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .evidence-cap {
+      padding: 7px 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.8px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* OS Window File Tree */
+    .os-window {
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      background: var(--surface-solid);
+    }
+    .os-bar {
+      background: var(--surface-soft);
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .os-dots { display: flex; gap: 6px; }
+    .os-dot { width: 10px; height: 10px; border-radius: 999px; }
+    .tree-row {
+      padding: 9px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px dashed var(--border);
+      font-size: 13px;
+    }
+    .tree-row:last-child { border-bottom: 0; }
+
+    /* Pills & chips */
+    .pill {
+      display: inline-block;
+      border: 0;
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.2px;
+      font-weight: 700;
+      font-family: inherit;
+    }
+    .pill-pink { background: var(--pink-soft); color: var(--pink); }
     .pill-ok { background: var(--ok-bg); color: var(--ok-text); }
     .pill-warn { background: var(--warn-bg); color: var(--warn-text); }
-    .pill-pink { background: var(--pink-soft); color: var(--pink); }
+    .pill-todo { background: var(--accent-soft); color: var(--muted); }
+    .pill-over { background: #fee2e2; color: #991b1b; }
+    html.dark .pill-over { background: rgba(239, 68, 68, 0.22); color: #fca5a5; }
 
     .step-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 12px; }
-    .step-pill { width: 34px; height: 34px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface-soft); color: var(--text); font-family: "Quicksand", sans-serif; font-weight: 700; cursor: pointer; transition: all 180ms ease; }
-    .step-pill:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .step-pill {
+      width: 34px; height: 34px;
+      border-radius: 11px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      font-family: "Quicksand", sans-serif;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 180ms ease, background-color 180ms ease;
+    }
+    .step-pill:hover { transform: translate3d(0, -2px, 0); }
     .step-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    .pledge-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px dashed var(--border); }
-    .pledge-row:last-child { border-bottom: 0; }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 7px; margin: 8px 0 12px; }
+    .chip {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--purple); color: #fff; border-color: var(--purple); }
 
-    .pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 24px; padding-top: 16px; border-top: 1px dashed var(--border); }
-    .toast { position: fixed; right: 20px; bottom: 20px; z-index: 80; background: var(--text); color: var(--surface-solid); padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; opacity: 0; transform: translate3d(0, 10px, 0); transition: all 220ms ease; pointer-events: none; }
+    /* Progress bars */
+    .prog-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      overflow: hidden;
+    }
+    .prog-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+    th { background: var(--surface-soft); font-weight: 700; }
+
+    /* Contribution bars */
+    .contrib-track {
+      height: 22px;
+      border-radius: 999px;
+      overflow: hidden;
+      display: flex;
+      background: var(--surface-soft);
+    }
+    .contrib-ai {
+      background: #818cf8;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .contrib-me {
+      background: #ec4899;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      transition: width 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Pager & Toast */
+    .pager {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 26px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+    .toast {
+      position: fixed;
+      right: 20px; bottom: 20px;
+      z-index: 80;
+      background: var(--text);
+      color: var(--surface-solid);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transform: translate3d(0, 12px, 0);
+      transition: opacity 200ms ease, transform 200ms ease;
+      pointer-events: none;
+    }
     .toast.show { opacity: 1; transform: translate3d(0, 0, 0); }
+
     .mobile-toggle { display: none; }
+    .backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(9, 23, 38, 0.35);
+      z-index: 65;
+    }
+    .backdrop.show { display: block; }
 
     @media (max-width: 920px) {
-      .shell { grid-template-columns: 1fr; }
-      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: 290px; max-height: 100vh; border-radius: 0 24px 24px 0; z-index: 70; transform: translate3d(-105%, 0, 0); transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1); }
+      .shell { grid-template-columns: 1fr; padding: 14px; }
+      .sidebar {
+        position: fixed;
+        top: 0; left: 0; bottom: 0;
+        width: 288px;
+        max-height: 100vh;
+        border-radius: 0 24px 24px 0;
+        z-index: 70;
+        transform: translate3d(-105%, 0, 0);
+        transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      }
       .sidebar.open { transform: translate3d(0, 0, 0); }
       .mobile-toggle { display: inline-flex; }
       .grid-2, .grid-4 { grid-template-columns: 1fr; }
-      .main-card { padding: 20px; }
+      .main-card { padding: 20px; border-radius: 22px; }
+      .tier-quote { white-space: normal; }
     }
+
     @media print {
-      .sidebar, .topbar, .pager, .progress-bar, .toast { display: none !important; }
-      .acc-col { grid-template-rows: 1fr !important; }
-      .shell { display: block; padding: 0; }
+      .sidebar, .topbar, .pager, .progress-bar, .toast, .backdrop { display: none !important; }
+      .shell { grid-template-columns: 1fr; padding: 0; }
       .main-card { box-shadow: none; border: 0; padding: 0; }
+      .tier-collapse { grid-template-rows: 1fr !important; }
     }
   </style>
 </head>
 <body>
+  <!-- Top Reading Progress Bar -->
   <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  <div class="backdrop" id="backdrop"></div>
+
   <div class="shell">
+    <!-- Left Sidebar Navigation -->
     <aside class="sidebar" id="sidebar">
       <div class="avatar-wrap">
-        <div class="avatar-badge">NM</div>
+        <img id="studentAvatar" alt="Phùng Thị Ngọc Mai" onerror="this.src='https://placehold.co/120x120/dff2fe/0284c7?text=NM'" />
         <div>
           <div class="font-cute" style="font-weight:700;font-size:15px;">Phùng Thị Ngọc Mai</div>
-          <div style="font-size:12px;color:var(--muted);">K70A4 · Ngành Luật học</div>
-          <div style="font-size:11px;color:var(--accent);font-weight:600;">VNU-UL · VNU1001</div>
+          <div style="font-size:12px;color:var(--muted);">K70A4 · VNU-UL</div>
         </div>
       </div>
-      <div class="nav-group-label">Mục lục Digital Portfolio</div>
+      <div class="nav-group-label">Mục lục Portfolio</div>
       <div id="navList"></div>
     </aside>
 
+    <!-- Right Main Interactive Stage -->
     <main class="main-card">
       <div class="topbar">
-        <div style="display:flex;align-items:center;gap:8px;">
-          <button class="btn mobile-toggle" id="btnMenu">☰ Mục lục</button>
-          <span style="font-size:12.5px;color:var(--muted);font-weight:600;">VNU1001 · Nhập môn Công nghệ số & Ứng dụng AI</span>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button class="btn mobile-toggle" id="btnMenu" type="button">☰ Mục lục</button>
+          <span style="font-size:12.5px;color:var(--muted);font-weight:600;">VNU1001 · Nhập môn Công nghệ số &amp; Ứng dụng AI</span>
         </div>
-        <div style="display:flex;gap:8px;">
-          <button class="btn" id="btnTheme">Sáng / Tối</button>
-          <button class="btn primary" id="btnPrint">Xuất PDF</button>
+        <div class="toolbar-actions">
+          <button class="btn" id="btnTheme" type="button">Sáng / Tối</button>
+          <button class="btn primary" id="btnPrint" type="button">Xuất PDF</button>
         </div>
       </div>
 
       <section class="stage" id="stage"></section>
 
       <div class="pager">
-        <button class="btn" id="btnPrev">← Mục trước</button>
-        <button class="btn primary" id="btnNext">Mục tiếp theo →</button>
+        <button class="btn" id="btnPrev" type="button">← Mục trước</button>
+        <button class="btn primary" id="btnNext" type="button">Mục tiếp theo →</button>
       </div>
     </main>
   </div>
+
   <div class="toast" id="toast"></div>
 
   <script>
     // =========================================================================
-    // CẤU HÌNH MINH CHỨNG — Dán URL ảnh thật vào thuộc tính url khi bổ sung
+    // CẤU HÌNH LINK ẢNH MINH CHỨNG – CHỈ CẦN DÁN URL ẢNH VÀO ĐÂY
+    // Lưu ý: Bài 02 KHÔNG có khung ảnh minh chứng theo yêu cầu.
     // =========================================================================
     const EVIDENCE_CONFIG = {
-      b1_tree: { title: "Minh chứng Bài 01 — Cây thư mục & ảnh chụp 11 thao tác tệp tin", hint: "Dán link ảnh chụp File Explorer/Finder cho Hình 1–11", url: "" },
-      b2_search: { title: "Minh chứng Bài 02 — Truy vấn toán tử nâng cao & 10 nguồn học thuật", hint: "Dán link ảnh chụp kết quả tìm kiếm Google Scholar / VNU-LIC / CRAAP", url: "" },
-      b3_prompts: { title: "Minh chứng Bài 03 — Ảnh chụp thử nghiệm 9 prompt (Cơ bản – Cải tiến – Nâng cao)", hint: "Dán link ảnh chụp màn hình ChatGPT / Claude", url: "" },
-      b4_sheets: { title: "Minh chứng Bài 04 — Google Sheets Task Tracker & tiến độ nhóm", hint: "Dán link ảnh chụp bảng phân công có mã màu", url: "" },
-      b4_drive: { title: "Minh chứng Bài 04 — Google Drive, Google Docs & nhóm Zalo", hint: "Dán link ảnh chụp cây thư mục và phân quyền truy cập", url: "" },
-      b5_infographic: { title: "Minh chứng Bài 05 — Infographic 'Sử dụng AI có trách nhiệm'", hint: "Dán link ảnh infographic hoàn chỉnh & ảnh nền tạo từ Gemini", url: "" },
-      b6_essay: { title: "Minh chứng Bài 06 — Bài luận 500 từ, phản hồi AI & Infographic", hint: "Dán link ảnh bản nháp, góp ý của AI và lời khai báo", url: "" }
+      avatar: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80",
+      // Bài 01 (Hình 1 – Hình 11)
+      b1_step1: "", b1_step2: "", b1_step3: "", b1_step4: "",
+      b1_step5: "", b1_step6: "", b1_step7: "", b1_step8: "",
+      b1_step9: "", b1_step10: "", b1_step11: "",
+      // Bài 03 (3 tác vụ x 3 mức độ prompt)
+      b3_task1_basic: "", b3_task1_improved: "", b3_task1_advanced: "",
+      b3_task2_basic: "", b3_task2_improved: "", b3_task2_advanced: "",
+      b3_task3_basic: "", b3_task3_improved: "", b3_task3_advanced: "",
+      // Bài 04 (Dự án nhóm môn Lịch sử Đảng – dùng Messenger thay Zalo)
+      b4_sheets: "", b4_docs: "", b4_drive: "", b4_messenger: "",
+      // Bài 05 (Infographic & 3 công cụ AI)
+      b5_claude: "", b5_gemini: "", b5_canva: "", b5_infographic: "",
+      // Bài 06 (Bài luận & Infographic)
+      b6_essay: "", b6_infographic: ""
     };
 
-    const SECTIONS = [
-      { id: "intro", code: "Mở đầu", title: "Trang giới thiệu", kicker: "VNU1001 · K70A4 · VNU-UL", seal: "K70A4\nVNU-UL", type: "intro" },
-      { id: "bai-01", code: "Bài 01", title: "Thao tác cơ bản với tệp tin và thư mục", kicker: "Bài thực hành 01", seal: "Hồ sơ\nSố", type: "b1" },
-      { id: "bai-02", code: "Bài 02", title: "Tìm kiếm và đánh giá thông tin học tập", kicker: "Bài thực hành 02", seal: "CRAAP\n10 nguồn", type: "b2" },
-      { id: "bai-03", code: "Bài 03", title: "Viết prompt hiệu quả cho các tác vụ học tập", kicker: "Bài thực hành 03", seal: "CLEAR\n9 Prompt", type: "b3" },
-      { id: "bai-04", code: "Bài 04", title: "Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm", kicker: "Bài thực hành 04", seal: "Nhóm 5 TV\nCộng tác", type: "b4" },
-      { id: "bai-05", code: "Bài 05", title: "Lập kế hoạch và sáng tạo nội dung số đa phương tiện", kicker: "Bài thực hành 05", seal: "68% Tôi\n32% AI", type: "b5" },
-      { id: "bai-06", code: "Bài 06", title: "Sử dụng AI có trách nhiệm trong học tập và nghiên cứu", kicker: "Bài thực hành 06", seal: "Liêm chính\nHọc thuật", type: "b6" },
-      { id: "overview", code: "Tổng quan", title: "Tổng quan bài tập & Đánh giá năng lực", kicker: "Rubric VNU1001", seal: "6 Bài\nHoàn tất", type: "overview" },
-      { id: "outro", code: "Tổng kết", title: "Trang tổng kết & Khai báo AI", kicker: "Tháng 12/2026", seal: "Lời kết\n>75% Tôi", type: "outro" }
+    // =========================================================================
+    // INLINE SVG STICKERS (Cute Pastel Animals)
+    // =========================================================================
+    const STICKERS = {
+      rabbit: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><ellipse cx="9" cy="6" rx="2.2" ry="5" fill="#fff"/><ellipse cx="15" cy="6" rx="2.2" ry="5" fill="#fff"/><circle cx="12" cy="14" r="6.5" fill="#fff"/><circle cx="10" cy="13.5" r="0.9" fill="#0f2942"/><circle cx="14" cy="13.5" r="0.9" fill="#0f2942"/><path d="M11 16c.6.6 1.4.6 2 0" stroke="#db2777" stroke-width="1.2" stroke-linecap="round"/></svg>',
+      bear: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="7" cy="8" r="2.6" fill="#fff"/><circle cx="17" cy="8" r="2.6" fill="#fff"/><circle cx="12" cy="13.5" r="6.5" fill="#fff"/><circle cx="9.8" cy="13" r="0.9" fill="#0f2942"/><circle cx="14.2" cy="13" r="0.9" fill="#0f2942"/><ellipse cx="12" cy="15.5" rx="2" ry="1.4" fill="#dff2fe"/></svg>',
+      cat: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M6 10l2-5 3 3h2l3-3 2 5v4a6 6 0 01-12 0v-4z" fill="#fff"/><circle cx="10" cy="13" r="0.9" fill="#0f2942"/><circle cx="14" cy="13" r="0.9" fill="#0f2942"/><path d="M11 15.5l1 .8 1-.8" stroke="#db2777" stroke-width="1.2" stroke-linecap="round"/></svg>',
+      duck: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="6.5" fill="#fff"/><circle cx="10" cy="12" r="0.9" fill="#0f2942"/><circle cx="14" cy="12" r="0.9" fill="#0f2942"/><ellipse cx="12" cy="15.2" rx="2.8" ry="1.5" fill="#fbbf24"/></svg>',
+      penguin: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7" fill="#0f2942"/><ellipse cx="12" cy="14.5" rx="4.8" ry="5" fill="#fff"/><circle cx="10" cy="11.5" r="0.9" fill="#0f2942"/><circle cx="14" cy="11.5" r="0.9" fill="#0f2942"/><path d="M10.5 13.8h3l-1.5 1.8-1.5-1.8z" fill="#fbbf24"/></svg>',
+      owl: '<svg width="26" height="26" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="13" r="7" fill="#fff"/><circle cx="9.5" cy="12" r="2.2" fill="#dff2fe"/><circle cx="14.5" cy="12" r="2.2" fill="#dff2fe"/><circle cx="9.5" cy="12" r="0.9" fill="#0f2942"/><circle cx="14.5" cy="12" r="0.9" fill="#0f2942"/><path d="M11 14.5h2l-1 1.6-1-1.6z" fill="#fbbf24"/></svg>'
+    };
+
+    // =========================================================================
+    // DATA
+    // =========================================================================
+    const NAV_ITEMS = [
+      { id: "intro", code: "Mở đầu", title: "Lời mở đầu & Định hướng" },
+      { id: "bai01", code: "Bài 01", title: "Tệp tin & Thư mục" },
+      { id: "bai02", code: "Bài 02", title: "Tìm kiếm & CRAAP" },
+      { id: "bai03", code: "Bài 03", title: "Viết Prompt hiệu quả" },
+      { id: "bai04", code: "Bài 04", title: "Hợp tác nhóm (Lịch sử Đảng)" },
+      { id: "bai05", code: "Bài 05", title: "Sáng tạo nội dung AI" },
+      { id: "bai06", code: "Bài 06", title: "Sử dụng AI có trách nhiệm" },
+      { id: "overview", code: "Tổng quan", title: "Đánh giá năng lực" },
+      { id: "outro", code: "Tổng kết", title: "Lời kết & Khai báo AI" }
     ];
 
     const B1_STEPS = [
-      "<strong>Hình 1. Tạo thư mục ThucHanh_PhungThiNgocMai:</strong> Mở trình quản lý tệp (File Explorer / Finder) và truy cập vào thư mục Documents. Nhấp chuột phải chọn tạo thư mục mới và đặt tên chính xác là <code>ThucHanh_PhungThiNgocMai</code> theo quy tắc không dấu, tránh lỗi đường dẫn khi lưu trữ hoặc nén file.",
-      "<strong>Hình 2. Mở thư mục ThucHanh_PhungThiNgocMai:</strong> Nhấp đúp chuột để truy cập vào bên trong thư mục vừa tạo, sẵn sàng không gian làm việc riêng biệt cho các thao tác quản trị tệp tiếp theo.",
-      "<strong>Hình 3. Tạo tệp tin GhiChu.txt:</strong> Mở ứng dụng soạn thảo văn bản thuần túy (Notepad / TextEdit), nhập nội dung ghi chú ngắn về môn học (ví dụ: “Danh mục văn bản pháp luật học kỳ 1 – Lớp K70A4”), sau đó lưu tệp với tên <code>GhiChu.txt</code> trực tiếp bên trong thư mục <code>ThucHanh_PhungThiNgocMai</code>.",
-      "<strong>Hình 4. Đổi tên tệp tin:</strong> Nhấp chọn tệp <code>GhiChu.txt</code>, sử dụng lệnh Đổi tên (Rename) để chuyển thành <code>GhiChuQuanTrong.txt</code> nhằm phản ánh rõ mức độ ưu tiên của tài liệu mà vẫn giữ nguyên định dạng <code>.txt</code>.",
-      "<strong>Hình 5. Tạo thư mục con TaiLieu:</strong> Bên trong thư mục <code>ThucHanh_PhungThiNgocMai</code>, tạo thêm một thư mục con mới đặt tên là <code>TaiLieu</code> để bắt đầu phân cấp lưu trữ.",
-      "<strong>Hình 6. Sao chép tệp tin vào thư mục TaiLieu:</strong> Thực hiện thao tác sao chép (Copy) tệp <code>GhiChuQuanTrong.txt</code> và dán (Paste) vào thư mục <code>TaiLieu</code>. Kiểm tra kết quả sau sao chép: tệp tin đồng thời tồn tại ở cả thư mục gốc và thư mục con <code>TaiLieu</code> (dùng để tạo bản sao lưu an toàn trước khi chỉnh sửa văn bản pháp lý).",
-      "<strong>Hình 7. Tạo tệp tin DiChuyen.txt:</strong> Tạo thêm một tệp văn bản thuần túy mới tại thư mục <code>ThucHanh_PhungThiNgocMai</code> và đặt tên là <code>DiChuyen.txt</code>.",
-      "<strong>Hình 8. Di chuyển tệp tin vào thư mục TaiLieu:</strong> Thực hiện thao tác cắt (Cut) và dán (Paste) hoặc kéo thả để di chuyển tệp <code>DiChuyen.txt</code> vào bên trong thư mục <code>TaiLieu</code>. Sau khi hoàn tất, kiểm tra thấy tệp không còn xuất hiện ở thư mục cha ban đầu.",
-      "<strong>Hình 9. Xóa tệp tin vào thùng rác:</strong> Chọn tệp <code>GhiChuQuanTrong.txt</code> tại thư mục <code>ThucHanh_PhungThiNgocMai</code> và nhấn xóa (Delete / Move to Trash). Sau thao tác này, tệp biến mất khỏi thư mục gốc nhưng vẫn nằm an toàn trong Thùng rác để phòng trường hợp xóa nhầm hồ sơ.",
-      "<strong>Hình 10. Xóa vĩnh viễn tệp tin:</strong> Truy cập vào thư mục <code>TaiLieu</code>, thực hiện thao tác xóa vĩnh viễn tệp <code>DiChuyen.txt</code> (Shift + Delete hoặc dọn sạch khỏi Thùng rác). Lưu ý đây là thao tác không thể hoàn tác thông thường nên cần kiểm tra kỹ trước khi xác nhận.",
-      "<strong>Hình 11. Khôi phục tệp tin từ Thùng rác:</strong> Mở Thùng rác (Recycle Bin / Trash), tìm đúng tệp <code>GhiChuQuanTrong.txt</code> và chọn lệnh Khôi phục (Restore / Put Back). Quay lại thư mục <code>ThucHanh_PhungThiNgocMai</code> để xác nhận tệp đã trở về đúng vị trí ban đầu."
+      { title: "Tạo thư mục ThucHanh_PhungThiNgocMai", desc: "Mở File Explorer / Finder, truy cập thư mục Documents. Nhấp chuột phải tạo thư mục mới đặt tên chính xác là ThucHanh_PhungThiNgocMai (không dấu để tránh lỗi đường dẫn).", key: "b1_step1" },
+      { title: "Mở thư mục ThucHanh_PhungThiNgocMai", desc: "Nhấp đúp chuột truy cập vào bên trong thư mục vừa tạo để chuẩn bị không gian làm việc riêng biệt.", key: "b1_step2" },
+      { title: "Tạo tệp tin GhiChu.txt", desc: "Mở Notepad / TextEdit, nhập ghi chú học tập (“Danh mục văn bản pháp luật học kỳ 1 – Lớp K70A4”), lưu tên GhiChu.txt trong thư mục vừa tạo.", key: "b1_step3" },
+      { title: "Đổi tên tệp tin", desc: "Chọn GhiChu.txt, nhấn Rename đổi thành GhiChuQuanTrong.txt giữ nguyên đuôi .txt để thể hiện mức độ ưu tiên.", key: "b1_step4" },
+      { title: "Tạo thư mục con TaiLieu", desc: "Bên trong ThucHanh_PhungThiNgocMai, tạo thêm thư mục con TaiLieu để phân cấp lưu trữ.", key: "b1_step5" },
+      { title: "Sao chép tệp tin vào thư mục TaiLieu", desc: "Copy GhiChuQuanTrong.txt và Paste vào TaiLieu. Kiểm tra tệp đồng thời tồn tại ở cả hai nơi (tạo bản sao lưu an toàn).", key: "b1_step6" },
+      { title: "Tạo tệp tin DiChuyen.txt", desc: "Tạo tệp văn bản thuần túy mới tại thư mục ThucHanh_PhungThiNgocMai đặt tên DiChuyen.txt.", key: "b1_step7" },
+      { title: "Di chuyển tệp tin vào thư mục TaiLieu", desc: "Cut/Paste hoặc kéo thả DiChuyen.txt vào TaiLieu. Xác nhận tệp không còn nằm ở thư mục cha ban đầu.", key: "b1_step8" },
+      { title: "Xóa tệp tin vào thùng rác", desc: "Chọn GhiChuQuanTrong.txt tại thư mục gốc và nhấn Delete / Move to Trash. Tệp vẫn nằm an toàn trong Thùng rác.", key: "b1_step9" },
+      { title: "Xóa vĩnh viễn tệp tin", desc: "Vào TaiLieu và xóa vĩnh viễn DiChuyen.txt (Shift + Delete hoặc dọn sạch khỏi Thùng rác). Kiểm tra kỹ trước khi xác nhận.", key: "b1_step10" },
+      { title: "Khôi phục tệp tin từ Thùng rác", desc: "Mở Recycle Bin / Trash, tìm GhiChuQuanTrong.txt và nhấn Restore / Put Back. Xác nhận tệp quay về đúng thư mục gốc.", key: "b1_step11" }
     ];
 
-    const state = { idx: 0, busy: false, step: 0, pledged: new Set([0, 1, 2]) };
-    const $ = (id) => document.getElementById(id);
-    const toast = (m) => { const t = $("toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("show"), 1800); };
+    const B2_KEYWORDS = [
+      '"Artificial Intelligence in legal education"',
+      '"AI tools for law students"',
+      '"ChatGPT in legal research and writing"',
+      '"AI copyright and legal liability"',
+      '"Legal Tech and judicial decision making"',
+      '"Ứng dụng trí tuệ nhân tạo trong đào tạo luật"'
+    ];
 
-    function evidenceHtml(key) {
-      const cfg = EVIDENCE_CONFIG[key];
-      if (!cfg) return "";
-      return `
-        <div class="evidence-slot">
-          <div class="evidence-slot-head">
-            <strong>📎 ${cfg.title}</strong>
-            <span class="evidence-badge">${cfg.url ? "Đã bổ sung" : "Khung chờ minh chứng"}</span>
-          </div>
-          <div class="evidence-hint">${cfg.hint} (cập nhật trong <code>EVIDENCE_CONFIG.${key}</code>)</div>
-          ${cfg.url ? `<img src="${cfg.url}" alt="${cfg.title}" />` : ""}
-        </div>`;
+    const B2_SOURCES = [
+      ["1", "Zawacki-Richter và cộng sự (2019)", "Bài báo khoa học", "★★★ Rất cao", "Systematic review đăng trên SpringerOpen, nền tảng AI trong giáo dục đại học."],
+      ["2", "Surden (2019)", "Bài báo khoa học", "★★★ Rất cao", "Phân tích trực diện cách AI hoạt động trong lĩnh vực luật và giới hạn công nghệ."],
+      ["3", "Chen, Chen & Lin (2020)", "Bài báo khoa học", "★★★ Rất cao", "Xuất bản bởi IEEE Access, phương pháp tổng quan hệ thống rõ ràng."],
+      ["4", "Choi, Hickman, Monahan & Schwarcz (2023)", "Bài báo khoa học", "★★★ Rất cao", "Thực nghiệm trực tiếp ChatGPT làm bài thi tại trường luật Mỹ."],
+      ["5", "Kasneci và cộng sự (2023)", "Bài báo khoa học", "★★★ Rất cao", "Tạp chí Q1 của Elsevier, phân tích cơ hội & rủi ro của LLM trong giáo dục."],
+      ["6", "Holmes và cộng sự (2019)", "Sách chuyên khảo", "★★★ Rất cao", "Tổng hợp toàn diện về AI trong giáo dục và tác động sư phạm."],
+      ["7", "Baker & Inventado (2014)", "Chương sách học thuật", "★★ Cao", "Nền tảng kinh điển về khai phá dữ liệu giáo dục (EDM), Springer xuất bản."],
+      ["8", "UNESCO (2021)", "Báo cáo quốc tế", "★★★ Rất cao", "Hướng dẫn chính sách và khung đạo đức AI trong giáo dục toàn cầu."],
+      ["9", "World Economic Forum (2023)", "Báo cáo nghiên cứu", "★★ Cao", "Khảo sát quy mô lớn về tương lai việc làm và kỹ năng AI."],
+      ["10", "Tạp chí Khoa học ĐHQGHN: Luật học (2024–2025)", "Bài báo trong nước", "★★★ Rất cao", "Phản ánh bối cảnh pháp lý Việt Nam về quyền tác giả, AI và đào tạo luật."]
+    ];
+
+    const B2_CRAAP = [
+      { tag: "C – Currency", quote: "Tính cập nhật (2019–2025)", body: "Nhóm tài liệu giai đoạn 2019–2025, đặc biệt Choi et al. (2023), Kasneci et al. (2023) và các bài viết trong nước 2024–2025, phản ánh chính xác làn sóng AI tạo sinh và tranh chấp bản quyền, liêm chính học thuật hiện nay." },
+      { tag: "R – Relevance", quote: "Sự liên quan trực tiếp ngành Luật", body: "Các nguồn đều bám sát mục tiêu nghiên cứu: Choi et al. (2023) thử nghiệm ChatGPT giải đề thi luật; Surden (2019) giải thích AI dưới góc độ luật học; UNESCO (2021) phục vụ khung đạo đức và chính sách." },
+      { tag: "A – Authority", quote: "Tác giả & nhà xuất bản uy tín", body: "Tác giả là giáo sư luật, nhà nghiên cứu EdTech và chuyên gia AI. Phát hành qua các đơn vị có bình duyệt nghiêm ngặt (Springer, IEEE, Elsevier, SSRN, VNU)." },
+      { tag: "A – Accuracy", quote: "Độ chính xác & kiểm chứng chéo", body: "Chủ yếu là systematic review và nghiên cứu thực nghiệm có dữ liệu đo lường rõ ràng, danh mục tham khảo minh bạch dễ đối chiếu độc lập." },
+      { tag: "P – Purpose", quote: "Mục đích học thuật khách quan", body: "Toàn bộ 10 nguồn đều phục vụ nghiên cứu, hoạch định chính sách phi thương mại, không quảng cáo Legal Tech trá hình, giọng văn cân bằng hai mặt." }
+    ];
+
+    const B3_TASKS = [
+      {
+        heading: "II. Tác vụ 1: Tóm tắt tài liệu / vụ việc pháp lý thực tiễn",
+        compare: "Prompt cơ bản chỉ nêu thông tin bề mặt kiểu bách khoa toàn thư. Prompt cải tiến gọn hơn nhờ giới hạn 150 từ và 3 gạch đầu dòng. Prompt nâng cao tạo được chiều sâu học thuật rõ rệt nhờ phân vai trợ giảng SHTT và chia 5 bước phân tích pháp lý.",
+        items: [
+          { tag: "Prompt cơ bản", quote: "“Hãy tóm tắt vụ việc tranh chấp bản quyền giữa Getty Images và Stability AI.”", prompt: "Hãy tóm tắt vụ việc tranh chấp bản quyền giữa Getty Images và Stability AI.", reply: "Trả về đoạn văn ngắn chung chung, chỉ nêu Getty Images kiện Stability AI vì dùng ảnh huấn luyện AI, thiếu cấu trúc lập luận pháp lý và bài học rút ra.", key: "b3_task1_basic", open: true },
+          { tag: "Prompt cải tiến", quote: "“Tóm tắt trong 150 từ, tập trung 3 ý bằng gạch đầu dòng...”", prompt: "Hãy tóm tắt vụ kiện bản quyền giữa Getty Images và Stability AI trong khoảng 150 từ. Tập trung vào: (1) nguyên nhân khởi kiện, (2) lập luận hai bên, (3) tình trạng xử lý.", reply: "Ngắn gọn, đi thẳng vào 3 ý trọng tâm đúng giới hạn 150 từ, dễ đọc hơn hẳn nhờ định dạng gạch đầu dòng.", key: "b3_task1_improved", open: false },
+          { tag: "Prompt nâng cao", quote: "“Bạn là trợ giảng Luật SHTT, phân tích theo 5 bước...”", prompt: "Bạn là trợ giảng đại học môn Luật Sở hữu trí tuệ. Hãy phân tích vụ kiện Getty Images kiện Stability AI theo 5 bước: tình tiết, vấn đề pháp lý, lập luận hai bên, tác động và bài học cho Việt Nam.", reply: "Sử dụng chính xác thuật ngữ pháp lý (nguyên đơn, bị đơn, dữ liệu huấn luyện, fair use), tách bạch rõ từng tầng phân tích và liên hệ trực tiếp bối cảnh Việt Nam.", key: "b3_task1_advanced", open: false }
+        ]
+      },
+      {
+        heading: "III. Tác vụ 2: Giải thích khái niệm phức tạp",
+        compare: "Prompt cơ bản chỉ đưa định nghĩa ngắn. Prompt cải tiến giúp người mới dễ hình dung nhờ chỉ định đối tượng sinh viên năm nhất và ví dụ AI. Prompt nâng cao tạo thành bài giảng hoàn chỉnh đi từ định nghĩa, 4 yếu tố luật Mỹ đến so sánh Luật SHTT Việt Nam.",
+        items: [
+          { tag: "Prompt cơ bản", quote: "“Giải thích học thuyết 'sử dụng hợp lý' (fair use) là gì.”", prompt: "Giải thích học thuyết 'sử dụng hợp lý' (fair use) là gì.", reply: "Chỉ nêu định nghĩa khái quát vài câu, khó hình dung cách áp dụng vào tình huống tranh chấp thực tế.", key: "b3_task2_basic", open: false },
+          { tag: "Prompt cải tiến", quote: "“Giải thích cho sinh viên Luật năm nhất kèm ví dụ AI...”", prompt: "Hãy giải thích khái niệm 'sử dụng hợp lý' (fair use) bằng ngôn ngữ đơn giản cho sinh viên Luật năm nhất, kèm ít nhất 1 ví dụ về AI tạo sinh.", reply: "Ngôn ngữ gần gũi, có ví dụ minh họa về việc AI học phong cách từ hàng triệu bức ảnh trên mạng.", key: "b3_task2_improved", open: false },
+          { tag: "Prompt nâng cao", quote: "“Bạn là giảng viên SHTT so sánh, trình bày 5 bước...”", prompt: "Bạn là giảng viên Luật Sở hữu trí tuệ so sánh. Giải thích fair use qua 5 bước: định nghĩa, 4 yếu tố luật Mỹ, ví dụ AI, so sánh ngoại lệ tại Việt Nam, chốt 3 câu ôn thi.", reply: "Cấu trúc bài giảng đầy đủ từ lý thuyết so sánh đến liên hệ pháp luật Việt Nam và phần chốt ý ngắn gọn dễ nhớ.", key: "b3_task2_advanced", open: false }
+        ]
+      },
+      {
+        heading: "IV. Tác vụ 3: Tạo bộ câu hỏi ôn tập môn Luật",
+        compare: "Ràng buộc số lượng, dạng bài và yêu cầu giải thích đáp án giúp AI sinh ra đề thi thử có cấu trúc. Tuy nhiên sinh viên Luật vẫn phải tự kiểm chứng từng điều luật trong BLHS 2015 bản gốc.",
+        items: [
+          { tag: "Prompt cơ bản", quote: "“Hãy tạo câu hỏi ôn tập về Luật Hình sự Việt Nam.”", prompt: "Hãy tạo câu hỏi ôn tập về Luật Hình sự Việt Nam.", reply: "Liệt kê dàn trải câu hỏi lý thuyết rời rạc, không có đáp án, không phân mức độ khó và thiếu giải thích.", key: "b3_task3_basic", open: false },
+          { tag: "Prompt cải tiến", quote: "“Tạo 10 câu ôn tập Quy định chung BLHS 2015...”", prompt: "Hãy tạo 10 câu hỏi ôn tập về phần Quy định chung của Bộ luật Hình sự 2015, gồm lý thuyết và bài tập tình huống.", reply: "Phạm vi thu hẹp đúng trọng tâm, tách rõ Phần A (Lý thuyết) và Phần B (Tình huống).", key: "b3_task3_improved", open: false },
+          { tag: "Prompt nâng cao", quote: "“Tạo 5 trắc nghiệm, 3 tự luận, 2 tình huống có đáp án...”", prompt: "Bạn là giảng viên Luật Hình sự Việt Nam. Tạo 5 trắc nghiệm, 3 tự luận, 2 tình huống về 'Lỗi và các trường hợp loại trừ TNHS', kèm đáp án và giải thích.", reply: "Sinh ra đề thi thử hoàn chỉnh theo khuôn có sẵn, hỗ trợ tự chấm điểm và phát hiện lỗ hổng kiến thức.", key: "b3_task3_advanced", open: false }
+        ]
+      }
+    ];
+
+    const BAI04_TASKS = [
+      { stage: "Giai đoạn 1", task: "Nghiên cứu đề cương & sưu tầm tư liệu lịch sử Đảng", owner: "Cả nhóm (5 TV)", due: "04/12", status: "done" },
+      { stage: "Giai đoạn 1", task: "Hệ thống hóa đường lối lãnh đạo qua các giai đoạn cách mạng", owner: "Ngọc Mai & TV2", due: "06/12", status: "done" },
+      { stage: "Giai đoạn 2", task: "Viết nội dung phân tích & liên hệ trách nhiệm thế hệ trẻ", owner: "Ngọc Mai", due: "08/12", status: "done" },
+      { stage: "Giai đoạn 2", task: "Thiết kế slide thuyết trình & hoàn thiện kịch bản dẫn", owner: "Ngọc Mai & TV3", due: "10/12", status: "doing" },
+      { stage: "Giai đoạn 2", task: "Tổng hợp hình ảnh tư liệu, kiểm duyệt nguồn trích dẫn", owner: "TV4 & TV5", due: "12/12", status: "todo" },
+      { stage: "Giai đoạn 3", task: "Tổng duyệt thuyết trình & hoàn thiện báo cáo cuối kỳ", owner: "Cả nhóm", due: "15/12", status: "overdue" }
+    ];
+
+    const B6_PLEDGES = [
+      { title: "1. Minh bạch", desc: "Luôn khai báo rõ đã dùng AI ở khâu nào khi bài tập yêu cầu.", sub: "Gắn với ranh giới hỗ trợ / gian lận" },
+      { title: "2. AI hỗ trợ, không thay thế", desc: "Tự viết phần lập luận cốt lõi và quyết định hướng giải quyết tình huống pháp lý.", sub: "Gắn với phát triển kỹ năng" },
+      { title: "3. Luôn kiểm chứng", desc: "Tuyệt đối không trích dẫn điều luật, án lệ hay số liệu do AI đưa ra nếu chưa đối chiếu bản gốc.", sub: "Gắn với độ tin cậy" },
+      { title: "4. Tôn trọng bản quyền", desc: "Không dùng AI để đạo văn hay sao chép trái phép sản phẩm trí tuệ của người khác.", sub: "Gắn với sở hữu trí tuệ" },
+      { title: "5. Giữ quyền tác giả thật", desc: "Chỉ nộp những phần tôi thực sự hiểu sâu và có thể bảo vệ được khi thi vấn đáp.", sub: "Gắn với liêm chính học thuật" },
+      { title: "6. Bảo vệ dữ liệu", desc: "Không nhập thông tin cá nhân, hồ sơ vụ việc bảo mật hay dữ liệu nhạy cảm lên nền tảng AI công cộng.", sub: "Gắn với Luật AI & quyền riêng tư" }
+    ];
+
+    const state = {
+      activeIdx: 0,
+      isTransitioning: false,
+      b1Step: 0,
+      b2Query: B2_KEYWORDS[0],
+      b4Tasks: BAI04_TASKS.map((t) => ({ ...t })),
+      b5AiShare: 32,
+      b6Pledged: new Set([0])
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 1800);
     }
 
-    function renderIntro() {
-      return `
+    function escapeHtml(str) {
+      return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    }
+
+    function renderEvidence(key, caption) {
+      const url = (EVIDENCE_CONFIG[key] || "").trim();
+      if (url) {
+        return `<div class="evidence-frame">
+          <img src="${escapeHtml(url)}" alt="${escapeHtml(caption)}" onerror="this.outerHTML='<div class=&quot;evidence-empty&quot;><span>Không tải được ảnh minh chứng</span></div>'" />
+          <div class="evidence-cap"><span>${escapeHtml(caption)}</span><span>Key: <code>${escapeHtml(key)}</code></span></div>
+        </div>`;
+      }
+      return `<div class="evidence-frame">
+        <div class="evidence-empty">
+          <div style="font-size:18px;">🖼️</div>
+          <div><strong>Khung chờ ảnh minh chứng:</strong> ${escapeHtml(caption)}</div>
+          <div style="font-size:11.5px;">Dán link ảnh vào <code>EVIDENCE_CONFIG.${escapeHtml(key)}</code> ở đầu thẻ &lt;script&gt;.</div>
+        </div>
+      </div>`;
+    }
+
+    function renderHero(kicker, title, sub, stickerKey, sealText) {
+      return `<div class="hero-head">
+        <div>
+          <div class="kicker">${kicker}</div>
+          <h1 class="font-display lesson-title">${title}</h1>
+          ${sub ? `<p class="hero-sub">${sub}</p>` : ""}
+        </div>
+        <div class="seal-badge">${STICKERS[stickerKey] || ""}<div style="margin-top:2px;">${sealText}</div></div>
+      </div>`;
+    }
+
+    function buildDonutSvg(aiShare) {
+      const human = Math.max(0, Math.min(100, 100 - aiShare));
+      const r = 44;
+      const c = 2 * Math.PI * r;
+      const humanLen = (human / 100) * c;
+      return `<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;">
+        <svg width="124" height="124" viewBox="0 0 124 124" aria-label="Biểu đồ đóng góp">
+          <circle cx="62" cy="62" r="${r}" fill="none" stroke="#818cf8" stroke-width="14"></circle>
+          <circle cx="62" cy="62" r="${r}" fill="none" stroke="#ec4899" stroke-width="14"
+            stroke-dasharray="${humanLen.toFixed(1)} ${c.toFixed(1)}" transform="rotate(-90 62 62)" stroke-linecap="round"></circle>
+          <text x="62" y="59" text-anchor="middle" fill="var(--text)" font-size="16" font-weight="700">${human}%</text>
+          <text x="62" y="75" text-anchor="middle" fill="var(--muted)" font-size="10">Tôi</text>
+        </svg>
+        <div style="font-size:13.5px;line-height:1.75;">
+          <div><strong style="color:#ec4899;">Sinh viên thực hiện (Tôi):</strong> ${human}%</div>
+          <div><strong style="color:#818cf8;">AI hỗ trợ:</strong> ${aiShare}%</div>
+        </div>
+      </div>`;
+    }
+
+    function buildRadarSvg(items) {
+      const cx = 140, cy = 124, rMax = 80;
+      const n = items.length;
+      const pt = (i, ratio) => {
+        const ang = -Math.PI / 2 + (2 * Math.PI * i) / n;
+        return [cx + Math.cos(ang) * rMax * ratio, cy + Math.sin(ang) * rMax * ratio];
+      };
+      const rings = [0.33, 0.66, 1].map((rv) =>
+        `<polygon points="${items.map((_, i) => pt(i, rv).map((v) => v.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="var(--border)"></polygon>`
+      );
+      const axes = items.map((_, i) => {
+        const [x, y] = pt(i, 1);
+        return `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3"></line>`;
+      });
+      const poly = items.map((it, i) => pt(i, it.val / 100).map((v) => v.toFixed(1)).join(",")).join(" ");
+      const dots = items.map((it, i) => {
+        const [x, y] = pt(i, it.val / 100);
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--accent)"></circle>`;
+      });
+      const labels = items.map((it, i) => {
+        const [x, y] = pt(i, 1.24);
+        return `<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" fill="var(--muted)" font-size="10.5" font-weight="600">${it.label} (${it.val}%)</text>`;
+      });
+      return `<svg width="100%" style="max-width:300px;" viewBox="0 0 280 248" aria-label="Biểu đồ Radar năng lực">
+        ${rings.join("")}${axes.join("")}
+        <polygon points="${poly}" fill="rgba(2,132,199,0.22)" stroke="var(--accent)" stroke-width="2.2"></polygon>
+        ${dots.join("")}${labels.join("")}
+      </svg>`;
+    }
+
+    const SECTIONS = {
+      intro() {
+        return `${renderHero("Digital Portfolio · VNU1001", "Lời mở đầu & Định hướng", "Phùng Thị Ngọc Mai · Lớp K70A4 – Ngành Luật học · Trường Đại học Luật – Đại học Quốc gia Hà Nội (VNU-UL)", "rabbit", "K70A4<br>ĐH Luật")}
+        <div class="grid-4" style="margin-bottom:16px;">
+          <div class="box" style="margin:0;text-align:center;"><div class="font-cute" style="font-size:24px;font-weight:700;color:var(--accent);">6</div><div style="font-size:12px;color:var(--muted);">Bài thực hành</div></div>
+          <div class="box" style="margin:0;text-align:center;"><div class="font-cute" style="font-size:24px;font-weight:700;color:var(--purple);">14</div><div style="font-size:12px;color:var(--muted);">Công cụ số &amp; AI</div></div>
+          <div class="box" style="margin:0;text-align:center;"><div class="font-cute" style="font-size:24px;font-weight:700;color:var(--pink);">10+</div><div style="font-size:12px;color:var(--muted);">Nguồn CRAAP</div></div>
+          <div class="box" style="margin:0;text-align:center;"><div class="font-cute" style="font-size:24px;font-weight:700;color:var(--accent);">9</div><div style="font-size:12px;color:var(--muted);">Prompt thử nghiệm</div></div>
+        </div>
+        <div class="box"><h3 class="sec-h3">Lời mở đầu</h3><p>Chào mừng bạn đến với Digital Portfolio của tôi. Đây là không gian lưu trữ và hệ thống hóa toàn bộ sản phẩm thực hành, quy trình làm việc, minh chứng thao tác và phần tự phản ánh học thuật trong khuôn khổ học phần <strong>Nhập môn Công nghệ số và Ứng dụng Trí tuệ Nhân tạo (VNU1001)</strong>. Tất cả sáu bài thực hành được sắp xếp logic thành một tài liệu tổng thể duy nhất để dễ theo dõi hành trình tiếp cận công nghệ số và sự trưởng thành trong tư duy pháp lý.</p></div>
+        <div class="box"><h3 class="sec-h3">Giới thiệu bản thân</h3><p>Tôi là <strong>Phùng Thị Ngọc Mai</strong>, sinh viên khóa K70 ngành Luật học tại Trường Đại học Luật, Đại học Quốc gia Hà Nội (VNU-UL). Tôi đặc biệt quan tâm đến nghiên cứu pháp lý so sánh, phân tích văn bản quy phạm pháp luật, soạn thảo hồ sơ tố tụng và cách công nghệ số cùng AI tái định hình nghề luật. Ngoài giờ học, tôi tham gia tổ chức sự kiện, truyền thông và tự động hóa quy trình tại <strong>CLB Diễn án Trường Đại học Luật – ĐHQGHN (DAC)</strong> và <strong>CLB Truyền thông CCFD</strong>.</p></div>
+        <div class="grid-2">
+          <div class="box"><h3 class="sec-h3">Mục tiêu học tập &amp; định hướng</h3><ul><li>Hiểu bản chất và cơ chế vận hành của AI, tránh phụ thuộc mù quáng và ảo giác AI.</li><li>Rèn tư duy hệ thống trong quản trị dữ liệu và hồ sơ pháp lý.</li><li>Thiết lập ranh giới đạo đức và liêm chính học thuật nghiêm ngặt.</li><li>Hướng tới tốt nghiệp loại Giỏi (GPA ≥ 3.2/4.0), luôn giữ vai trò chủ thể chịu trách nhiệm cuối cùng.</li></ul></div>
+          <div class="box"><h3 class="sec-h3">Mục tiêu của Portfolio</h3><ol><li>Thể hiện trọn vẹn năng lực số qua 6 bài thực hành trọng tâm của VNU1001.</li><li>Lưu trữ sản phẩm cá nhân và dự án nhóm tại một địa chỉ cố định, trực quan.</li><li>Ghi lại minh chứng tiến bộ: Mục tiêu, Công cụ, Quy trình, Sản phẩm, Phân tích và Tự đánh giá.</li></ol></div>
+        </div>`;
+      },
+
+      bai01() {
+        const cur = B1_STEPS[state.b1Step];
+        return `${renderHero("Bài thực hành 01", "Thao tác cơ bản với tệp tin và thư mục", "Rèn luyện kỹ năng quản trị tệp tin, thư mục có hệ thống trên File Explorer / Finder.", "bear", "Hồ sơ<br>chuẩn")}
+        <div class="grid-2">
+          <div class="box"><h3 class="sec-h3">Mục tiêu</h3><p>Thành thạo các thao tác tạo mới, đổi tên, sao chép, di chuyển, xóa vào thùng rác, xóa vĩnh viễn và khôi phục dữ liệu — kỹ năng nền tảng giúp sinh viên Luật quản lý hàng trăm tệp giáo trình, văn bản pháp luật và hồ sơ vụ việc không thất lạc.</p></div>
+          <div class="box"><h3 class="sec-h3">Công cụ sử dụng</h3><div class="chip-row" style="margin:0;"><span class="chip">File Explorer / Finder</span><span class="chip">Notepad / TextEdit</span><span class="chip">Recycle Bin / Trash</span></div></div>
+        </div>
+        <h2 class="sec-h2">Cấu trúc sản phẩm cuối cùng</h2>
+        <div class="os-window" style="margin-bottom:16px;">
+          <div class="os-bar"><div class="os-dots"><span class="os-dot" style="background:#f87171;"></span><span class="os-dot" style="background:#fbbf24;"></span><span class="os-dot" style="background:#34d399;"></span></div><span>Documents</span></div>
+          <div class="tree-row"><span>📁 <strong>ThucHanh_PhungThiNgocMai/</strong></span><span class="pill pill-ok">Thư mục gốc</span></div>
+          <div class="tree-row" style="padding-left:34px;"><span>📄 GhiChuQuanTrong.txt</span><span class="pill pill-pink">đã khôi phục từ Thùng rác</span></div>
+          <div class="tree-row" style="padding-left:34px;"><span>📁 TaiLieu/</span><span class="pill pill-warn">Thư mục con</span></div>
+          <div class="tree-row" style="padding-left:58px;"><span>📄 GhiChuQuanTrong.txt</span><span class="pill pill-pink">bản sao chép</span></div>
+          <div class="tree-row" style="padding-left:58px;"><span>📄 DiChuyen.txt</span><span class="pill pill-over">đã xóa vĩnh viễn</span></div>
+        </div>
+        <h2 class="sec-h2">Chi tiết 11 bước thực hành</h2>
         <div class="box">
-          <h3 class="sec-h3">Thông tin chung</h3>
-          <ul>
-            <li><strong>Sinh viên thực hiện:</strong> Phùng Thị Ngọc Mai</li>
-            <li><strong>Lớp:</strong> K70A4 – Ngành Luật học</li>
-            <li><strong>Đơn vị đào tạo:</strong> Trường Đại học Luật – Đại học Quốc gia Hà Nội (VNU-UL)</li>
-            <li><strong>Học phần:</strong> Nhập môn Công nghệ số và Ứng dụng Trí tuệ Nhân tạo (VNU1001)</li>
-            <li><strong>Liên hệ:</strong> [Số điện thoại] – [Email sinh viên @vnu.edu.vn]</li>
-          </ul>
+          <div class="hint-strip">▸ Bấm vào số từng bước (1–11) để xem mô tả chi tiết và khung ảnh minh chứng tương ứng.</div>
+          <div class="step-strip">
+            ${B1_STEPS.map((_, i) => `<button class="step-pill ${i === state.b1Step ? "active" : ""}" data-b1="${i}" type="button">${i + 1}</button>`).join("")}
+          </div>
+          <div class="reply-card"><strong>Hình ${state.b1Step + 1}. ${cur.title}:</strong> ${cur.desc}</div>
+          ${renderEvidence(cur.key, `Hình ${state.b1Step + 1} – ${cur.title}`)}
+        </div>
+        <div class="box"><h3 class="sec-h3">Kết luận</h3><p>Bài thực hành giúp phân biệt rõ cơ chế giữa sao chép (Copy) và di chuyển (Cut/Move), cũng như xóa tạm vào Thùng rác và xóa vĩnh viễn — tiền đề trực tiếp để tổ chức kho văn bản QPPL và án lệ ngăn nắp.</p></div>`;
+      },
+
+      bai02() {
+        return `${renderHero("Bài thực hành 02", "Tìm kiếm và đánh giá thông tin học tập", "Đề tài: Ứng dụng Trí tuệ nhân tạo (AI) trong học tập, nghiên cứu và thực hành pháp luật tại bậc đại học.", "cat", "CRAAP<br>Check")}
+        <div class="box"><h3 class="sec-h3">I. Giới thiệu đề tài</h3><p>Trí tuệ nhân tạo đang hỗ trợ tra cứu văn bản pháp luật, tổng hợp án lệ, rà soát hợp đồng và chuẩn bị phiên tòa giả định (moot court). Tuy nhiên, đặc thù khoa học pháp lý đòi hỏi tính chính xác tuyệt đối về hiệu lực và số hiệu điều luật. Bài thực hành áp dụng kỹ năng Chương 2 và bộ tiêu chí CRAAP để thu thập và thẩm định 10 nguồn uy tín.</p></div>
+        <h2 class="sec-h2">II. Phương pháp tìm kiếm thông tin</h2>
+        <div class="box">
+          <h3 class="sec-h3">1. Từ khóa tìm kiếm (bấm để đưa vào ô truy vấn)</h3>
+          <div class="chip-row">${B2_KEYWORDS.map((k) => `<button class="chip b2-kw ${state.b2Query === k ? "active" : ""}" data-kw="${escapeHtml(k)}" type="button">${escapeHtml(k)}</button>`).join("")}</div>
+          <input id="b2Input" value="${escapeHtml(state.b2Query)}" style="width:100%;padding:10px 14px;border-radius:14px;border:1px solid var(--border);background:var(--surface-soft);color:var(--text);font-family:inherit;font-size:13.5px;" />
         </div>
         <div class="box">
-          <h3 class="sec-h3">Lời mở đầu</h3>
-          <p>Chào mừng bạn đến với Digital Portfolio của tôi. Đây là không gian lưu trữ và hệ thống hóa toàn bộ các sản phẩm thực hành, quy trình làm việc, minh chứng thao tác và phần tự phản ánh học thuật của tôi trong khuôn khổ học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ Nhân tạo (VNU1001). Thay vì nộp các tệp tin rời rạc, tất cả sáu bài thực hành được sắp xếp logic thành một tài liệu tổng thể duy nhất nhằm giúp người xem dễ dàng theo dõi hành trình tiếp cận công nghệ số, năng lực ứng dụng trí tuệ nhân tạo (AI) và sự trưởng thành trong tư duy pháp lý của tôi.</p>
+          <h3 class="sec-h3">2. Toán tử tìm kiếm nâng cao</h3>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Toán tử</th><th>Ví dụ áp dụng</th><th>Mục đích</th></tr></thead>
+            <tbody>
+              <tr><td><strong>"..."</strong></td><td><code>"legal education" "generative AI"</code></td><td>Tìm chính xác cụm từ.</td></tr>
+              <tr><td><strong>filetype:pdf</strong></td><td><code>filetype:pdf "AI copyright"</code></td><td>Giới hạn kết quả là báo cáo/giáo trình PDF.</td></tr>
+              <tr><td><strong>site:</strong></td><td><code>site:gov.vn "quyền tác giả"</code></td><td>Thu hẹp vào cổng thông tin chính thức, trường ĐH.</td></tr>
+              <tr><td><strong>OR</strong></td><td><code>"ChatGPT" OR "Large Language Models" "law school"</code></td><td>Mở rộng thuật ngữ đồng nghĩa.</td></tr>
+            </tbody>
+          </table></div>
         </div>
+        <div class="grid-2">
+          <div class="box"><h3 class="sec-h3">3. Các nguồn tìm kiếm</h3><ul><li><strong>CSDL quốc tế &amp; VNU-LIC:</strong> Google Scholar, ResearchGate, SpringerLink, ScienceDirect, HeinOnline, SSRN.</li><li><strong>Tạp chí:</strong> Artificial Intelligence and Law, Computer Law &amp; Security Review, Tạp chí Khoa học ĐHQGHN: Luật học.</li><li><strong>Sách &amp; báo cáo:</strong> UNESCO, WEF, OECD, Oxford University Press, Springer.</li></ul></div>
+          <div class="box"><h3 class="sec-h3">4. Công cụ AI hỗ trợ tra cứu</h3><ul><li><strong>Elicit:</strong> Tìm nhanh bài báo và trích xuất câu hỏi, phương pháp, kết luận.</li><li><strong>Semantic Scholar:</strong> Xác định bài trích dẫn cao và đọc bản tóm tắt TLDR.</li><li><strong>SciSpace:</strong> Tải tệp PDF bài báo pháp lý tiếng Anh để hỏi đáp trực tiếp.</li></ul></div>
+        </div>
+        <h2 class="sec-h2">III. Bảng tổng hợp 10 nguồn thông tin</h2>
+        <div class="box"><div class="table-wrap"><table>
+          <thead><tr><th>STT</th><th>Tài liệu</th><th>Loại nguồn</th><th>Độ tin cậy</th><th>Đánh giá sơ bộ</th></tr></thead>
+          <tbody>${B2_SOURCES.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>
+        </table></div></div>
+        <h2 class="sec-h2">IV. Đánh giá độ tin cậy theo tiêu chí CRAAP</h2>
+        ${B2_CRAAP.map((c, i) => `<div class="tier-card ${i === 0 ? "open" : ""}">
+          <button class="tier-head" type="button">
+            <span class="tier-left"><span class="tier-tag">${c.tag}</span><span class="tier-quote">${c.quote}</span></span>
+            <span class="tier-right"><span class="tier-state">${i === 0 ? "Đang mở" : "Nhấn để mở"}</span><span class="tier-arrow">▾</span></span>
+          </button>
+          <div class="tier-collapse"><div class="tier-inner"><div class="tier-body"><p style="margin:0;font-size:13.5px;line-height:1.65;">${c.body}</p></div></div></div>
+        </div>`).join("")}
+        <div class="legal-note"><strong>V. Kết luận &amp; Nguyên tắc kiểm chứng:</strong> Sinh viên Luật chỉ nên dùng AI làm trợ lý tra cứu và gợi ý khung tư duy; tuyệt đối không phó mặc việc xác minh hiệu lực pháp luật và lập luận cuối cùng cho AI.</div>`;
+      },
+
+      bai03() {
+        return `${renderHero("Bài thực hành 03", "Viết prompt hiệu quả cho các tác vụ học tập", "Thử nghiệm 3 mức độ prompt (Cơ bản – Cải tiến – Nâng cao) theo mô hình CLEAR trên 3 tác vụ của sinh viên Luật.", "duck", "Prompt<br>CLEAR")}
+        <div class="box"><h3 class="sec-h3">Khung nguyên tắc CLEAR</h3><div class="chip-row" style="margin:0;"><span class="chip">C – Context</span><span class="chip">L – Role</span><span class="chip">E – Explicit instruction</span><span class="chip">A – Audience</span><span class="chip">R – Refine</span></div></div>
+        ${B3_TASKS.map((task) => `<h2 class="sec-h2">${task.heading}</h2>
+          <div class="hint-strip">▸ Nhấp vào từng thẻ prompt để mở phản hồi tương ứng và khung ảnh minh chứng.</div>
+          ${task.items.map((it) => `<div class="tier-card ${it.open ? "open" : ""}">
+            <button class="tier-head" type="button">
+              <span class="tier-left"><span class="tier-tag">${it.tag}</span><span class="tier-quote">${it.quote}</span></span>
+              <span class="tier-right"><span class="tier-state">${it.open ? "Đang mở" : "Nhấn để mở"}</span><span class="tier-arrow">▾</span></span>
+            </button>
+            <div class="tier-collapse"><div class="tier-inner"><div class="tier-body">
+              <div class="prompt-strip">“${it.prompt}”</div>
+              <div class="reply-card"><div class="reply-title">Phản hồi đặc trưng</div>${it.reply}</div>
+              ${renderEvidence(it.key, `${it.tag} – minh chứng đầu ra`)}
+            </div></div></div>
+          </div>`).join("")}
+          <div class="compare-box"><strong>So sánh kết quả:</strong> ${task.compare}</div>`).join("")}
+        <div class="legal-note"><strong>Kết luận:</strong> Prompt không "dạy thêm" tri thức mới cho AI mà thiết kế ràng buộc điều khiển cách lấy mẫu. Mọi đầu ra pháp lý đều bắt buộc đối chiếu lại văn bản quy phạm pháp luật gốc.</div>`;
+      },
+
+      bai04() {
+        const meta = {
+          todo: { label: "Chưa bắt đầu", cls: "pill-todo" },
+          doing: { label: "Đang thực hiện", cls: "pill-warn" },
+          done: { label: "Hoàn thành đúng hạn", cls: "pill-ok" },
+          overdue: { label: "Quá hạn / Cần hỗ trợ", cls: "pill-over" }
+        };
+        const order = ["todo", "doing", "done", "overdue"];
+        const doneCount = state.b4Tasks.filter((t) => t.status === "done").length;
+        const pct = Math.round((doneCount / state.b4Tasks.length) * 100);
+        return `${renderHero("Bài thực hành 04", "Sử dụng công cụ hợp tác trực tuyến cho dự án nhóm", "Dự án nhóm môn Lịch sử Đảng Cộng sản Việt Nam: Đường lối lãnh đạo của Đảng qua các giai đoạn cách mạng & liên hệ thế hệ trẻ.", "penguin", "Cộng tác<br>Nhóm")}
         <div class="box">
-          <h3 class="sec-h3">Giới thiệu bản thân</h3>
-          <p>Tôi là Phùng Thị Ngọc Mai, sinh viên khóa K70 ngành Luật học tại Trường Đại học Luật, Đại học Quốc gia Hà Nội (VNU-UL). Là một sinh viên Luật, tôi đặc biệt quan tâm đến nghiên cứu pháp lý so sánh, phân tích văn bản quy phạm pháp luật, soạn thảo hồ sơ tố tụng và cách thức mà công nghệ số cùng AI đang tái định hình nghề luật. Ngoài giờ học trên giảng đường, tôi tích cực tham gia các hoạt động tổ chức sự kiện, lập kế hoạch truyền thông và tự động hóa quy trình làm việc tại CLB Diễn án Trường Đại học Luật – ĐHQGHN (DAC) và CLB Truyền thông CCFD, cũng như yêu thích nhiếp ảnh và thiết kế nội dung trực quan. Chính sự giao thoa giữa tư duy pháp lý chặt chẽ và niềm yêu thích công nghệ đã thúc đẩy tôi khai thác sâu các công cụ số để phục vụ học tập và nghiên cứu.</p>
+          <h3 class="sec-h3">I. Giới thiệu</h3>
+          <p>Nhóm chúng tôi (5 thành viên) thực hiện dự án thuyết trình và báo cáo môn <strong>Lịch sử Đảng Cộng sản Việt Nam</strong> với chủ đề <strong>“Đường lối lãnh đạo của Đảng qua các giai đoạn cách mạng &amp; liên hệ thế hệ trẻ”</strong>. Tôi phụ trách nội dung phân tích – liên hệ, biên soạn slide và điều phối luồng làm việc nhóm qua 4 công cụ: <strong>Google Sheets</strong>, <strong>Google Docs</strong>, <strong>Google Drive</strong> và <strong>Messenger</strong>.</p>
+        </div>
+        <h2 class="sec-h2">II. Thiết lập và sử dụng công cụ</h2>
+        <div class="box">
+          <h3 class="sec-h3">1. Google Sheets – Task Tracker (Tiến độ hoàn thành: ${pct}%)</h3>
+          <div class="hint-strip">▸ Bấm trực tiếp vào nhãn trạng thái để đổi màu và tự động tính lại phần trăm hoàn thành.</div>
+          <div class="prog-track" style="margin-bottom:14px;"><div class="prog-fill" style="width:${pct}%;background:linear-gradient(90deg,var(--accent),var(--ok-border));"></div></div>
+          <div class="table-wrap"><table>
+            <thead><tr><th>Giai đoạn</th><th>Nhiệm vụ</th><th>Phụ trách</th><th>Hạn</th><th>Trạng thái</th></tr></thead>
+            <tbody>${state.b4Tasks.map((t, i) => {
+              const m = meta[t.status];
+              const next = order[(order.indexOf(t.status) + 1) % order.length];
+              return `<tr><td>${t.stage}</td><td><strong>${t.task}</strong></td><td>${t.owner}</td><td>${t.due}</td>
+                <td><button class="pill ${m.cls} b4-toggle" style="cursor:pointer;" data-idx="${i}" data-next="${next}" type="button">${m.label}</button></td></tr>`;
+            }).join("")}</tbody>
+          </table></div>
+          ${renderEvidence("b4_sheets", "Ảnh chụp bảng phân công Google Sheets")}
         </div>
         <div class="grid-2">
           <div class="box">
-            <h3 class="sec-h3">Mục tiêu học tập và định hướng</h3>
-            <ul>
-              <li><strong>Hiểu rõ bản chất và cơ chế vận hành của AI:</strong> Nắm vững cách các mô hình ngôn ngữ lớn và AI tạo sinh xử lý dữ liệu để sử dụng công cụ một cách có kiểm soát, tránh rơi vào trạng thái phụ thuộc mù quáng hoặc chấp nhận thông tin sai lệch (ảo giác AI).</li>
-              <li><strong>Rèn luyện tư duy hệ thống trong quản trị dữ liệu pháp lý:</strong> Xây dựng thói quen tổ chức hồ sơ, phân loại văn bản quy phạm pháp luật, án lệ và tra cứu tài liệu học thuật một cách khoa học, chính xác.</li>
-              <li><strong>Thiết lập ranh giới đạo đức và liêm chính học thuật:</strong> Biết đặt ra giới hạn nghiêm ngặt cho bản thân khi dùng AI trong việc đọc hiểu, trích dẫn điều luật, viết tiểu luận và giải quyết tình huống pháp lý.</li>
-              <li><strong>Định hướng lâu dài:</strong> Sử dụng thành thạo hệ sinh thái công cụ số phục vụ việc học tập (hướng tới mục tiêu tốt nghiệp loại Giỏi với GPA ≥ 3.2/4.0), nghiên cứu khoa học và hành nghề luật trong tương lai, nhưng luôn giữ vững vai trò là chủ thể ra quyết định, chịu trách nhiệm cuối cùng về lập luận pháp lý thay vì để công cụ làm thay.</li>
-            </ul>
+            <h3 class="sec-h3">2. Google Docs – Soạn thảo cộng tác</h3>
+            <p>Dùng tệp Docs trung tâm để cả 5 thành viên cùng soạn đề cương, trích dẫn văn kiện – tư liệu lịch sử và kịch bản thuyết trình; dùng Bình luận (Comments) và Đề xuất chỉnh sửa để rà soát mốc thời gian.</p>
+            ${renderEvidence("b4_docs", "Minh chứng cộng tác Google Docs")}
           </div>
           <div class="box">
-            <h3 class="sec-h3">Mục tiêu của Portfolio</h3>
-            <ol>
-              <li>Thể hiện trọn vẹn năng lực số tôi đã rèn luyện qua sáu bài thực hành trọng tâm của học phần VNU1001.</li>
-              <li>Lưu trữ toàn bộ sản phẩm cá nhân và dự án nhóm tại một địa chỉ cố định, trực quan, dễ truy cập và chia sẻ.</li>
-              <li>Ghi lại minh chứng về quá trình tiến bộ của bản thân: mỗi bài thực hành đều trình bày đầy đủ từ Mục tiêu, Công cụ sử dụng, Chi tiết từng bước kèm ảnh minh chứng, Sản phẩm cuối cùng, Phân tích chuyên sâu cho đến Kết luận và tự đánh giá.</li>
-            </ol>
+            <h3 class="sec-h3">4. Messenger – Giao tiếp &amp; điều phối nhanh</h3>
+            <p>Tạo nhóm chat riêng trên Messenger, ghim link Drive và bảng tiến độ Google Sheets ngay đầu nhóm; dùng tính năng Bình chọn (Poll) để chốt lịch họp Google Meet và nhắc mốc deadline.</p>
+            ${renderEvidence("b4_messenger", "Minh chứng nhóm Messenger & Poll")}
           </div>
-        </div>`;
-    }
-
-    function renderB1() {
-      return `
-        <div class="box">
-          <h3 class="sec-h3">Mục tiêu</h3>
-          <p>Rèn luyện kỹ năng quản trị tệp tin và thư mục cơ bản một cách thành thạo, có hệ thống trên hệ điều hành máy tính (Windows File Explorer / macOS Finder), bao gồm các thao tác: tạo mới, đổi tên, sao chép, di chuyển, xóa vào thùng rác, xóa vĩnh viễn và khôi phục dữ liệu. Đây là kỹ năng nền tảng giúp sinh viên Luật quản lý hàng trăm tệp giáo trình, văn bản pháp luật và hồ sơ vụ việc mà không bị thất lạc dữ liệu.</p>
-          <p><strong>Công cụ sử dụng:</strong> Trình quản lý tệp (File Explorer / Finder), Trình soạn thảo văn bản thuần túy (Notepad / TextEdit), Thùng rác (Recycle Bin / Trash).</p>
         </div>
         <div class="box">
-          <h3 class="sec-h3">Cấu trúc sản phẩm cuối cùng</h3>
-          <div class="tree-box">Documents/
-└── ThucHanh_PhungThiNgocMai/
-    ├── GhiChuQuanTrong.txt   (đã khôi phục từ Thùng rác)
-    └── TaiLieu/
-        └── GhiChuQuanTrong.txt   (bản sao chép)
-    (Tệp DiChuyen.txt đã bị xóa vĩnh viễn)</div>
+          <h3 class="sec-h3">3. Google Drive – Lưu trữ &amp; phân quyền truy cập</h3>
+          <div class="os-window" style="margin-bottom:12px;">
+            <div class="os-bar"><div class="os-dots"><span class="os-dot" style="background:#f87171;"></span><span class="os-dot" style="background:#fbbf24;"></span><span class="os-dot" style="background:#34d399;"></span></div><span>Google Drive</span></div>
+            <div class="tree-row"><span>📁 <strong>[VNU1001_K70A4]_NHOM_LICH_SU_DANG/</strong></span><span class="pill pill-ok">Thư mục dự án</span></div>
+            <div class="tree-row" style="padding-left:32px;"><span>📁 01_Tu_lieu_lich_su/</span><span class="pill pill-warn">Editor (cả nhóm)</span></div>
+            <div class="tree-row" style="padding-left:32px;"><span>📁 02_De_cuong_va_Kich_ban/</span><span class="pill pill-warn">Editor (cả nhóm)</span></div>
+            <div class="tree-row" style="padding-left:32px;"><span>📁 03_Slide_thuyet_trinh/</span><span class="pill pill-warn">Editor (cả nhóm)</span></div>
+            <div class="tree-row" style="padding-left:32px;"><span>📁 04_Hinh_anh_tu_lieu/</span><span class="pill pill-pink">Viewer (chống ghi đè)</span></div>
+            <div class="tree-row" style="padding-left:32px;"><span>📁 05_Bao_cao_cuoi/</span><span class="pill pill-pink">Viewer (bản chốt)</span></div>
+          </div>
+          ${renderEvidence("b4_drive", "Minh chứng cây thư mục & phân quyền Drive")}
         </div>
-        <div class="box">
-          <h3 class="sec-h3">Chi tiết các bước thực hành (Hình 1 – 11)</h3>
-          <div class="step-strip">${B1_STEPS.map((_, i) => `<button class="step-pill ${i === state.step ? "active" : ""}" data-s="${i}">${i + 1}</button>`).join("")}</div>
-          <div class="compare-box" style="margin:0;">${B1_STEPS[state.step]}</div>
-        </div>
-        ${evidenceHtml("b1_tree")}
-        <div class="legal-note"><strong>Kết luận:</strong> Bài thực hành giúp hình thành thói quen quản lý tệp tin và thư mục khoa học, phân biệt rõ cơ chế giữa sao chép (Copy) và di chuyển (Cut/Move), cũng như hiểu đúng nguyên lý xóa tạm thời vào Thùng rác và xóa vĩnh viễn. Với sinh viên Luật, kỹ năng này là tiền đề trực tiếp để tổ chức kho văn bản quy phạm pháp luật, án lệ và bài tập nhóm một cách ngăn nắp, giảm thiểu tối đa rủi ro mất dữ liệu trước hạn nộp bài.</div>`;
-    }
-
-    function renderB2() {
-      const rows = [
-        ["1", "Zawacki-Richter và cộng sự (2019)", "Bài báo khoa học", "★★★ Rất cao", "Systematic review đăng trên SpringerOpen, đặt nền tảng về AI trong giáo dục đại học."],
-        ["2", "Surden (2019)", "Bài báo khoa học", "★★★ Rất cao", "Phân tích trực diện cách AI hoạt động trong lĩnh vực luật và giới hạn công nghệ."],
-        ["3", "Chen, Chen & Lin (2020)", "Bài báo khoa học", "★★★ Rất cao", "Xuất bản bởi IEEE Access, phương pháp tổng quan hệ thống rõ ràng, trích dẫn cao."],
-        ["4", "Choi, Hickman, Monahan & Schwarcz (2023)", "Bài báo khoa học", "★★★ Rất cao", "Nghiên cứu thực nghiệm trực tiếp ChatGPT làm bài thi tại trường luật Mỹ."],
-        ["5", "Kasneci và cộng sự (2023)", "Bài báo khoa học", "★★★ Rất cao", "Đăng trên tạp chí Q1 của Elsevier, phân tích cơ hội và rủi ro của LLM trong giáo dục."],
-        ["6", "Holmes và cộng sự (2019)", "Sách chuyên khảo", "★★★ Rất cao", "Tổng hợp toàn diện về AI trong giáo dục và tác động sư phạm."],
-        ["7", "Baker & Inventado (2014)", "Chương sách học thuật", "★★ Cao", "Nền tảng kinh điển về khai phá dữ liệu giáo dục (EDM), do Springer xuất bản."],
-        ["8", "UNESCO (2021)", "Báo cáo quốc tế", "★★★ Rất cao", "Hướng dẫn chính sách và khung đạo đức AI trong giáo dục mang tầm toàn cầu."],
-        ["9", "World Economic Forum (2023)", "Báo cáo nghiên cứu", "★★ Cao", "Số liệu khảo sát quy mô lớn về tương lai việc làm và kỹ năng AI toàn cầu."],
-        ["10", "Tạp chí Khoa học ĐHQGHN: Luật học (2024–2025)", "Bài báo khoa học trong nước", "★★★ Rất cao", "Phản ánh bối cảnh pháp lý Việt Nam về quyền tác giả, AI và đào tạo luật."]
-      ];
-      const craap = [
-        ["1. Zawacki-Richter và cộng sự (2019)", "Currency: 2019, mốc tổng quan nền tảng kinh điển ngành EdTech. · Relevance: Xây dựng khung lý thuyết ứng dụng AI ở bậc đại học. · Authority: International Journal of Educational Technology in Higher Education (SpringerOpen). · Accuracy: Systematic review minh bạch, trích dẫn rất cao. · Purpose: Học thuật, phi thương mại."],
-        ["2. Surden (2019)", "Currency: 2019, nguyên lý nền tảng AI trong luật học vẫn giữ nguyên giá trị cốt lõi. · Relevance: Rất sát ngành luật. · Authority: GS Harry Surden (University of Colorado Law School). · Accuracy: Lập luận logic chặt chẽ. · Purpose: Giáo dục và định hướng Legal Tech."],
-        ["3. Chen, Chen & Lin (2020)", "Currency: 2020. · Relevance: Cơ chế cá nhân hóa học tập và phản hồi tự động. · Authority: IEEE Access. · Accuracy: Quy trình phân tích rõ ràng, nguồn dẫn đầy đủ. · Purpose: Phổ biến khoa học khách quan."],
-        ["4. Choi, Hickman, Monahan & Schwarcz (2023)", "Currency: 2023, rất mới. · Relevance: Sát đề tài nhất (4 bài thi luật thực tế tại University of Minnesota Law School). · Authority: Journal of Legal Education / SSRN. · Accuracy: Thực nghiệm chấm điểm ẩn danh (blind grading). · Purpose: Học thuật, cảnh báo giới hạn."],
-        ["5. Kasneci và cộng sự (2023)", "Currency: 2023. · Relevance: Liêm chính học thuật & SHTT với LLM. · Authority: Elsevier (Learning and Individual Differences). · Accuracy: Position paper có cơ sở khoa học. · Purpose: Thảo luận học thuật & chính sách."],
-        ["6. Holmes và cộng sự (2019)", "Currency: 2019. · Relevance: Khái niệm nền tảng AIED. · Authority: Center for Curriculum Redesign; Wayne Holmes (UNESCO). · Accuracy: Sách chuyên khảo hệ thống. · Purpose: Giáo dục, phi lợi nhuận."],
-        ["7. Baker & Inventado (2014)", "Currency: 2014, tài liệu gốc EDM. · Relevance: Liên quan gián tiếp (nền tảng dữ liệu). · Authority: Springer; Ryan Baker. · Accuracy: Chương sách học thuật tin cậy cao. · Purpose: Xây dựng khái niệm."],
-        ["8. UNESCO (2021)", "Currency: 2021. · Relevance: Khung đạo đức & lấy con người làm trung tâm. · Authority: UNESCO (Liên Hợp Quốc). · Accuracy: Tham vấn hội đồng chuyên gia toàn cầu. · Purpose: Hướng dẫn chính sách."],
-        ["9. World Economic Forum (2023)", "Currency: 2023. · Relevance: Bối cảnh dịch chuyển kỹ năng ngành luật. · Authority: WEF. · Accuracy: Khảo sát doanh nghiệp lớn toàn cầu. · Purpose: Phân tích xu hướng kinh tế – việc làm."],
-        ["10. Tạp chí Khoa học ĐHQGHN: Luật học (2024–2025)", "Currency: Rất mới (2024–2025). · Relevance: Góc nhìn pháp lý Việt Nam về AI, quyền tác giả và đào tạo luật tại VNU. · Authority: Tạp chí có bình duyệt thuộc ĐHQGHN. · Accuracy: Chuẩn trích dẫn VBQPPL Việt Nam. · Purpose: Nghiên cứu khoa học pháp lý."]
-      ];
-      return `
-        <div class="box">
-          <h3 class="sec-h3">Đề tài & I. Giới thiệu đề tài</h3>
-          <p><strong>Đề tài:</strong> Ứng dụng Trí tuệ nhân tạo (AI) trong học tập, nghiên cứu và thực hành pháp luật tại bậc đại học.</p>
-          <p>Trong kỷ nguyên chuyển đổi số, trí tuệ nhân tạo (AI) đang tạo ra những thay đổi sâu rộng đối với ngành luật – từ hỗ trợ tra cứu văn bản QPPL, tổng hợp án lệ, rà soát điều khoản hợp đồng cho tới chuẩn bị phiên tòa giả định (moot court). Tuy nhiên, đặc thù của khoa học pháp lý đòi hỏi tính chính xác tuyệt đối về hiệu lực văn bản, số hiệu điều luật và lập luận logic. Việc lạm dụng AI khi chưa kiểm chứng có thể dẫn đến rủi ro trích dẫn nhầm điều luật đã hết hiệu lực, bịa đặt án lệ (hallucination) và vi phạm nghiêm trọng liêm chính học thuật.</p>
-        </div>
-        <div class="box">
-          <h3 class="sec-h3">II. Phương pháp tìm kiếm thông tin</h3>
-          <ul>
-            <li><strong>Từ khóa trọng tâm:</strong> "Artificial Intelligence in legal education", "AI tools for law students", "ChatGPT in legal research and writing", "AI copyright and legal liability", "Legal Tech and judicial decision making", "Ứng dụng trí tuệ nhân tạo trong đào tạo luật".</li>
-            <li><strong>Toán tử tìm kiếm nâng cao:</strong> <code>"..."</code> (cụm từ chính xác), <code>filetype:pdf</code>, <code>site:</code> (<code>site:edu</code>, <code>site:gov.vn</code>, <code>site:unesco.org</code>), <code>OR</code>.</li>
-            <li><strong>Cơ sở dữ liệu:</strong> Google Scholar, ResearchGate, SpringerLink, ScienceDirect, HeinOnline, SSRN (qua VNU-LIC); Tạp chí <em>Artificial Intelligence and Law</em>, <em>Computer Law & Security Review</em>, <em>Tạp chí Khoa học ĐHQGHN: Luật học</em>; UNESCO, WEF, OECD, Oxford University Press, Springer.</li>
-            <li><strong>Công cụ AI hỗ trợ tra cứu:</strong> Elicit, Semantic Scholar, SciSpace — mọi thông tin đều mở bản gốc PDF đối chiếu trực tiếp trước khi đưa vào báo cáo.</li>
-          </ul>
-        </div>
-        <div class="box">
-          <h3 class="sec-h3">III. Bảng tổng hợp 10 nguồn thông tin</h3>
-          <div class="table-wrap"><table><thead><tr><th>STT</th><th>Tài liệu</th><th>Loại nguồn</th><th>Độ tin cậy</th><th>Đánh giá sơ bộ</th></tr></thead>
-          <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody></table></div>
-        </div>
-        <h2 class="sec-h2">IV. Phân tích CRAAP chi tiết cho từng nguồn</h2>
-        ${craap.map(([t,b],i) => `<div class="acc-item ${i===0?"open":""}"><button class="acc-head"><span>${t}</span><span class="acc-arrow">▾</span></button><div class="acc-col"><div class="acc-in"><div class="acc-body">${b}</div></div></div></div>`).join("")}
-        ${evidenceHtml("b2_search")}
-        <div class="compare-box"><strong>V. Phân tích & VI. Kết luận:</strong> Lợi ích rõ rệt là tóm tắt nhanh văn bản dài, tìm kiếm sơ bộ hệ thống văn bản (ChatGPT đạt mức C+ ở Choi et al., 2023), nhưng rủi ro lớn là thiếu tư duy phản biện thực sự và dễ bịa số hiệu điều luật/án lệ. Chỉ dùng AI làm trợ lý tra cứu và gợi ý khung tư duy.</div>
-        <div class="box"><h3 class="sec-h3">Tài liệu tham khảo (APA 7)</h3><ol style="font-size:13px;">
-          <li>Zawacki-Richter, O., Marín, V. I., Bond, M., & Gouverneur, F. (2019). <em>Int. J. Educ. Technol. High. Educ.</em>, 16(1), 39.</li>
-          <li>Surden, H. (2019). <em>Georgia State University Law Review</em>, 35(4), 1305–1337.</li>
-          <li>Chen, L., Chen, P., & Lin, Z. (2020). <em>IEEE Access</em>, 8, 75264–75278.</li>
-          <li>Choi, J. H., Hickman, K. E., Monahan, A., & Schwarcz, D. (2023). <em>Journal of Legal Education</em>, 71(3), 387–400.</li>
-          <li>Kasneci, E., et al. (2023). <em>Learning and Individual Differences</em>, 103, 102274.</li>
-          <li>Holmes, W., Bialik, M., & Fadel, C. (2019). Center for Curriculum Redesign.</li>
-          <li>Baker, R. S., & Inventado, P. S. (2014). Springer.</li>
-          <li>UNESCO. (2021). <em>AI and education: Guidance for policy-makers</em>.</li>
-          <li>World Economic Forum. (2023). <em>The future of jobs report 2023</em>.</li>
-          <li>Tạp chí Khoa học ĐHQGHN: Luật học. (2024–2025). https://js.vnu.edu.vn/LS</li>
-        </ol></div>`;
-    }
-
-    function renderB3() {
-      return `
-        <div class="box">
-          <h3 class="sec-h3">I. Giới thiệu & Mô hình CLEAR</h3>
-          <p>Thử nghiệm và so sánh 3 mức độ prompt (Cơ bản – Cải tiến – Nâng cao) trên 3 tác vụ học tập đặc thù của sinh viên Luật theo khung <strong>CLEAR</strong>: <strong>C</strong>ontext (Bối cảnh), <strong>L</strong> Role (Vai trò), <strong>E</strong>xplicit instruction (Chỉ dẫn tường minh), <strong>A</strong>udience (Đối tượng), <strong>R</strong>efine (Tinh chỉnh).</p>
-        </div>
-        <div class="acc-item open"><button class="acc-head"><span>II. Tác vụ 1: Tóm tắt vụ kiện Getty Images & Stability AI</span><span class="acc-arrow">▾</span></button><div class="acc-col"><div class="acc-in"><div class="acc-body">
-          <div class="prompt-quote"><strong>Cơ bản:</strong> "Hãy tóm tắt vụ việc tranh chấp bản quyền giữa Getty Images và Stability AI."</div>
-          <div class="prompt-quote"><strong>Cải tiến:</strong> "Hãy tóm tắt vụ kiện bản quyền giữa Getty Images và Stability AI trong khoảng 150 từ. Tập trung vào: (1) nguyên nhân khởi kiện, (2) lập luận của hai bên, và (3) tình trạng xử lý. Trình bày dưới dạng gạch đầu dòng."</div>
-          <div class="prompt-quote"><strong>Nâng cao:</strong> "Bạn là trợ giảng đại học môn Luật Sở hữu trí tuệ. Hãy phân tích và tóm tắt vụ kiện Getty Images kiện Stability AI theo 5 bước: (1) Tóm tắt tình tiết chính; (2) Vấn đề pháp lý cốt lõi; (3) Lập luận nguyên đơn và bị đơn; (4) Tác động ngành sáng tạo; (5) Bài học pháp lý cho doanh nghiệp AI tại Việt Nam."</div>
-        </div></div></div></div>
-        <div class="acc-item"><button class="acc-head"><span>III. Tác vụ 2: Giải thích học thuyết "sử dụng hợp lý" (fair use)</span><span class="acc-arrow">▾</span></button><div class="acc-col"><div class="acc-in"><div class="acc-body">
-          <div class="prompt-quote"><strong>Cơ bản:</strong> "Giải thích học thuyết 'sử dụng hợp lý' (fair use) là gì."</div>
-          <div class="prompt-quote"><strong>Cải tiến:</strong> "Hãy giải thích khái niệm 'sử dụng hợp lý' (fair use) trong luật bản quyền bằng ngôn ngữ đơn giản dành cho sinh viên Luật năm nhất. Đưa ra ít nhất một ví dụ thực tế liên quan đến AI tạo sinh."</div>
-          <div class="prompt-quote"><strong>Nâng cao:</strong> "Bạn là giảng viên Luật Sở hữu trí tuệ so sánh. Hãy giải thích 'fair use' theo 5 bước: định nghĩa chính xác, 4 yếu tố luật Mỹ, ví dụ AI tạo sinh, so sánh ngoại lệ trong Luật SHTT Việt Nam, và tóm tắt 3 câu dễ ghi nhớ để ôn thi."</div>
-        </div></div></div></div>
-        <div class="acc-item"><button class="acc-head"><span>IV. Tác vụ 3: Tạo bộ câu hỏi ôn tập Luật Hình sự Việt Nam</span><span class="acc-arrow">▾</span></button><div class="acc-col"><div class="acc-in"><div class="acc-body">
-          <div class="prompt-quote"><strong>Cơ bản:</strong> "Hãy tạo câu hỏi ôn tập về Luật Hình sự Việt Nam."</div>
-          <div class="prompt-quote"><strong>Cải tiến:</strong> "Hãy tạo 10 câu hỏi ôn tập về phần Quy định chung của Bộ luật Hình sự 2015, bao gồm cả câu hỏi lý thuyết và bài tập tình huống."</div>
-          <div class="prompt-quote"><strong>Nâng cao:</strong> "Bạn là giảng viên môn Luật Hình sự Việt Nam. Hãy tạo bộ đề ôn tập gồm: 5 câu trắc nghiệm, 3 tự luận lý thuyết và 2 bài tập tình huống về 'Lỗi và các trường hợp loại trừ trách nhiệm hình sự', kèm đáp án và giải thích."</div>
-        </div></div></div></div>
-        <div class="box"><h3 class="sec-h3">V. Bảng so sánh tổng quát theo cơ chế AI</h3><div class="table-wrap"><table>
-          <thead><tr><th>Tiêu chí</th><th>Prompt cơ bản</th><th>Prompt cải tiến</th><th>Prompt nâng cao</th></tr></thead>
+        <h2 class="sec-h2">III. Phân tích ưu, nhược điểm &amp; Thách thức</h2>
+        <div class="box"><div class="table-wrap"><table>
+          <thead><tr><th>Công cụ</th><th>Ưu điểm</th><th>Hạn chế</th></tr></thead>
           <tbody>
-            <tr><td>Ràng buộc mô hình</td><td>Rất lỏng</td><td>Trung bình (độ dài, tiêu điểm)</td><td>Chặt (vai trò + bước + cấu trúc)</td></tr>
-            <tr><td>Kỹ thuật sử dụng</td><td>Zero-shot thô</td><td>Giới hạn phạm vi + định dạng</td><td>Role + Step-by-step + Structured output</td></tr>
-            <tr><td>Cải thiện tính ĐÚNG sự thật?</td><td>Không</td><td>Không</td><td>Không (chỉ cải thiện hình thức & cấu trúc)</td></tr>
-          </tbody></table></div></div>
-        ${evidenceHtml("b3_prompts")}
-        <div class="legal-note"><strong>VI & VII. Kết luận:</strong> Prompt không "dạy thêm" tri thức mới cho AI mà điều khiển cách lấy mẫu xác suất. Dù đầu ra mượt mà đến đâu, sinh viên Luật bắt buộc phải đối chiếu lại văn bản quy phạm pháp luật gốc.</div>`;
-    }
+            <tr><td><strong>Google Sheets</strong></td><td>Linh hoạt, dễ tùy biến bảng phân công, tô màu trạng thái trực quan.</td><td>Không có tự động bắn thông báo nhắc deadline.</td></tr>
+            <tr><td><strong>Google Docs</strong></td><td>Cộng tác thời gian thực mượt, lưu lịch sử phiên bản rõ ràng.</td><td>Nhiều người cùng dán dễ lệch định dạng trang.</td></tr>
+            <tr><td><strong>Google Drive</strong></td><td>Lưu trữ slide/tư liệu nặng ổn định, phân quyền chi tiết.</td><td>Tải tệp dung lượng lớn chậm khi mạng yếu.</td></tr>
+            <tr><td><strong>Messenger</strong></td><td>Phổ biến với sinh viên, hỗ trợ ghim tin nhắn, tạo bình chọn (Poll) và gọi nhóm nhanh.</td><td>Quyết định quan trọng dễ bị trôi giữa tin nhắn hàng ngày.</td></tr>
+          </tbody>
+        </table></div></div>
+        <div class="box"><h3 class="sec-h3">Thách thức và giải pháp</h3><ol><li><strong>Nhầm lẫn phiên bản file:</strong> Gắn hậu tố <code>_v1</code>, <code>_v2</code>, <code>_final</code> và tách riêng bản nháp – bản chốt.</li><li><strong>Trôi thông tin chốt họp trên Messenger:</strong> Đưa toàn bộ quyết định về hạn và phân công từ Messenger cập nhật ngay lên Google Sheets.</li><li><strong>Tiến độ không đồng đều:</strong> Kiểm tra cột trạng thái màu trên Sheets định kỳ để hỗ trợ kịp thời.</li></ol></div>
+        <div class="box"><h3 class="sec-h3">IV. Kết luận</h3><p>Phối hợp khép kín: <strong>Messenger</strong> để giao tiếp nhanh, <strong>Google Sheets</strong> để kiểm soát tiến độ, <strong>Google Docs</strong> để biên tập nội dung và <strong>Google Drive</strong> để lưu trữ an toàn có phân quyền.</p></div>`;
+      },
 
-    function renderB4() {
-      return `
-        <div class="box">
-          <h3 class="sec-h3">I. Giới thiệu dự án nhóm</h3>
-          <p>Dự án video 5–7 phút (nhóm 5 thành viên) chủ đề <strong>"Quyền tác giả đối với sản phẩm do Trí tuệ nhân tạo (AI) tạo ra"</strong>. Tôi phụ trách nội dung bất cập pháp lý – giải pháp, biên soạn slide, kịch bản lồng tiếng và điều phối luồng làm việc qua 4 công cụ: <strong>Google Sheets</strong>, <strong>Google Docs</strong>, <strong>Google Drive</strong> và <strong>Zalo</strong>.</p>
+      bai05() {
+        return `${renderHero("Bài thực hành 05", "Lập kế hoạch và sáng tạo nội dung số đa phương tiện", "Sản phẩm: Infographic “Sử dụng AI có trách nhiệm trong học thuật”.", "rabbit", "Gen AI<br>Sáng tạo")}
+        <div class="box"><h3 class="sec-h3">I. Giới thiệu dự án</h3><p>Infographic dọc độ tương phản cao, kết hợp minh họa phẳng/doodle sạch chữ, gồm 3 khối: (1) Cơ chế hoạt động của AI tạo sinh; (2) Quy tắc NÊN và KHÔNG NÊN; (3) Đạo đức &amp; trách nhiệm pháp lý (Bản quyền, Liêm chính, Bảo mật, Trách nhiệm con người).</p>${renderEvidence("b5_infographic", "Ảnh sản phẩm Infographic hoàn chỉnh")}</div>
+        <h2 class="sec-h2">II. Ba công cụ AI tạo sinh đã sử dụng</h2>
+        <div class="grid-2">
+          <div class="box"><h3 class="sec-h3">1. Claude / ChatGPT</h3><p>Biên tập văn bản cô đọng (mỗi ý dưới 20 từ, khách quan, đúng 3 phần) vừa khít bố cục infographic dọc.</p>${renderEvidence("b5_claude", "Minh chứng biên tập với Claude / ChatGPT")}</div>
+          <div class="box"><h3 class="sec-h3">2. Google Gemini (Hình ảnh)</h3><p>Tạo nền vector tối giản tỷ lệ 9:21 với khoảng trống trung tâm (negative space), ràng buộc <em>no text, no watermark</em>.</p>${renderEvidence("b5_gemini", "Minh chứng tạo nền với Gemini")}</div>
         </div>
+        <div class="box"><h3 class="sec-h3">3. Canva AI (Magic Design)</h3><p>Gợi ý khung bố cục sơ bộ, sau đó tự tay thay phông chữ tiếng Việt, cân chỉnh lề và đồng bộ biểu tượng để tạo dấu ấn cá nhân.</p>${renderEvidence("b5_canva", "Minh chứng hoàn thiện trên Canva")}</div>
+        <h2 class="sec-h2">III. Ước lượng tỷ lệ đóng góp (AI vs. Tôi)</h2>
         <div class="box">
-          <h3 class="sec-h3">II. Thiết lập cây thư mục Google Drive</h3>
-          <div class="tree-box">[VNU1001_K70A4]_NHOM_QUYEN_TAC_GIA_AI/
-├── 01_Tai_lieu_nghien_cuu/
-├── 02_Kich_ban_va_Loi_thoai/
-├── 03_Slide_va_Hinh_anh/
-├── 04_Audio_va_Dung_video/
-└── 05_Bao_cao_cuoi/</div>
-          <p style="margin-top:8px;"><strong>Quy tắc đặt tên:</strong> <code>[STT]_[Loại nội dung]_[Mô tả]_[Phiên bản]</code> (VD: <code>02_KichBan_LoiThoai_TV5_v2.docx</code>, <code>04_Video_QuyenTacGiaAI_final.mp4</code>).</p>
-        </div>
-        <div class="box">
-          <h3 class="sec-h3">III. Ưu, nhược điểm của từng công cụ</h3>
-          <div class="table-wrap"><table><thead><tr><th>Công cụ</th><th>Ưu điểm</th><th>Hạn chế</th></tr></thead><tbody>
-            <tr><td><strong>Google Sheets</strong></td><td>Linh hoạt, dễ tùy biến bảng phân công, tô màu trạng thái trực quan.</td><td>Không tự bắn thông báo nhắc deadline như Trello/Notion.</td></tr>
-            <tr><td><strong>Google Docs</strong></td><td>Cộng tác thời gian thực mượt mà, lưu lịch sử phiên bản rõ ràng.</td><td>Nhiều người cùng dán nội dung dễ làm lệch định dạng trang.</td></tr>
-            <tr><td><strong>Google Drive</strong></td><td>Lưu trữ tệp video/slide nặng ổn định, phân quyền chi tiết.</td><td>Tải lên/xuống video chất lượng cao tốn thời gian khi mạng yếu.</td></tr>
-            <tr><td><strong>Zalo</strong></td><td>Quen thuộc với sinh viên Việt Nam, tốc độ phản hồi nhanh.</td><td>Quyết định quan trọng dễ bị trôi giữa tin nhắn hàng ngày.</td></tr>
-          </tbody></table></div>
-        </div>
-        ${evidenceHtml("b4_sheets")}
-        ${evidenceHtml("b4_drive")}
-        <div class="compare-box"><strong>Thách thức & Giải pháp:</strong> (1) Nhầm phiên bản file → gắn hậu tố <code>_v1, _v2, _final</code>; (2) Trôi thông tin chốt họp trên Zalo → cập nhật ngay lên Google Sheets ("single source of truth"); (3) Tiến độ không đồng đều → rà cột trạng thái màu định kỳ.</div>`;
-    }
-
-    function renderB5() {
-      return `
-        <div class="box">
-          <h3 class="sec-h3">I. Giới thiệu dự án</h3>
-          <p>Infographic dọc <strong>"Sử dụng AI có trách nhiệm trong học thuật"</strong> gồm 3 khối mạch lạc: (1) Cơ chế hoạt động của AI tạo sinh và nguyên tắc cốt lõi; (2) Quy tắc NÊN và KHÔNG NÊN trong học tập đại học; (3) Đạo đức & trách nhiệm pháp lý (Bản quyền, Liêm chính học thuật, Bảo mật dữ liệu và Trách nhiệm cuối cùng của con người).</p>
-        </div>
-        <div class="box">
-          <h3 class="sec-h3">II. Ba công cụ AI tạo sinh & Tỉ lệ đóng góp</h3>
-          <div class="table-wrap"><table><thead><tr><th>Công cụ</th><th>Điểm mạnh nổi bật</th><th>Hạn chế cần khắc phục</th></tr></thead><tbody>
-            <tr><td><strong>Claude / ChatGPT</strong></td><td>Viết tiếng Việt mạch lạc, tuân thủ ràng buộc độ dài & cấu trúc.</td><td>Vẫn có nguy cơ đưa thông tin chưa chuẩn xác; bắt buộc tự kiểm chứng.</td></tr>
-            <tr><td><strong>Gemini (Hình ảnh)</strong></td><td>Tạo nền & phong cách màu tương phản cao nhanh, đẹp.</td><td>Dễ sinh chữ lỗi nếu không ràng buộc <code>no text</code>.</td></tr>
-            <tr><td><strong>Canva AI</strong></td><td>Lên khung bố cục nhanh, tiết kiệm thời gian căn chỉnh sơ bộ.</td><td>Bố cục mặc định đại trà; cần tự thay font chữ, icon và màu sắc.</td></tr>
-          </tbody></table></div>
-          <div style="margin-top:12px;">
-            <p><strong>Ước lượng tỉ lệ đóng góp:</strong> Ý tưởng 100% tôi · Nội dung chữ & kiểm chứng 65% Tôi / 35% AI · Hình nền 30% Tôi / 70% AI · Bố cục & hoàn thiện 75% Tôi / 25% AI · <strong>Tổng thể: Tôi 68% – AI 32%</strong>.</p>
+          ${[["Ý tưởng, chủ đề, thông điệp", 0, 100], ["Nội dung chữ & kiểm chứng pháp lý", 35, 65], ["Hình nền & yếu tố minh họa", 70, 30], ["Bố cục, thay font & hoàn thiện", 25, 75]].map(([label, ai, me]) => `<div style="margin-bottom:10px;">
+            <div style="font-size:13px;margin-bottom:4px;"><strong>${label}</strong></div>
+            <div class="contrib-track">
+              ${ai > 0 ? `<div class="contrib-ai" style="width:${ai}%;">AI ${ai}%</div>` : ""}
+              <div class="contrib-me" style="width:${me}%;">Tôi ${me}%</div>
+            </div>
+          </div>`).join("")}
+          <div style="margin-top:16px;padding-top:14px;border-top:1px dashed var(--border);">
+            <label style="font-size:13px;font-weight:600;display:block;margin-bottom:6px;">Điều chỉnh thử tỷ lệ AI tổng thể: <span id="b5AiLabel">${state.b5AiShare}%</span></label>
+            <input type="range" id="b5Range" min="0" max="80" value="${state.b5AiShare}" style="width:100%;margin-bottom:12px;" />
+            <div id="b5Donut">${buildDonutSvg(state.b5AiShare)}</div>
           </div>
         </div>
-        ${evidenceHtml("b5_infographic")}
-        <div class="legal-note"><strong>Bốn vấn đề đạo đức cốt lõi:</strong> Bản quyền dữ liệu huấn luyện · Áp lực nghề nghiệp sáng tạo · Tính xác thực & quyền tác giả · Trách nhiệm thông tin (người đăng tải chịu trách nhiệm nếu truyền tải sai quy định pháp luật).</div>`;
-    }
+        <div class="legal-note"><strong>Kết luận:</strong> AI tạo sinh tái định vị sinh viên thành người định hướng, kiểm chứng và biên tập. Trách nhiệm pháp lý cuối cùng thuộc về người đăng tải.</div>`;
+      },
 
-    function renderB6() {
-      const pledges = [
-        "1. Minh bạch: Luôn khai báo rõ đã dùng AI ở khâu nào khi bài tập yêu cầu.",
-        "2. AI hỗ trợ, không thay thế: Tự viết phần lập luận cốt lõi và quyết định hướng giải quyết.",
-        "3. Luôn kiểm chứng: Tuyệt đối không trích dẫn điều luật, án lệ chưa đối chiếu văn bản gốc.",
-        "4. Tôn trọng bản quyền: Không dùng AI để đạo văn hay sao chép trái phép.",
-        "5. Giữ quyền tác giả thật: Chỉ nộp phần tôi hiểu sâu và bảo vệ được khi thi vấn đáp.",
-        "6. Bảo vệ dữ liệu: Không nhập thông tin cá nhân, hồ sơ mật lên nền tảng AI công cộng."
-      ];
-      return `
+      bai06() {
+        return `${renderHero("Bài thực hành 06", "Sử dụng AI có trách nhiệm trong học tập và nghiên cứu", "Khung pháp lý 3 cấp (Quốc gia – ĐHQGHN – VNU-UL), bài luận ngắn 500 từ và 6 nguyên tắc cam kết cá nhân.", "owl", "Liêm<br>chính")}
+        <h2 class="sec-h2">I. Chính sách về AI ở 3 cấp</h2>
+        <div class="box"><div class="table-wrap"><table>
+          <thead><tr><th>Cấp ban hành</th><th>Văn bản tiêu biểu</th><th>Tinh thần cốt lõi</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Quốc gia</strong></td><td>Thông tư 49/2026/TT-BGDĐT; Luật AI số 134/2025/QH15; Thông tư 02/2025/TT-BGDĐT; CV 2250/BGDĐT-GDPT</td><td>AI chỉ hỗ trợ, phải minh bạch, bảo vệ dữ liệu cá nhân, nghiêm cấm gian lận/đạo văn.</td></tr>
+            <tr><td><strong>ĐHQGHN</strong></td><td>Quyết định 3499/QĐ-ĐHQGHN</td><td>Toàn bộ sinh viên K70 bắt buộc học học phần VNU1001.</td></tr>
+            <tr><td><strong>VNU-UL</strong></td><td>Chuẩn đào tạo ngành Luật</td><td>Đặc biệt nhạy cảm với nguy cơ bịa điều luật và suy giảm tư duy phản biện pháp lý độc lập.</td></tr>
+          </tbody>
+        </table></div></div>
+        <h2 class="sec-h2">II. Bài luận 500 từ &amp; Lời khai báo sử dụng AI</h2>
         <div class="box">
-          <h3 class="sec-h3">I. Khung pháp lý 3 cấp (cập nhật 2026)</h3>
-          <ul>
-            <li><strong>Thông tư 49/2026/TT-BGDĐT (hiệu lực 15/8/2026):</strong> Quy định trực tiếp ứng dụng AI trong đào tạo và nghiên cứu; minh bạch, giải trình, nghiêm cấm gian lận/đạo văn.</li>
-            <li><strong>Luật Trí tuệ nhân tạo số 134/2025/QH15 (thông qua 10/12/2025, hiệu lực 1/3/2026):</strong> Nền tảng pháp lý về AI có trách nhiệm, minh bạch và bảo vệ dữ liệu cá nhân.</li>
-            <li><strong>Thông tư 02/2025/TT-BGDĐT & Công văn 2250/BGDĐT-GDPT (12/5/2025):</strong> Khung năng lực số và hướng dẫn sử dụng AI an toàn.</li>
-            <li><strong>Quyết định 3499/QĐ-ĐHQGHN (7/7/2025):</strong> Bắt buộc học phần VNU1001 đối với toàn bộ sinh viên khóa K70 ĐHQGHN.</li>
-          </ul>
+          <p><strong>Chủ đề:</strong> “Tư duy phản biện của sinh viên Luật trong bối cảnh bùng nổ Trí tuệ nhân tạo (AI).”</p>
+          <div class="reply-card" style="margin-top:8px;"><strong>Lời khai báo:</strong> “Trong bài luận này, tôi có sử dụng công cụ AI (Claude / ChatGPT) để (1) gợi ý khung dàn ý và (2) phản biện 3 điểm yếu của bản nháp. Toàn bộ lập luận pháp lý, dẫn chứng văn bản và câu chữ đều do tôi tự thực hiện và kiểm chứng; AI không viết thay bất kỳ đoạn văn nào.”</div>
+          ${renderEvidence("b6_essay", "Ảnh minh chứng bài luận & lời khai báo AI")}
         </div>
+        <h2 class="sec-h2">III. Bộ 6 nguyên tắc cam kết cá nhân (${state.b6Pledged.size}/${B6_PLEDGES.length})</h2>
         <div class="box">
-          <h3 class="sec-h3">II. Nhiệm vụ bài luận ~500 từ & Lời khai báo</h3>
-          <p><strong>Chủ đề:</strong> "Tư duy phản biện của sinh viên Luật trong bối cảnh bùng nổ Trí tuệ nhân tạo (AI)."</p>
-          <div class="prompt-quote"><strong>Lời khai báo:</strong> "Trong bài luận này, tôi có sử dụng công cụ AI (Claude / ChatGPT) để (1) gợi ý khung dàn ý và (2) phản biện 3 điểm yếu của bản nháp. Toàn bộ lập luận pháp lý, dẫn chứng văn bản và câu chữ đều do tôi tự thực hiện và kiểm chứng; AI không viết thay bất kỳ đoạn văn nào."</div>
+          <div class="hint-strip">▸ Bấm nút “Cam kết” ở từng nguyên tắc để xác nhận chuẩn mực học tập có trách nhiệm.</div>
+          ${B6_PLEDGES.map((p, i) => {
+            const ok = state.b6Pledged.has(i);
+            return `<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px dashed var(--border);">
+              <div><strong>${p.title}</strong><div style="font-size:13.2px;margin-top:2px;">${p.desc}</div><div style="font-size:12px;color:var(--pink);font-style:italic;">${p.sub}</div></div>
+              <button class="btn b6-pledge ${ok ? "primary" : ""}" data-pidx="${i}" type="button" style="flex-shrink:0;">${ok ? "Đã cam kết ✓" : "Cam kết"}</button>
+            </div>`;
+          }).join("")}
         </div>
-        <div class="box">
-          <h3 class="sec-h3">V. Bộ 6 nguyên tắc cá nhân (${state.pledged.size}/6 đã cam kết)</h3>
-          ${pledges.map((p,i)=>`<div class="pledge-row"><span style="font-size:13.6px;">${p}</span><button class="btn pbtn ${state.pledged.has(i)?"primary":""}" data-p="${i}">${state.pledged.has(i)?"Đã cam kết ✓":"Cam kết"}</button></div>`).join("")}
-        </div>
-        ${evidenceHtml("b6_essay")}
-        <div class="compare-box"><strong>Quy trình 4 bước:</strong> HỎI (viết prompt rõ) → KIỂM CHỨNG (đối chiếu văn bản gốc) → TÍCH HỢP (tự viết lại) → KHAI BÁO (trích dẫn việc dùng AI).</div>`;
-    }
+        <div class="box"><h3 class="sec-h3">IV. Infographic “Sử dụng AI có trách nhiệm”</h3><p>Quy trình 4 bước: <strong>HỎI</strong> (prompt rõ) → <strong>KIỂM CHỨNG</strong> (đối chiếu bản gốc) → <strong>TÍCH HỢP</strong> (tự viết lại) → <strong>KHAI BÁO</strong> (trích dẫn việc dùng AI).</p>${renderEvidence("b6_infographic", "Ảnh Infographic AI có trách nhiệm")}</div>`;
+      },
 
-    function renderOverview() {
-      const scores = [
-        ["Tư duy phản biện", 88],
-        ["Biên tập và kiểm chứng thông tin pháp lý", 90],
-        ["Liêm chính học thuật", 95],
-        ["Trình bày và tổ chức nội dung", 87]
-      ];
-      return `
-        <div class="grid-4" style="margin-bottom:18px;">
-          <div class="box" style="margin:0;text-align:center;"><div class="font-cute" style="font-size:28px;font-weight:700;color:var(--accent);">6</div><div style="font-size:12px;color:var(--muted);">Bài thực hành hoàn thành</div></div>
-          <div class="box" style="margin:0;text-align:center;"><div class="font-cute" style="font-size:28px;font-weight:700;color:var(--purple);">14</div><div style="font-size:12px;color:var(--muted);">Công cụ số & AI sử dụng</div></div>
-          <div class="box" style="margin:0;text-align:center;"><div class="font-cute" style="font-size:28px;font-weight:700;color:var(--pink);">10+</div><div style="font-size:12px;color:var(--muted);">Nguồn thẩm định CRAAP</div></div>
-          <div class="box" style="margin:0;text-align:center;"><div class="font-cute" style="font-size:28px;font-weight:700;color:var(--accent);">9</div><div style="font-size:12px;color:var(--muted);">Prompt đối chiếu cơ chế</div></div>
-        </div>
-        <div class="box">
-          <h3 class="sec-h3">Tự đánh giá năng lực học thuật và tư duy</h3>
-          ${scores.map(([label, val]) => `
-            <div style="margin-bottom:14px;">
-              <div style="display:flex;justify-content:space-between;font-size:14px;margin-bottom:5px;"><span>${label}</span><strong>${val}%</strong></div>
-              <div style="height:11px;border-radius:999px;background:var(--accent-soft);overflow:hidden;">
-                <div style="height:100%;width:${val}%;background:linear-gradient(90deg,var(--accent),var(--purple),var(--pink));border-radius:999px;"></div>
-              </div>
+      overview() {
+        const radarItems = [
+          { label: "Phản biện", val: 88 },
+          { label: "Kiểm chứng", val: 90 },
+          { label: "Liêm chính", val: 95 },
+          { label: "Trình bày", val: 87 },
+          { label: "Hợp tác", val: 89 },
+          { label: "Hồ sơ số", val: 88 }
+        ];
+        return `${renderHero("Tổng quan", "Tổng quan bài tập & Đánh giá năng lực", "Tổng hợp 6 bài thực hành, 14 công cụ số & AI, 10+ nguồn CRAAP và 9 prompt đối chiếu.", "bear", "Đánh<br>giá")}
+        <div class="grid-2">
+          <div class="box" style="display:grid;place-items:center;">${buildRadarSvg(radarItems)}</div>
+          <div class="box">
+            <h3 class="sec-h3">Tự đánh giá năng lực học thuật</h3>
+            ${[["Tư duy phản biện", 88], ["Biên tập & kiểm chứng thông tin pháp lý", 90], ["Liêm chính học thuật", 95], ["Trình bày và tổ chức nội dung", 87]].map(([label, val]) => `<div style="margin-bottom:12px;">
+              <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>${label}</span><strong>${val}%</strong></div>
+              <div class="prog-track"><div class="prog-fill" style="width:${val}%;background:linear-gradient(90deg,var(--accent),var(--purple));"></div></div>
             </div>`).join("")}
+          </div>
         </div>
         <div class="box">
-          <h3 class="sec-h3">Danh sách 14 công cụ số & AI đã sử dụng</h3>
-          <p style="font-size:13.5px;color:var(--muted);">File Explorer/Finder, Notepad/TextEdit, Google Scholar, SpringerLink, ScienceDirect, HeinOnline/SSRN, ChatGPT, Claude, Google Gemini, Canva AI, Google Sheets, Google Docs, Google Drive, Zalo.</p>
+          <h3 class="sec-h3">Danh mục 14 công cụ số &amp; AI đã sử dụng</h3>
+          <div class="chip-row" style="margin-bottom:0;">
+            ${["File Explorer / Finder", "Notepad / TextEdit", "Google Scholar", "SpringerLink", "ScienceDirect", "HeinOnline / SSRN", "ChatGPT", "Claude", "Google Gemini", "Canva AI", "Google Sheets", "Google Docs", "Google Drive", "Messenger"].map((c) => `<span class="chip">${c}</span>`).join("")}
+          </div>
         </div>`;
-    }
+      },
 
-    function renderOutro() {
-      return `
-        <div class="box">
-          <h3 class="sec-h3">Lời kết</h3>
-          <p>Khép lại sáu bài thực hành của học phần VNU1001, bài học lớn nhất tôi đúc kết được là: năng lực số không chỉ dừng lại ở việc biết sử dụng một phần mềm, mà là khả năng tổ chức hệ thống công việc và giữ vững sự chủ động phía sau mỗi thao tác.</p>
-        </div>
-        <div class="box">
-          <h3 class="sec-h3">Trải nghiệm, Điểm tâm đắc và Thách thức</h3>
-          <p>Mỗi bài thực hành mang lại một mảnh ghép thiết thực: Bài 1 rèn thói quen quản trị tệp tin ngăn nắp; Bài 2 rèn tư duy sàng lọc và thẩm định nguồn học thuật; Bài 3 chứng minh sức mạnh của prompt có ràng buộc; Bài 4 nâng cao kỹ năng điều phối dự án nhóm đa công cụ; Bài 5 đặt tôi vào vị trí người biên tập cho chính sản phẩm AI; và Bài 6 xác lập rõ ranh giới đạo đức và pháp lý khi học tập cùng AI.</p>
-          <p>Điều tôi tâm đắc nhất là Bài thực hành 05 & 06, khi tôi trực tiếp dùng AI để thiết kế sản phẩm truyền thông về chính việc dùng AI có trách nhiệm. Thách thức lớn nhất là giữ sự cân bằng: tận dụng AI đủ sâu để tối ưu năng suất nhưng không trượt sang lệ thuộc.</p>
-        </div>
-        <div class="legal-note">
-          <strong>Lời khai báo sử dụng AI cho Portfolio này:</strong> Trong quá trình xây dựng Digital Portfolio này, tôi có sử dụng công cụ AI để hỗ trợ gợi ý cấu trúc trình bày, chuẩn hóa văn phong và dựng bố cục trang web. Toàn bộ nội dung học thuật của sáu bài thực hành, định hướng ngành Luật, dữ liệu cá nhân và các quyết định biên tập đều do tôi trực tiếp thực hiện, rà soát và kiểm chứng. Ước lượng mức độ đóng góp cá nhân của tôi trong toàn bộ Portfolio là <strong>trên 75%</strong>.<br><br>
-          <em>Ngày hoàn thiện: Tháng 12/2026</em>
-        </div>`;
-    }
+      outro() {
+        return `${renderHero("Trang tổng kết", "Lời kết", "Học phần Nhập môn Công nghệ số và Ứng dụng Trí tuệ Nhân tạo (VNU1001) · Tháng 12/2026", "rabbit", "Lời<br>kết")}
+        <div class="box"><h3 class="sec-h3">Lời kết</h3><p>Khép lại sáu bài thực hành của học phần VNU1001, bài học lớn nhất tôi đúc kết được là: năng lực số không chỉ dừng lại ở việc biết sử dụng một phần mềm, mà là khả năng tổ chức hệ thống công việc và giữ vững sự chủ động phía sau mỗi thao tác.</p></div>
+        <div class="box"><h3 class="sec-h3">Trải nghiệm và cảm nhận</h3><p>Mỗi bài thực hành mang lại cho tôi một mảnh ghép kỹ năng thiết thực: Bài 1 rèn thói quen quản trị tệp tin ngăn nắp; Bài 2 rèn tư duy sàng lọc và thẩm định nguồn học thuật thay vì tin ngay kết quả đầu tiên; Bài 3 chứng minh sức mạnh của việc thiết kế prompt có ràng buộc; Bài 4 nâng cao kỹ năng điều phối dự án nhóm môn Lịch sử Đảng đa công cụ (Google Sheets, Docs, Drive &amp; Messenger); Bài 5 đặt tôi vào vị trí người biên tập cho chính sản phẩm AI; và Bài 6 giúp tôi xác lập rõ ràng ranh giới đạo đức và pháp lý khi học tập cùng AI.</p></div>
+        <div class="box"><h3 class="sec-h3">Điểm tâm đắc và thách thức</h3><p>Điều tôi tâm đắc nhất là Bài thực hành 05 &amp; 06, khi trực tiếp sử dụng AI để thiết kế sản phẩm truyền thông về chính việc dùng AI có trách nhiệm. Thách thức lớn nhất là giữ sự cân bằng: tận dụng AI đủ sâu để tối ưu năng suất nghiên cứu nhưng không để mình lệ thuộc vào công cụ.</p></div>
+        <div class="legal-note"><strong>Lời khai báo sử dụng AI cho Portfolio này:</strong> Trong quá trình xây dựng Digital Portfolio này, tôi có sử dụng công cụ AI để hỗ trợ gợi ý cấu trúc trình bày, chuẩn hóa văn phong và dựng bố cục trang web. Toàn bộ nội dung học thuật của sáu bài thực hành, định hướng ngành Luật, dữ liệu cá nhân và các quyết định biên tập đều do tôi trực tiếp thực hiện, rà soát và kiểm chứng. Ước lượng mức độ đóng góp cá nhân của tôi trong toàn bộ Portfolio là <strong>trên 75%</strong>.</div>`;
+      }
+    };
 
-    function renderNav() {
-      $("navList").innerHTML = SECTIONS.map((s, i) =>
-        `<button class="nav-btn ${i === state.idx ? "active" : ""}" data-i="${i}"><span class="nav-code">${s.code}</span><span>${s.title}</span></button>`
+    function renderSidebar() {
+      $("studentAvatar").src = EVIDENCE_CONFIG.avatar;
+      $("navList").innerHTML = NAV_ITEMS.map((item, i) =>
+        `<button class="nav-btn ${i === state.activeIdx ? "active" : ""}" data-idx="${i}" type="button">
+          <span class="nav-code">${item.code}</span><span>${item.title}</span>
+        </button>`
       ).join("");
-      $("navList").querySelectorAll(".nav-btn").forEach((b) => b.addEventListener("click", () => {
-        goTo(Number(b.dataset.i));
-        $("sidebar").classList.remove("open");
-      }));
+      $("navList").querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          goTo(Number(btn.dataset.idx));
+          closeMobileMenu();
+        });
+      });
     }
 
-    function renderStage() {
-      const s = SECTIONS[state.idx];
-      let body = "";
-      if (s.type === "intro") body = renderIntro();
-      else if (s.type === "b1") body = renderB1();
-      else if (s.type === "b2") body = renderB2();
-      else if (s.type === "b3") body = renderB3();
-      else if (s.type === "b4") body = renderB4();
-      else if (s.type === "b5") body = renderB5();
-      else if (s.type === "b6") body = renderB6();
-      else if (s.type === "overview") body = renderOverview();
-      else if (s.type === "outro") body = renderOutro();
+    function bindStageEvents() {
+      // Smooth accordion toggle
+      document.querySelectorAll(".tier-head").forEach((head) => {
+        head.addEventListener("click", () => {
+          const card = head.parentElement;
+          card.classList.toggle("open");
+          const label = card.querySelector(".tier-state");
+          if (label) label.textContent = card.classList.contains("open") ? "Đang mở" : "Nhấn để mở";
+        });
+      });
 
-      $("stage").innerHTML = `
-        <div class="hero-head">
-          <div><div class="kicker">${s.kicker}</div><h1 class="font-display lesson-title">${s.title}</h1></div>
-          <div class="sticker-seal">${s.seal.replace(/\n/g, "<br>")}</div>
-        </div>${body}`;
+      // Bài 01 step switcher
+      document.querySelectorAll("[data-b1]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.b1Step = Number(btn.dataset.b1);
+          renderImmediate();
+        });
+      });
 
-      document.querySelectorAll(".acc-head").forEach((h) => h.addEventListener("click", () => h.parentElement.classList.toggle("open")));
-      document.querySelectorAll(".step-pill").forEach((b) => b.addEventListener("click", () => { state.step = Number(b.dataset.s); renderStage(); }));
-      document.querySelectorAll(".pbtn").forEach((b) => b.addEventListener("click", () => {
-        const i = Number(b.dataset.p);
-        state.pledged.has(i) ? state.pledged.delete(i) : state.pledged.add(i);
-        renderStage();
-        toast("Đã cập nhật cam kết cá nhân");
-      }));
+      // Bài 02 keyword selector
+      document.querySelectorAll(".b2-kw").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.b2Query = btn.dataset.kw;
+          const inp = $("b2Input");
+          if (inp) inp.value = state.b2Query;
+          document.querySelectorAll(".b2-kw").forEach((c) => c.classList.remove("active"));
+          btn.classList.add("active");
+          showToast("Đã đưa từ khóa vào ô tìm kiếm");
+        });
+      });
 
-      const ratio = SECTIONS.length > 1 ? state.idx / (SECTIONS.length - 1) : 0;
-      requestAnimationFrame(() => { $("progressFill").style.transform = `scale3d(${ratio}, 1, 1)`; });
+      // Bài 04 interactive Task Tracker
+      document.querySelectorAll(".b4-toggle").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.idx);
+          state.b4Tasks[idx].status = btn.dataset.next;
+          renderImmediate();
+          showToast("Đã cập nhật tiến độ nhóm");
+        });
+      });
+
+      // Bài 05 AI vs. Me slider & donut
+      const range = $("b5Range");
+      if (range) {
+        range.addEventListener("input", () => {
+          state.b5AiShare = Number(range.value);
+          $("b5AiLabel").textContent = `${state.b5AiShare}%`;
+          $("b5Donut").innerHTML = buildDonutSvg(state.b5AiShare);
+        });
+      }
+
+      // Bài 06 pledge toggles
+      document.querySelectorAll(".b6-pledge").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.pidx);
+          if (state.b6Pledged.has(idx)) state.b6Pledged.delete(idx);
+          else state.b6Pledged.add(idx);
+          renderImmediate();
+        });
+      });
     }
 
-    function goTo(next) {
-      next = Math.max(0, Math.min(SECTIONS.length - 1, next));
-      if (next === state.idx || state.busy) return;
-      state.busy = true;
-      state.step = 0;
-      $("stage").classList.add("leaving");
+    function updateProgress() {
+      const total = NAV_ITEMS.length - 1;
+      const ratio = total > 0 ? state.activeIdx / total : 0;
+      requestAnimationFrame(() => {
+        $("progressFill").style.transform = `scale3d(${ratio}, 1, 1)`;
+      });
+      $("btnPrev").disabled = state.activeIdx === 0;
+      $("btnNext").disabled = state.activeIdx === total;
+    }
+
+    function renderImmediate() {
+      const item = NAV_ITEMS[state.activeIdx];
+      $("stage").innerHTML = SECTIONS[item.id]();
+      bindStageEvents();
+      updateProgress();
+    }
+
+    function goTo(idx) {
+      const next = Math.max(0, Math.min(NAV_ITEMS.length - 1, idx));
+      if (next === state.activeIdx || state.isTransitioning) return;
+      state.isTransitioning = true;
+      const stage = $("stage");
+      stage.classList.add("is-leaving");
       setTimeout(() => {
-        state.idx = next;
-        renderNav();
-        renderStage();
+        state.activeIdx = next;
+        renderSidebar();
+        renderImmediate();
         window.scrollTo({ top: 0, behavior: "smooth" });
-        requestAnimationFrame(() => { $("stage").classList.remove("leaving"); state.busy = false; });
-      }, 170);
+        requestAnimationFrame(() => {
+          stage.classList.remove("is-leaving");
+          state.isTransitioning = false;
+        });
+      }, 190);
     }
 
-    $("btnPrev").addEventListener("click", () => goTo(state.idx - 1));
-    $("btnNext").addEventListener("click", () => goTo(state.idx + 1));
+    function closeMobileMenu() {
+      $("sidebar").classList.remove("open");
+      $("backdrop").classList.remove("show");
+    }
+
+    // Global controls
+    $("btnPrev").addEventListener("click", () => goTo(state.activeIdx - 1));
+    $("btnNext").addEventListener("click", () => goTo(state.activeIdx + 1));
     $("btnTheme").addEventListener("click", () => document.documentElement.classList.toggle("dark"));
     $("btnPrint").addEventListener("click", () => window.print());
-    $("btnMenu").addEventListener("click", () => $("sidebar").classList.toggle("open"));
+    $("btnMenu").addEventListener("click", () => {
+      $("sidebar").classList.add("open");
+      $("backdrop").classList.add("show");
+    });
+    $("backdrop").addEventListener("click", closeMobileMenu);
 
-    renderNav();
-    renderStage();
+    // Initial render
+    renderSidebar();
+    renderImmediate();
   </script>
 </body>
 </html>
-'''
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_content)
-
-print("Successfully generated index.html, size:", len(html_content), "chars")
