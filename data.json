@@ -3,7 +3,7 @@
     "order": 1,
     "key": "ev_img_th1_step_11",
     "type": "image",
-    "src": "./images/01_ev_img_th1_step_11.png",
+    "src": "./01_ev_img_th1_step_11.png",
     "width": 1357,
     "height": 200
   },
@@ -11,7 +11,7 @@
     "order": 2,
     "key": "ev_img_th1_step_10",
     "type": "image",
-    "src": "./images/02_ev_img_th1_step_10.png",
+    "src": "./02_ev_img_th1_step_10.png",
     "width": 1172,
     "height": 482
   },
@@ -19,7 +19,7 @@
     "order": 3,
     "key": "ev_img_th3_task1",
     "type": "image",
-    "src": "./images/03_ev_img_th3_task1.png",
+    "src": "./03_ev_img_th3_task1.png",
     "width": 1012,
     "height": 480
   },
@@ -27,7 +27,7 @@
     "order": 4,
     "key": "ev_img_th1_step_2",
     "type": "image",
-    "src": "./images/04_ev_img_th1_step_2.png",
+    "src": "./04_ev_img_th1_step_2.png",
     "width": 565,
     "height": 53
   },
@@ -47,7 +47,7 @@
     "order": 6,
     "key": "ev_img_th6_policy",
     "type": "image",
-    "src": "./images/06_ev_img_th6_policy.png",
+    "src": "./06_ev_img_th6_policy.png",
     "width": 1096,
     "height": 663
   },
@@ -55,7 +55,7 @@
     "order": 7,
     "key": "ev_img_th1_step_9",
     "type": "image",
-    "src": "./images/07_ev_img_th1_step_9.png",
+    "src": "./07_ev_img_th1_step_9.png",
     "width": 1361,
     "height": 332
   },
@@ -63,7 +63,7 @@
     "order": 8,
     "key": "ev_img_th1_step_1",
     "type": "image",
-    "src": "./images/08_ev_img_th1_step_1.png",
+    "src": "./08_ev_img_th1_step_1.png",
     "width": 566,
     "height": 77
   },
@@ -78,7 +78,7 @@
     "order": 10,
     "key": "ev_img_th1_step_4",
     "type": "image",
-    "src": "./images/10_ev_img_th1_step_4.png",
+    "src": "./10_ev_img_th1_step_4.png",
     "width": 1365,
     "height": 146
   },
@@ -86,7 +86,7 @@
     "order": 11,
     "key": "ev_img_th6_infographic",
     "type": "image",
-    "src": "./images/11_ev_img_th6_infographic.png",
+    "src": "./11_ev_img_th6_infographic.png",
     "width": 1520,
     "height": 4404
   },
@@ -94,7 +94,7 @@
     "order": 12,
     "key": "ev_img_th4_docs",
     "type": "image",
-    "src": "./images/12_ev_img_th4_docs.png",
+    "src": "./12_ev_img_th4_docs.png",
     "width": 1136,
     "height": 552
   },
@@ -102,7 +102,7 @@
     "order": 13,
     "key": "ev_img_th5_claude",
     "type": "image",
-    "src": "./images/13_ev_img_th5_claude.png",
+    "src": "./13_ev_img_th5_claude.png",
     "width": 1045,
     "height": 670
   },
@@ -110,7 +110,7 @@
     "order": 14,
     "key": "ev_img_th3_task2",
     "type": "image",
-    "src": "./images/14_ev_img_th3_task2.png",
+    "src": "./14_ev_img_th3_task2.png",
     "width": 1028,
     "height": 372
   },
@@ -118,7 +118,7 @@
     "order": 15,
     "key": "ev_img_th4_sheets",
     "type": "image",
-    "src": "./images/15_ev_img_th4_sheets.png",
+    "src": "./15_ev_img_th4_sheets.png",
     "width": 1436,
     "height": 658
   },
@@ -133,7 +133,7 @@
     "order": 17,
     "key": "ev_img_th1_step_6",
     "type": "image",
-    "src": "./images/17_ev_img_th1_step_6.png",
+    "src": "./17_ev_img_th1_step_6.png",
     "width": 1366,
     "height": 205
   },
@@ -141,7 +141,7 @@
     "order": 18,
     "key": "ev_img_th1_step_7",
     "type": "image",
-    "src": "./images/18_ev_img_th1_step_7.png",
+    "src": "./18_ev_img_th1_step_7.png",
     "width": 1371,
     "height": 227
   },
@@ -156,7 +156,7 @@
     "order": 20,
     "key": "ev_img_th5_gemini",
     "type": "image",
-    "src": "./images/20_ev_img_th5_gemini.png",
+    "src": "./20_ev_img_th5_gemini.png",
     "width": 640,
     "height": 1493
   },
@@ -164,7 +164,7 @@
     "order": 21,
     "key": "ev_img_th3_task3",
     "type": "image",
-    "src": "./images/21_ev_img_th3_task3.png",
+    "src": "./21_ev_img_th3_task3.png",
     "width": 1091,
     "height": 532
   },
@@ -172,7 +172,7 @@
     "order": 22,
     "key": "ev_img_th2_scholar",
     "type": "image",
-    "src": "./images/22_ev_img_th2_scholar.png",
+    "src": "./22_ev_img_th2_scholar.png",
     "width": 1542,
     "height": 577
   },
@@ -180,7 +180,7 @@
     "order": 23,
     "key": "ev_img_th4_drive",
     "type": "image",
-    "src": "./images/23_ev_img_th4_drive.png",
+    "src": "./23_ev_img_th4_drive.png",
     "width": 1303,
     "height": 485
   },
@@ -188,7 +188,7 @@
     "order": 24,
     "key": "ev_img_th1_step_8",
     "type": "image",
-    "src": "./images/24_ev_img_th1_step_8.png",
+    "src": "./24_ev_img_th1_step_8.png",
     "width": 1362,
     "height": 252
   },
@@ -196,7 +196,7 @@
     "order": 25,
     "key": "ev_img_th5_canva",
     "type": "image",
-    "src": "./images/25_ev_img_th5_canva.png",
+    "src": "./25_ev_img_th5_canva.png",
     "width": 1212,
     "height": 451
   },
@@ -204,7 +204,7 @@
     "order": 26,
     "key": "ev_img_th1_step_5",
     "type": "image",
-    "src": "./images/26_ev_img_th1_step_5.png",
+    "src": "./26_ev_img_th1_step_5.png",
     "width": 1365,
     "height": 120
   },
@@ -212,7 +212,7 @@
     "order": 27,
     "key": "ev_img_th4_zalo",
     "type": "image",
-    "src": "./images/27_ev_img_th4_zalo.png",
+    "src": "./27_ev_img_th4_zalo.png",
     "width": 942,
     "height": 720
   },
@@ -220,7 +220,7 @@
     "order": 28,
     "key": "ev_img_th1_step_3",
     "type": "image",
-    "src": "./images/28_ev_img_th1_step_3.png",
+    "src": "./28_ev_img_th1_step_3.png",
     "width": 1362,
     "height": 107
   },
@@ -228,7 +228,7 @@
     "order": 29,
     "key": "ev_img_th2_vnulic",
     "type": "image",
-    "src": "./images/29_ev_img_th2_vnulic.png",
+    "src": "./29_ev_img_th2_vnulic.png",
     "width": 1678,
     "height": 838
   }
