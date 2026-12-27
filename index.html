@@ -324,13 +324,13 @@
 
           <p class="text-[10px] uppercase tracking-wider text-skyAccent font-bold mt-1">Sinh viên</p>
           <p class="font-serif italic font-bold text-[20px] text-ink leading-tight">Phùng Thị Ngọc Mai</p>
-          <p id="profileMssv" class="text-xs font-semibold text-periAccent mt-0.5">MSSV: [Điền MSSV của bạn]</p>
+          <p id="profileMssv" class="text-xs font-semibold text-periAccent mt-0.5">MSSV: 25061315</p>
 
           <div class="mt-3 pt-2.5 border-t border-dashed border-babyMid text-left text-[11.5px] space-y-1 text-slate-600 leading-snug">
             <p><strong class="text-ink">Ngành:</strong> Luật – Lớp K70A5</p>
             <p><strong class="text-ink">Đơn vị:</strong> Trường Đại học Luật – Đại học Quốc gia Hà Nội (VNU-UL)</p>
             <p><strong class="text-ink">Học phần:</strong> VNU1001 – Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</p>
-            <p id="profileContact"><strong class="text-ink">Liên hệ:</strong> [Số điện thoại] – [Email sinh viên @vnu.edu.vn]</p>
+            <p id="profileContact"><strong class="text-ink">Liên hệ:</strong> 0704191898 – 25061315@vnu.edu.vn</p>
           </div>
         </div>
 
@@ -416,7 +416,7 @@
                 <p>Portfolio này được xây dựng nhằm minh chứng năng lực số hình thành qua sáu bài thực hành, tạo kho lưu trữ tập trung dễ truy cập và ghi lại quá trình trưởng thành về tư duy của người học. Mỗi bài thực hành đều được trình bày đầy đủ: mục tiêu, cơ sở lý thuyết/phương pháp, các bước thực hiện chi tiết, bảng tổng hợp hoặc minh chứng, sản phẩm cuối cùng, phân tích phản biện, phần tự đánh giá và kết luận tổng kết.</p>
               </div>
               <div class="ref-subcard p-3.5 text-xs text-slate-600 space-y-1">
-                <p id="portfolioLinkText"><strong class="text-ink">Đường dẫn Portfolio (nếu xuất bản):</strong> [Link Notion / GitHub Pages / Google Sites]</p>
+                <p id="portfolioLinkText"><strong class="text-ink">Đường dẫn Portfolio (nếu xuất bản):</strong> https://maitudiepthao-collab.github.io/ptnmaiii/</p>
                 <p><strong class="text-ink">Đơn vị:</strong> Trường Đại học Luật – Đại học Quốc gia Hà Nội (VNU-UL)</p>
               </div>
             </div>
@@ -895,7 +895,7 @@
         </div>
         <p class="mt-3 text-center font-serif italic text-xs sm:text-sm text-mutedInk flex items-center justify-center gap-2">
           <span class="w-5 h-5 inline-block" data-pet="seal"></span>
-          <span id="footerContact">Phùng Thị Ngọc Mai • [Số điện thoại] • [Email sinh viên @vnu.edu.vn]</span>
+          <span id="footerContact">Phùng Thị Ngọc Mai • 0704191898 • 25061315@vnu.edu.vn</span>
           <span class="w-5 h-5 inline-block" data-pet="cat"></span>
         </p>
       </footer>
@@ -903,18 +903,24 @@
   </div>
 
   <script>
-    // ====== TỰ ĐỘNG NẠP ẢNH & THÔNG TIN TỪ ./data.json ======
-    const CLOUD_IMAGES = {};
-    const CLOUD_CAPS = {};
+    // ====== ẢNH CỐ ĐỊNH TỪ 2 ẢNH BẠN GỬI + TỰ ĐỘNG NẠP ./data.json ======
+    const BUILTIN_IMAGES = {
+      [AVATAR_PLACEHOLDER = 'vnu1001_mai_avatar']: './Ảnh chụp màn hình 2026-12-28 022420.jpg',
+      'ev_img_th5_infographic': './ai_cam_co_infographic_pastel.jpg'
+    };
+    const CLOUD_IMAGES = { ...BUILTIN_IMAGES };
+    const CLOUD_CAPS = {
+      'ev_cap_th5_infographic': 'Infographic dọc: AI Cầm Cọ — Sáng tạo hay sao chép?'
+    };
     let CLOUD_PROFILE = null;
     let CURRENT_STEP_IDX = 0;
 
     const PROFILE_KEY = 'vnu1001_mai_profile';
     const DEFAULT_PROFILE = {
-      mssv: '[Điền MSSV của bạn]',
-      phone: '[Số điện thoại]',
-      email: '[Email sinh viên @vnu.edu.vn]',
-      link: '[Link Notion / GitHub Pages / Google Sites]'
+      mssv: '25061315',
+      phone: '0704191898',
+      email: '25061315@vnu.edu.vn',
+      link: 'https://maitudiepthao-collab.github.io/ptnmaiii/'
     };
     function getProfile() {
       try {
@@ -1007,7 +1013,11 @@
         ph.classList.remove('hidden'); clr.classList.add('hidden');
       }
     }
-    try { applyAvatar(localStorage.getItem(AVATAR_KEY)); } catch (e) {}
+    try {
+      applyAvatar(localStorage.getItem(AVATAR_KEY) || BUILTIN_IMAGES[AVATAR_KEY]);
+    } catch (e) {
+      applyAvatar(BUILTIN_IMAGES[AVATAR_KEY]);
+    }
 
     function handleAvatarFile(file) {
       if (!file || !file.type.startsWith('image/')) return;
@@ -1048,7 +1058,7 @@
       container.innerHTML = `
         <div class="ev-frame p-3 flex flex-col gap-2">
           <div class="ev-drop ${hClass} rounded-xl flex flex-col items-center justify-center cursor-pointer relative overflow-hidden">
-            <img class="ev-img w-full h-full object-contain max-h-[420px] ${savedImg ? '' : 'hidden'}" src="${savedImg}" alt="${title}" />
+            <img class="ev-img w-full h-full object-contain max-h-[540px] ${savedImg ? '' : 'hidden'}" src="${savedImg}" alt="${title}" />
             <div class="ev-ph text-center p-3 flex flex-col items-center gap-1 ${savedImg ? 'hidden' : ''}">
               <div class="w-9 h-9 opacity-90">${PETS.seal.svg}</div>
               <p class="text-xs font-bold text-ink">📎 ${title}</p>
@@ -1101,19 +1111,21 @@
 
     async function preloadFromDataJson() {
       try {
-        const res = await fetch('./data.json');
+        const res = await fetch('./data.json?v=' + Date.now());
         if (!res.ok) return;
         const items = await res.json();
         if (!Array.isArray(items)) return;
 
         for (const it of items) {
           if (!it || !it.key) continue;
-          if (it.key === 'vnu1001_mai_profile' && it.value && typeof it.value === 'object') {
+          const key = String(it.key);
+          const src = it.src ? String(it.src).replace('./images/', './') : '';
+          if (key === 'vnu1001_mai_profile' && it.value && typeof it.value === 'object') {
             CLOUD_PROFILE = it.value;
-          } else if (it.type === 'image' && it.src) {
-            CLOUD_IMAGES[it.key] = String(it.src).replace('./images/', './');
-          } else if (it.key.startsWith('ev_cap_') && it.value) {
-            CLOUD_CAPS[it.key] = it.value;
+          } else if (it.type === 'image' && src) {
+            CLOUD_IMAGES[key] = src;
+          } else if (key.startsWith('ev_cap_') && it.value) {
+            CLOUD_CAPS[key] = it.value;
           }
         }
         applyProfile();
